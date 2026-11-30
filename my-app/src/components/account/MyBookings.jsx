@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
-import AccountButton from '@/components/account/AccountButton';
+import AccountButton, { DIALOG_PAIR } from '@/components/account/AccountButton';
 import AccountDialog from '@/components/account/AccountDialog';
 import AppointmentCard, {
   Icon,
@@ -110,19 +110,19 @@ function RebookDialog({ booking, onClose }) {
       onClose={onClose}
       closeLabel={t('Fermer')}
       actions={
-        <div className="flex flex-col-reverse gap-3 sm:flex-row">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <AccountButton
             variant="outline"
             wide={false}
             href="/reserver"
-            className="w-full px-4 sm:flex-1"
+            className={`${DIALOG_PAIR} order-2 sm:order-1`}
           >
             {t('Un autre massage')}
           </AccountButton>
           <AccountButton
             wide={false}
             href={`/reserver/${booking.service.id}`}
-            className="w-full px-4 sm:flex-1"
+            className={`${DIALOG_PAIR} order-1 sm:order-2`}
           >
             {t('Le même massage')}
           </AccountButton>

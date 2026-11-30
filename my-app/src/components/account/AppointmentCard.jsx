@@ -202,7 +202,9 @@ export default function AppointmentCard({
       {active && (canMove || canCancel) ? (
         <div className="pt-2.5">
           <div className="flex flex-col gap-3 border-t border-black/10 pt-5">
-            <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
+            {/* Phone: stacked. Tablet: the calendar button, then the text
+                actions (left, they wrap). From lg (1024): one row. */}
+            <div className="flex flex-col items-stretch gap-3 sm:items-start lg:flex-row lg:items-center lg:justify-between">
               <a
                 href={googleCalendarUrl(
                   {
@@ -222,7 +224,7 @@ export default function AppointmentCard({
                 {t('Ajouter au calendrier')}
                 <span className="sr-only"> {t(' (nouvelle fenêtre)')}</span>
               </a>
-              <div className="flex flex-col items-center gap-1 sm:flex-row sm:gap-4">
+              <div className="flex flex-col items-center gap-1 sm:-ml-3 sm:flex-row sm:flex-wrap sm:gap-x-4 lg:ml-0">
                 {canMove ? (
                   <button type="button" onClick={onMove} className={textAction}>
                     {t('Déplacer le rendez-vous')}
