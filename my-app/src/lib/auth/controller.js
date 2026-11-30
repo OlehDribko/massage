@@ -44,8 +44,14 @@ function toUser(user) {
     isAnonymous: user.isAnonymous,
     email: user.email ?? null,
     emailVerified: user.emailVerified,
+    // Sign-in methods linked to the account ('password', 'google.com').
+    providers: (user.providerData ?? []).map((info) => info.providerId),
   };
 }
+
+const needsRecentLogin = (error) =>
+  error?.code === 'auth/requires-recent-login' ||
+  error?.code === 'auth/user-token-expired';
 
 export function createAuthController({
   loadFirebase,
@@ -104,6 +110,21 @@ export function createAuthController({
       ...options,
     });
 
+  /**
+   * 403 ACCOUNT_DELETED: the profile was erased but the Firebase user was
+   * not removed (DELETE /api/me answered 502 and was not repeated). The
+   * same call with this token finishes the deletion; then the session ends
+   * either way.
+   */
+  async function finishDeletion(user) {
+    try {
+      await request(user, '/api/me', { method: 'DELETE' });
+    } catch {
+      // Already complete (401) or still failing: nothing more to do here.
+    }
+    if (currentUid() === user.uid) await signOut();
+  }
+
   async function handleSyncError(user, error) {
     const code = error instanceof ApiError ? error.code : 'UNKNOWN';
 
@@ -115,6 +136,10 @@ export function createAuthController({
     if (code === 'ACCOUNT_DISABLED') {
       set({ notice: 'account_disabled' });
       await signOut();
+      return;
+    }
+    if (code === 'ACCOUNT_DELETED') {
+      await finishDeletion(user);
       return;
     }
     // Still invalid after the forced refresh: the account was deleted or the
@@ -439,6 +464,12 @@ export function createAuthController({
     } catch (error) {
       if (
         error instanceof ApiError &&
+        error.code === 'ACCOUNT_DELETED' &&
+        currentUid() === user.uid
+      ) {
+        await finishDeletion(user);
+      } else if (
+        error instanceof ApiError &&
         (error.code === 'SESSION_REVOKED' ||
           error.code === 'ACCOUNT_DISABLED') &&
         currentUid() === user.uid
@@ -515,9 +546,83 @@ export function createAuthController({
     return fb.verifyBeforeUpdateEmail(requireUser(), newEmail);
   }
 
+  /**
+   * Runs a Firebase account change; if Firebase asks for a recent sign-in,
+   * signs in again first (Google popup or the current password) and retries
+   * once.
+   */
+  async function withRecentLogin(user, task, reauthenticate) {
+    try {
+      return await task();
+    } catch (error) {
+      if (!needsRecentLogin(error) || !reauthenticate) throw error;
+      await reauthenticate();
+      return task();
+    }
+  }
+
+  /** The new sign-in methods are read by the profile with a fresh token. */
+  async function afterAccountChange(user) {
+    await fb.reloadUser(user);
+    await user.getIdToken(true);
+    set({ user: toUser(user) });
+    return syncProfile(user, { force: true });
+  }
+
+  /**
+   * « Add a password » (account without one, e.g. Google): links an email +
+   * password credential to the same account, so the address also signs in
+   * with it.
+   */
+  async function addPassword(password) {
+    const user = requireUser();
+    await withRecentLogin(
+      user,
+      () => fb.linkWithEmail(user, user.email, password),
+      () => fb.reauthenticateWithGoogle(user)
+    );
+    await afterAccountChange(user);
+  }
+
+  /**
+   * « Change the password ». With a password only, the current one is
+   * checked first (Firebase re-authentication); with Google too, a Google
+   * sign-in is asked only if Firebase wants a recent login.
+   */
+  async function changePassword({ current, password }) {
+    const user = requireUser();
+    const providers = toUser(user).providers;
+    if (current) await fb.reauthenticateWithPassword(user, current);
+    await withRecentLogin(
+      user,
+      () => fb.updatePassword(user, password),
+      providers.includes('google.com')
+        ? () => fb.reauthenticateWithGoogle(user)
+        : null
+    );
+    await afterAccountChange(user);
+  }
+
+  /**
+   * DELETE /api/me: the server erases the profile and deletes the Firebase
+   * user. Then the local session ends (a new guest session starts). A 401
+   * after an earlier complete deletion counts as deleted.
+   */
+  async function deleteAccount() {
+    try {
+      await api('/api/me', { method: 'DELETE' });
+    } catch (error) {
+      if (!(error instanceof ApiError && error.status === 401)) throw error;
+    }
+    await signOut();
+  }
+
   return {
     start,
     retry,
+    addPassword,
+    changePassword,
+    deleteAccount,
     signOut,
     signUpWithEmail,
     signInWithEmail,

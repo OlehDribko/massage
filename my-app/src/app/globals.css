@@ -374,3 +374,114 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+
+/*
+ * Booking success check (Figma « Booking / Success check » 976:4753):
+ * plays once, ≈2.9 s. Without motion (reduced motion or no support) only
+ * the final frame shows: the circle and the tick, no wave or confetti.
+ */
+.success-wave,
+.success-confetti {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .success-circle,
+  .success-wave,
+  .success-badge,
+  .success-confetti > * {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .success-circle {
+    animation: success-circle 1250ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+  .success-wave {
+    animation: success-wave 1500ms ease-out 650ms both;
+  }
+  .success-tick {
+    stroke-dasharray: 1;
+    animation: success-tick 750ms ease-out 850ms both;
+  }
+  .success-badge {
+    animation: success-wobble 1100ms ease-in-out 1300ms both;
+  }
+  .success-confetti {
+    opacity: 1;
+  }
+  .success-confetti > * {
+    animation: success-confetti 1900ms cubic-bezier(0.15, 0.7, 0.3, 1) 1050ms
+      both;
+  }
+
+  @keyframes success-circle {
+    0% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    45% {
+      opacity: 1;
+      transform: scale(1.12);
+    }
+    75% {
+      transform: scale(0.96);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes success-wave {
+    0% {
+      opacity: 0.25;
+      transform: scale(0.8);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.55);
+    }
+  }
+  @keyframes success-tick {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes success-wobble {
+    0% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(-7deg);
+    }
+    55% {
+      transform: rotate(5deg);
+    }
+    80% {
+      transform: rotate(-2deg);
+    }
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+  /* From the centre out to the Burst frame position, then a 28 px fall. */
+  @keyframes success-confetti {
+    0% {
+      opacity: 0;
+      transform: translate(var(--from-x), var(--from-y)) scale(0.4);
+    }
+    15% {
+      opacity: 1;
+    }
+    55% {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(0, 28px) scale(1);
+    }
+  }
+}

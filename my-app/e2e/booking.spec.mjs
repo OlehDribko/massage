@@ -86,12 +86,11 @@ test('[real API] @mobile choose a soin and a time, book, read it in the account'
 
   await page.goto('/compte/reservations');
   const next = page.getByRole('region', { name: 'Prochain rendez-vous' });
-  await expect(next).toContainText('Massage sportif · 1 h 30');
+  await expect(next).toContainText('Massage sportif');
   await expect(next).toContainText(studioTime(slot.startsAt));
-  await expect(next.getByRole('link', { name: 'Gérer' })).toHaveAttribute(
-    'href',
-    `/compte/reservations/${booking.id}`
-  );
+  await expect(
+    next.getByRole('button', { name: 'Déplacer le rendez-vous' })
+  ).toBeVisible();
 });
 
 test('[real API] the time is taken after it was chosen: conflict shown, times refreshed', async ({

@@ -25,16 +25,19 @@ export function AccountNav({ current, isAdmin }) {
     ? [...TABS, { key: 'admin', href: '/admin', label: msg('Administration') }]
     : TABS;
   return (
+    // Figma « Tab / Underline » (929:1572): 16 px, 48 px high, 28 px
+    // apart; the active one 600 secondary-900 with a 2 px third-200 line;
+    // under the group a line/control rule.
     <nav aria-label={t('Espace client')}>
-      <ul className="font-montserrat text-label flex flex-wrap gap-x-6 gap-y-2 border-b border-black/10">
+      <ul className="font-montserrat flex flex-wrap gap-x-7 border-b border-black/12">
         {tabs.map((tab) => (
           <li key={tab.key}>
             <Link
               href={tab.href}
               aria-current={current === tab.key ? 'page' : undefined}
-              className={`focus-visible:outline-third-200 -mb-px inline-block border-b-2 py-3 font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 motion-reduce:transition-none ${
+              className={`focus-visible:outline-third-200 text-body -mb-px flex h-12 items-center border-b-2 tracking-[0.01em] transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 motion-reduce:transition-none ${
                 current === tab.key
-                  ? 'border-third-200 text-third-900'
+                  ? 'border-third-200 text-secondary-900 font-semibold'
                   : 'hover:text-third-200 border-transparent text-gray-800'
               }`}
             >
@@ -52,7 +55,13 @@ export function AccountNav({ current, isAdmin }) {
  * account (member/admin); otherwise the matching state, never private data.
  * `children` is a function of the session so pages read the shared state.
  */
-export default function AccountShell({ title, current, returnTo, children }) {
+export default function AccountShell({
+  title,
+  current,
+  returnTo,
+  action,
+  children,
+}) {
   const t = useT();
   const auth = useAuth();
   const { enabled, controller, status } = auth;
@@ -101,12 +110,19 @@ export default function AccountShell({ title, current, returnTo, children }) {
   }
 
   return (
-    <section className="flex flex-col gap-8">
+    <section className="flex flex-col gap-7 sm:gap-10">
       {/* `title={null}`: the page renders its own h1 (e.g. confirmation). */}
       {title || content ? (
-        <h1 className="text-section-title text-third-900">
-          {title ?? t('Mon compte')}
-        </h1>
+        // `action`: a button beside the title (« Записатися на послугу »),
+        // under it on a phone.
+        <div
+          className={`flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-6 ${action ? 'sm:pb-2' : ''}`}
+        >
+          <h1 className="font-faustina text-secondary-900 text-[2.75rem] leading-[1.08] font-normal tracking-[-0.01em] sm:text-[3.375rem] xl:text-[4rem]">
+            {title ?? t('Mon compte')}
+          </h1>
+          {action && !content ? action : null}
+        </div>
       ) : null}
       {content ?? (
         <>

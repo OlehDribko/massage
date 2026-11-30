@@ -35,6 +35,8 @@ export async function loadFirebase(options, { emulatorUrl } = {}) {
     linkWithCredential,
     linkWithPopup,
     onAuthStateChanged,
+    reauthenticateWithCredential,
+    reauthenticateWithPopup,
     reload,
     sendEmailVerification,
     sendPasswordResetEmail,
@@ -43,6 +45,7 @@ export async function loadFirebase(options, { emulatorUrl } = {}) {
     signInWithEmailAndPassword,
     signInWithPopup,
     signOut,
+    updatePassword,
     verifyBeforeUpdateEmail,
   } = authSdk;
 
@@ -85,5 +88,12 @@ export async function loadFirebase(options, { emulatorUrl } = {}) {
     reloadUser: (user) => reload(user),
     verifyBeforeUpdateEmail: (user, email) =>
       verifyBeforeUpdateEmail(user, email),
+    updatePassword: (user, password) => updatePassword(user, password),
+    reauthenticateWithPassword: (user, password) =>
+      reauthenticateWithCredential(
+        user,
+        EmailAuthProvider.credential(user.email, password)
+      ),
+    reauthenticateWithGoogle: (user) => reauthenticateWithPopup(user, google()),
   };
 }

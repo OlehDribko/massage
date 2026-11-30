@@ -7,7 +7,6 @@ const messages = {
   'Mon compte': 'Мой кабинет',
   'Espace client': 'Личный кабинет',
   'Chargement…': 'Загрузка…',
-  'Mon rendez-vous': 'Моя запись',
   'Mes réservations': 'Мои записи',
   Connexion: 'Вход',
   'Confirmer l’inscription': 'Подтверждение подписки',
@@ -49,26 +48,15 @@ const messages = {
     'Сейчас нет услуг, доступных для записи.',
   Désabonnement: 'Отписка',
   'Se <accent>désabonner</accent>': '<accent>Отписаться</accent>',
-  'Modifier mon adresse e-mail': 'Изменить адрес e-mail',
   'Adresse e-mail invalide.': 'Неверный адрес e-mail.',
-  'C’est déjà votre adresse actuelle.': 'Это уже ваш текущий адрес.',
-  'Un lien de confirmation a été envoyé à {email}. Votre adresse changera après l’ouverture de ce lien ; vous devrez alors vous reconnecter.':
-    'Ссылка для подтверждения отправлена на {email}. Адрес изменится после того, как вы её откроете; затем нужно будет войти снова.',
-  'Nouvelle adresse e-mail': 'Новый адрес e-mail',
   'Envoi…': 'Отправка…',
-  'Envoyer le lien': 'Отправить ссылку',
   Fermer: 'Закрыть',
   'Vous n’êtes pas inscrit·e à la newsletter.': 'Вы не подписаны на рассылку.',
-  'Inscription en attente : ouvrez le lien de confirmation reçu par e-mail.':
-    'Подписка ожидает подтверждения: откройте ссылку из письма.',
   'Vous êtes inscrit·e à la newsletter.': 'Вы подписаны на рассылку.',
-  'Vous êtes désinscrit·e. Les e-mails liés à vos rendez-vous ne sont pas concernés.':
-    'Вы отписались. Писем о ваших записях это не касается.',
   'Le statut de la newsletter s’affiche une fois votre adresse e-mail confirmée.':
     'Статус рассылки появится после подтверждения вашего адреса e-mail.',
   'L’inscription à la newsletter n’est pas encore ouverte.':
     'Подписка на рассылку ещё не открыта.',
-  'Recevoir la newsletter du cabinet': 'Получать рассылку кабинета',
   'Enregistrement…': 'Сохранение…',
   Enregistrer: 'Сохранить',
   'Renvoyer l’e-mail de confirmation': 'Отправить письмо подтверждения ещё раз',
@@ -90,9 +78,6 @@ const messages = {
   'Votre nom et votre téléphone sont nécessaires pour réserver.':
     'Для записи нужны ваше имя и номер телефона.',
   'Adresse e-mail': 'Адрес e-mail',
-  '(confirmée)': '(подтверждён)',
-  '(non confirmée)': '(не подтверждён)',
-  'Mode de connexion': 'Способ входа',
   'Confirmez votre adresse e-mail': 'Подтвердите адрес e-mail',
   'Un lien de confirmation a été envoyé à {email}. Après l’avoir ouvert, revenez ici et actualisez votre statut.':
     'Ссылка для подтверждения отправлена на {email}. Открыв её, вернитесь сюда и обновите статус.',
@@ -216,52 +201,26 @@ const messages = {
   'Chargement du rendez-vous…': 'Загрузка записи…',
   'Rendez-vous introuvable.': 'Запись не найдена.',
   'Rendez-vous déplacé au {date}.': 'Запись перенесена на {date}.',
-  'Le rendez-vous est déjà à cet horaire.':
-    'Запись уже назначена на это время.',
   'Rendez-vous annulé.': 'Запись отменена.',
   Itinéraire: 'Маршрут',
   'Report en ligne': 'Перенос онлайн',
-  'avant le {date}': 'до {date}',
   'n’est plus possible (moins de 12 h)': 'уже невозможен (менее чем за 12 ч)',
-  'jusqu’à l’heure du rendez-vous': 'до времени записи',
-  Déplacer: 'Перенести',
   'Annuler le rendez-vous': 'Отменить запись',
   'Votre rendez-vous est confirmé.': 'Ваша запись подтверждена.',
   'Le règlement se fait sur place.': 'Оплата на месте.',
-  'Gérer le rendez-vous': 'Управлять записью',
   ' — motif : {reason}': ' — причина: {reason}',
-  'Choisissez un nouvel horaire': 'Выберите новое время',
-  'Choisir cet horaire': 'Выбрать это время',
   Historique: 'История',
-  'Déplacer le rendez-vous ?': 'Перенести запись?',
-  'Nouvel horaire : {date}. La prestation et le tarif restent les mêmes.':
-    'Новое время: {date}. Услуга и стоимость остаются прежними.',
   'Annuler ce rendez-vous ?': 'Отменить эту запись?',
   'Oui, annuler': 'Да, отменить',
   Garder: 'Оставить',
-  'Plutôt déplacer': 'Лучше перенести',
-  'L’horaire sera libéré pour quelqu’un d’autre. Cette action est définitive — vous pouvez aussi simplement le déplacer.':
-    'Это время освободится для других. Действие нельзя отменить — вы также можете просто перенести запись.',
-  'L’horaire sera libéré pour quelqu’un d’autre. Cette action est définitive.':
-    'Это время освободится для других. Действие нельзя отменить.',
-  'Mon <accent>rendez-vous</accent>': 'Моя <accent>запись</accent>',
-  Tout: 'Все',
   Passés: 'Прошедшие',
   Annulés: 'Отменённые',
   'Aujourd’hui': 'Сегодня',
-  Demain: 'Завтра',
-  'Dans {n} jours': 'Через {n} дн.',
   'Réserver à nouveau': 'Записаться снова',
   'Chargement de vos réservations…': 'Загрузка ваших записей…',
-  'Vous n’avez pas encore de réservation.': 'У вас ещё нет записей.',
-  'Réserver un soin': 'Записаться на процедуру',
   'Prochain rendez-vous': 'Ближайшая запись',
   'En cours': 'В процессе',
-  Gérer: 'Управлять',
-  'Aucun rendez-vous à venir.': 'Ближайших записей нет.',
-  Ensuite: 'Далее',
   'Filtrer l’historique': 'Фильтр истории',
-  'Aucun rendez-vous dans cette catégorie.': 'В этой категории записей нет.',
   'Mes <accent>réservations</accent>': 'Мои <accent>записи</accent>',
   'Voir les {n} forfaits — jusqu’à {percent} % d’économie':
     'Посмотреть абонементы ({n}) — экономия до {percent} %',
@@ -493,7 +452,6 @@ const messages = {
   'Avis clients': 'Отзывы клиентов',
   'Avis Planity': 'Отзыв на Planity',
   '{rating} sur 5': '{rating} из 5',
-  'Reprendre le défilement des avis': 'Возобновить прокрутку отзывов',
   'Lire la vidéo': 'Воспроизвести видео',
   'Mettre en pause la vidéo': 'Приостановить видео',
   Choisir: 'Выбрать',
@@ -503,7 +461,6 @@ const messages = {
   'Endospheres therapy': 'Endospheres-терапия',
   'Massage lymphatique': 'Лимфатический массаж',
   'Massage anti-cellulite': 'Антицеллюлитный массаж',
-  'Mettre en pause le défilement des avis': 'Приостановить прокрутку отзывов',
   'Avis précédent': 'Предыдущий отзыв',
   'Avis suivant': 'Следующий отзыв',
   Retour: 'Назад',
@@ -821,6 +778,138 @@ const messages = {
   'La thérapie Endosphères est une technologie de massage esthétique par micro-vibrations et compression. Elle aide à réduire la cellulite et les gonflements, améliore la tonicité de la peau et redessine les contours du corps, sans douleur.':
     'Endospheres-терапия — технология эстетического массажа микровибрацией и компрессией. Она помогает уменьшить целлюлит и отёки, улучшает тонус кожи и моделирует контуры тела, без боли.',
   Populaires: 'Популярные',
+  // Profile (designer mock-up 931:1628)
+  'Saisissez votre nom et prénom.': 'Введите имя и фамилию.',
+  'Saisissez le numéro au format international, par exemple +33612345678.':
+    'Введите номер в международном формате, например +33612345678.',
+  'Numéro de téléphone': 'Номер телефона',
+  'Saisissez le numéro au format international, par exemple +33…':
+    'Введите номер в международном формате, например +33…',
+  'Vos données ont bien été enregistrées.': 'Ваши данные успешно сохранены.',
+  'Impossible d’enregistrer les modifications. Réessayez.':
+    'Не удалось сохранить изменения. Попробуйте ещё раз.',
+  'Supprimer mon compte': 'Удалить мою учётную запись',
+  'Supprimer votre compte ?': 'Удалить учётную запись?',
+  'Impossible de supprimer le compte. Réessayez.':
+    'Не удалось удалить учётную запись. Попробуйте ещё раз.',
+  Supprimer: 'Удалить',
+  Conserver: 'Оставить',
+  'Cette action est irréversible. Après la suppression :':
+    'Это действие нельзя отменить. После удаления:',
+  'nous effaçons votre profil : nom, adresse e-mail et numéro de téléphone ;':
+    'мы удалим ваш профиль: имя, адрес электронной почты и номер телефона;',
+  'vous ne pourrez plus vous connecter avec Google ni avec un mot de passe à cette adresse ;':
+    'войти через Google или по паролю с этим адресом больше не получится;',
+  'l’historique de vos visites reste au cabinet pendant 2 ans, puis il est anonymisé ;':
+    'история ваших визитов хранится в студии ещё 2 года, после чего она будет обезличена;',
+  'votre inscription à la newsletter ne change pas : désinscription possible avec le lien de chaque e-mail.':
+    'подписка на рассылку не изменится: отписаться можно по ссылке в любом письме.',
+  'Impossible de supprimer votre compte pour l’instant':
+    'Сейчас удалить учётную запись нельзя',
+  'Vous avez des rendez-vous à venir. Annulez-les pour pouvoir supprimer votre compte :':
+    'У вас есть запланированные записи. Отмените их, чтобы удалить учётную запись:',
+  'Votre séance est en cours. Vous pourrez supprimer votre compte une fois qu’elle sera terminée.':
+    'Сейчас идёт ваш сеанс. Удалить учётную запись можно будет после его окончания.',
+  'Votre demande de carte cadeau est en cours de traitement. Attendez qu’elle soit traitée ou contactez le cabinet.':
+    'Ваша заявка на подарочный сертификат ещё обрабатывается. Дождитесь её завершения или свяжитесь со студией.',
+  'Vos préférences de newsletter ont bien été enregistrées.':
+    'Настройки рассылки успешно сохранены.',
+  'Recevoir les actualités et les offres': 'Получать новости и предложения',
+  'Confirmez votre inscription avec le lien de l’e-mail envoyé à {email}.':
+    'Подтвердите подписку по ссылке в письме, которое мы отправили на {email}.',
+  'Adresse de connexion :': 'Адрес для входа:',
+  'Mot de passe actuel incorrect.': 'Текущий пароль неверный.',
+  'Au moins 8 caractères, dont une lettre et un chiffre.':
+    'Не менее 8 символов, среди них буква и цифра.',
+  'Ajoutez un mot de passe pour vous connecter aussi avec votre adresse e-mail.':
+    'Добавьте пароль, чтобы также входить по электронной почте.',
+  'Pour changer de mot de passe, saisissez le mot de passe actuel, puis le nouveau.':
+    'Чтобы изменить пароль, введите текущий пароль, а затем — новый.',
+  'Pour changer de mot de passe, saisissez le nouveau et répétez-le.':
+    'Чтобы изменить пароль, введите новый и повторите его.',
+  'Mot de passe actuel': 'Текущий пароль',
+  'Nouveau mot de passe': 'Новый пароль',
+  'Répétez le mot de passe': 'Повторите пароль',
+  'Répétez le nouveau mot de passe': 'Повторите новый пароль',
+  'Ajouter un mot de passe': 'Добавить пароль',
+  'Changer le mot de passe': 'Изменить пароль',
+  'Le mot de passe a bien été ajouté.': 'Пароль успешно добавлен.',
+  'Le mot de passe a bien été modifié.': 'Пароль успешно изменён.',
+  'Modifications non enregistrées': 'Несохранённые изменения',
+  Quitter: 'Выйти',
+  'Continuer la modification': 'Продолжить редактирование',
+  'Vous avez modifié votre profil sans l’enregistrer. Si vous quittez maintenant, les modifications seront perdues.':
+    'Вы изменили данные профиля, но не сохранили их. Если выйти сейчас, изменения будут потеряны.',
+  'Saisissez votre mot de passe actuel.': 'Введите текущий пароль.',
+  'Le mot de passe doit contenir au moins 8 caractères, dont une lettre et un chiffre.':
+    'Пароль должен содержать не менее 8 символов, среди них букву и цифру.',
+  'Répétez le mot de passe.': 'Повторите пароль.',
+  'Les mots de passe ne correspondent pas.': 'Пароли не совпадают.',
+  // « Мої записи » (designer mock-up 949:2914)
+  '{duration}, jusqu’à {time}': '{duration}, до {time}',
+  '{date} à {time}': '{date} в {time}',
+  'Déplacé le {date}': 'Перенесено {date}',
+  'Annulé le {date}': 'Отменено {date}',
+  'Créé le {date}': 'Создано {date}',
+  Replier: 'Свернуть',
+  Carte: 'Карта',
+  'itinéraire vers le cabinet': 'маршрут до кабинета',
+  '{price} · règlement au cabinet': '{price} · оплата в кабинете',
+  'Ajouter au calendrier': 'Добавить в календарь',
+  'Déplacer le rendez-vous': 'Перенести запись',
+  'Vous pouvez déplacer ce rendez-vous en ligne jusqu’à aujourd’hui, {time}.':
+    'Перенести запись онлайн можно до сегодня, {time}.',
+  'Vous pouvez déplacer ce rendez-vous en ligne jusqu’au {date}, {time}.':
+    'Перенести запись онлайн можно до {date}, {time}.',
+  'Le report en ligne n’est plus possible : il reste moins de 12 h avant le rendez-vous.':
+    'Онлайн-перенос уже недоступен: до записи осталось меньше 12 часов.',
+  Tous: 'Все',
+  'Un autre massage': 'Выбрать другой массаж',
+  'Le même massage': 'Тот же массаж',
+  'Souhaitez-vous réserver à nouveau « {service} » ou choisir un autre massage ?':
+    'Хотите снова записаться на «{service}» или выбрать другой массаж?',
+  'Vous n’avez pas encore de rendez-vous': 'У вас ещё нет записей',
+  'Lorsque vous réserverez un massage, vos prochains rendez-vous et l’historique de vos visites apparaîtront ici.':
+    'Когда вы запишетесь на массаж, здесь появятся ваши ближайшие записи и история посещений.',
+  'Aucun rendez-vous à venir pour le moment': 'Ближайших записей пока нет',
+  'Choisissez un massage et un horaire : votre nouveau rendez-vous apparaîtra ici.':
+    'Выберите массаж и удобное время — новая запись появится здесь.',
+  'Rendez-vous suivants': 'Следующие запланированные записи',
+  'Afficher le détail': 'Показать детали',
+  'Aucun rendez-vous annulé.': 'Отменённых записей нет.',
+  'Aucun rendez-vous passé.': 'Прошедших записей нет.',
+  '{shown} sur {total} rendez-vous affichés.':
+    'Показано {shown} из {total} записей.',
+  'Afficher plus': 'Показать ещё',
+  'Annuler le rendez-vous ?': 'Отменить запись?',
+  Annuler: 'Отменить',
+  'L’annulation en ligne est possible jusqu’au début du rendez-vous.':
+    'Онлайн-отмена доступна до начала записи.',
+  'Actuellement : {when} – {end}': 'Сейчас: {when} – {end}',
+  'Report en ligne possible jusqu’à aujourd’hui, {time}, soit 12 h avant le début de la séance.':
+    'Онлайн-перенос доступен до сегодня, {time} — за 12 ч до начала сеанса.',
+  'Report en ligne possible jusqu’au {date}, {time}, soit 12 h avant le début de la séance.':
+    'Онлайн-перенос доступен до {date}, {time} — за 12 ч до начала сеанса.',
+  'Nouvelle date': 'Новая дата',
+  'Masquer le calendrier': 'Скрыть календарь',
+  'Ouvrir le calendrier': 'Открыть календарь',
+  'Recherche des horaires disponibles…': 'Ищем свободное время…',
+  'Jours précédents': 'Предыдущие дни',
+  complet: 'нет свободного времени',
+  'Jours suivants': 'Следующие дни',
+  'Nouvel horaire': 'Новое время',
+  'Aucun horaire disponible pour le moment.': 'Сейчас свободного времени нет.',
+  'Réserver une prestation': 'Записаться на услугу',
+  'Rendez-vous confirmé': 'Запись подтверждена',
+  'jusqu’au dimanche {date}, {time}': 'до воскресенья, {date}, {time}',
+  'jusqu’au lundi {date}, {time}': 'до понедельника, {date}, {time}',
+  'jusqu’au mardi {date}, {time}': 'до вторника, {date}, {time}',
+  'jusqu’au mercredi {date}, {time}': 'до среды, {date}, {time}',
+  'jusqu’au jeudi {date}, {time}': 'до четверга, {date}, {time}',
+  'jusqu’au vendredi {date}, {time}': 'до пятницы, {date}, {time}',
+  'jusqu’au samedi {date}, {time}': 'до субботы, {date}, {time}',
+  'jusqu’au début du rendez-vous': 'до начала записи',
+  'Voir mes réservations': 'Перейти к моим записям',
 };
 
 export default messages;

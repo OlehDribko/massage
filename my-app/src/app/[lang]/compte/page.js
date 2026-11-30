@@ -2,7 +2,6 @@ import { Suspense } from 'react';
 
 import AccountPanel from '@/components/auth/AccountPanel';
 import Header from '@/components/layout/Header';
-import SectionEyebrow from '@/components/ui/SectionEyebrow';
 import { getT, setRequestLocale } from '@/i18n/server';
 
 // The profile is fetched in the browser for the signed-in user only — the
@@ -21,9 +20,16 @@ export default async function ComptePage({ params }) {
   return (
     <>
       <Header variant="solid" />
-      <main className="px-page flex-1 py-16 sm:py-24">
-        <div className="mx-auto flex w-full max-w-[48rem] flex-col gap-10">
-          <SectionEyebrow>{t('Espace client')}</SectionEyebrow>
+      {/* Figma « Мій профіль » (931:1630 / 931:2161): 772 px column, 96 px
+          from the header (phone 48), 120 px above the footer. */}
+      <main className="px-page flex-1 pt-12 pb-20 sm:pt-24 sm:pb-30">
+        <div className="mx-auto flex w-full max-w-[772px] flex-col gap-5 sm:gap-10">
+          <div className="flex items-center gap-6">
+            <p className="font-montserrat text-label-sm font-medium whitespace-nowrap text-gray-800 uppercase">
+              {t('Espace client')}
+            </p>
+            <span aria-hidden className="bg-third-200 h-px w-[120px] min-w-0" />
+          </div>
           {/* Reads ?retour= (browser only). */}
           <Suspense
             fallback={

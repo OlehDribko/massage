@@ -8,7 +8,6 @@ const messages = {
   'Mon compte': 'My account',
   'Espace client': 'Client area',
   'Chargement…': 'Loading…',
-  'Mon rendez-vous': 'My appointment',
   'Mes réservations': 'My bookings',
   Connexion: 'Sign in',
   'Confirmer l’inscription': 'Confirm your subscription',
@@ -50,28 +49,17 @@ const messages = {
     'No treatment is open for booking.',
   Désabonnement: 'Unsubscribe',
   'Se <accent>désabonner</accent>': '<accent>Unsubscribe</accent>',
-  'Modifier mon adresse e-mail': 'Change my email address',
   'Adresse e-mail invalide.': 'Invalid email address.',
-  'C’est déjà votre adresse actuelle.': 'This is already your current address.',
-  'Un lien de confirmation a été envoyé à {email}. Votre adresse changera après l’ouverture de ce lien ; vous devrez alors vous reconnecter.':
-    'A confirmation link has been sent to {email}. Your address will change once you open this link; you will then need to sign in again.',
-  'Nouvelle adresse e-mail': 'New email address',
   'Envoi…': 'Sending…',
-  'Envoyer le lien': 'Send the link',
   Fermer: 'Close',
   'Vous n’êtes pas inscrit·e à la newsletter.':
     'You are not subscribed to the newsletter.',
-  'Inscription en attente : ouvrez le lien de confirmation reçu par e-mail.':
-    'Subscription pending: open the confirmation link you received by email.',
   'Vous êtes inscrit·e à la newsletter.':
     'You are subscribed to the newsletter.',
-  'Vous êtes désinscrit·e. Les e-mails liés à vos rendez-vous ne sont pas concernés.':
-    'You are unsubscribed. Emails about your appointments are not affected.',
   'Le statut de la newsletter s’affiche une fois votre adresse e-mail confirmée.':
     'The newsletter status is shown once your email address is confirmed.',
   'L’inscription à la newsletter n’est pas encore ouverte.':
     'Newsletter sign-up is not open yet.',
-  'Recevoir la newsletter du cabinet': 'Receive the practice’s newsletter',
   'Enregistrement…': 'Saving…',
   Enregistrer: 'Save',
   'Renvoyer l’e-mail de confirmation': 'Resend the confirmation email',
@@ -93,9 +81,6 @@ const messages = {
   'Votre nom et votre téléphone sont nécessaires pour réserver.':
     'Your name and phone number are needed to book.',
   'Adresse e-mail': 'Email address',
-  '(confirmée)': '(confirmed)',
-  '(non confirmée)': '(not confirmed)',
-  'Mode de connexion': 'Sign-in method',
   'Confirmez votre adresse e-mail': 'Confirm your email address',
   'Un lien de confirmation a été envoyé à {email}. Après l’avoir ouvert, revenez ici et actualisez votre statut.':
     'A confirmation link has been sent to {email}. Once you have opened it, come back here and refresh your status.',
@@ -220,52 +205,26 @@ const messages = {
   'Chargement du rendez-vous…': 'Loading the appointment…',
   'Rendez-vous introuvable.': 'Appointment not found.',
   'Rendez-vous déplacé au {date}.': 'Appointment moved to {date}.',
-  'Le rendez-vous est déjà à cet horaire.':
-    'The appointment is already at this time.',
   'Rendez-vous annulé.': 'Appointment cancelled.',
   Itinéraire: 'Directions',
   'Report en ligne': 'Online rescheduling',
-  'avant le {date}': 'before {date}',
   'n’est plus possible (moins de 12 h)': 'no longer possible (less than 12 h)',
-  'jusqu’à l’heure du rendez-vous': 'until the time of the appointment',
-  Déplacer: 'Reschedule',
   'Annuler le rendez-vous': 'Cancel the appointment',
   'Votre rendez-vous est confirmé.': 'Your appointment is confirmed.',
   'Le règlement se fait sur place.': 'Payment is made on site.',
-  'Gérer le rendez-vous': 'Manage the appointment',
   ' — motif : {reason}': ' — reason: {reason}',
-  'Choisissez un nouvel horaire': 'Choose a new time',
-  'Choisir cet horaire': 'Choose this time',
   Historique: 'History',
-  'Déplacer le rendez-vous ?': 'Reschedule the appointment?',
-  'Nouvel horaire : {date}. La prestation et le tarif restent les mêmes.':
-    'New time: {date}. The treatment and the price stay the same.',
   'Annuler ce rendez-vous ?': 'Cancel this appointment?',
   'Oui, annuler': 'Yes, cancel',
   Garder: 'Keep it',
-  'Plutôt déplacer': 'Reschedule instead',
-  'L’horaire sera libéré pour quelqu’un d’autre. Cette action est définitive — vous pouvez aussi simplement le déplacer.':
-    'The time slot will be released for someone else. This cannot be undone — you can also simply reschedule it.',
-  'L’horaire sera libéré pour quelqu’un d’autre. Cette action est définitive.':
-    'The time slot will be released for someone else. This cannot be undone.',
-  'Mon <accent>rendez-vous</accent>': 'My <accent>appointment</accent>',
-  Tout: 'All',
   Passés: 'Past',
   Annulés: 'Cancelled',
   'Aujourd’hui': 'Today',
-  Demain: 'Tomorrow',
-  'Dans {n} jours': 'In {n} days',
   'Réserver à nouveau': 'Book again',
   'Chargement de vos réservations…': 'Loading your bookings…',
-  'Vous n’avez pas encore de réservation.': 'You don’t have any bookings yet.',
-  'Réserver un soin': 'Book a treatment',
   'Prochain rendez-vous': 'Next appointment',
   'En cours': 'In progress',
-  Gérer: 'Manage',
-  'Aucun rendez-vous à venir.': 'No upcoming appointment.',
-  Ensuite: 'Later',
   'Filtrer l’historique': 'Filter the history',
-  'Aucun rendez-vous dans cette catégorie.': 'No appointment in this category.',
   'Mes <accent>réservations</accent>': 'My <accent>bookings</accent>',
   'Voir les {n} forfaits — jusqu’à {percent} % d’économie':
     'See the {n} packages — save up to {percent}%',
@@ -493,7 +452,6 @@ const messages = {
   'Avis clients': 'Client reviews',
   'Avis Planity': 'Planity review',
   '{rating} sur 5': '{rating} out of 5',
-  'Reprendre le défilement des avis': 'Resume the reviews slideshow',
   'Lire la vidéo': 'Play the video',
   'Mettre en pause la vidéo': 'Pause the video',
   Choisir: 'Choose',
@@ -503,7 +461,6 @@ const messages = {
   'Endospheres therapy': 'Endospheres therapy',
   'Massage lymphatique': 'Lymphatic massage',
   'Massage anti-cellulite': 'Anti-cellulite massage',
-  'Mettre en pause le défilement des avis': 'Pause the reviews slideshow',
   'Avis précédent': 'Previous review',
   'Avis suivant': 'Next review',
   Retour: 'Back',
@@ -810,6 +767,138 @@ const messages = {
   'La thérapie Endosphères est une technologie de massage esthétique par micro-vibrations et compression. Elle aide à réduire la cellulite et les gonflements, améliore la tonicité de la peau et redessine les contours du corps, sans douleur.':
     'Endospheres therapy is an aesthetic massage technology using micro-vibration and compression. It helps reduce cellulite and swelling, improves skin tone and reshapes the body’s contours, painlessly.',
   Populaires: 'Popular',
+  // Profile (designer mock-up 931:1628)
+  'Saisissez votre nom et prénom.': 'Enter your first and last name.',
+  'Saisissez le numéro au format international, par exemple +33612345678.':
+    'Enter the number in international format, for example +33612345678.',
+  'Numéro de téléphone': 'Phone number',
+  'Saisissez le numéro au format international, par exemple +33…':
+    'Enter the number in international format, for example +33…',
+  'Vos données ont bien été enregistrées.': 'Your details have been saved.',
+  'Impossible d’enregistrer les modifications. Réessayez.':
+    'Your changes could not be saved. Please try again.',
+  'Supprimer mon compte': 'Delete my account',
+  'Supprimer votre compte ?': 'Delete your account?',
+  'Impossible de supprimer le compte. Réessayez.':
+    'Your account could not be deleted. Please try again.',
+  Supprimer: 'Delete',
+  Conserver: 'Keep',
+  'Cette action est irréversible. Après la suppression :':
+    'This cannot be undone. After deletion:',
+  'nous effaçons votre profil : nom, adresse e-mail et numéro de téléphone ;':
+    'we erase your profile: name, email address and phone number;',
+  'vous ne pourrez plus vous connecter avec Google ni avec un mot de passe à cette adresse ;':
+    'you will no longer be able to sign in with Google or a password at this address;',
+  'l’historique de vos visites reste au cabinet pendant 2 ans, puis il est anonymisé ;':
+    'the history of your visits stays with the studio for 2 years, then it is anonymised;',
+  'votre inscription à la newsletter ne change pas : désinscription possible avec le lien de chaque e-mail.':
+    'your newsletter subscription does not change: you can unsubscribe with the link in any email.',
+  'Impossible de supprimer votre compte pour l’instant':
+    'Your account cannot be deleted yet',
+  'Vous avez des rendez-vous à venir. Annulez-les pour pouvoir supprimer votre compte :':
+    'You have upcoming appointments. Cancel them to be able to delete your account:',
+  'Votre séance est en cours. Vous pourrez supprimer votre compte une fois qu’elle sera terminée.':
+    'Your session is in progress. You can delete your account once it has ended.',
+  'Votre demande de carte cadeau est en cours de traitement. Attendez qu’elle soit traitée ou contactez le cabinet.':
+    'Your gift card request is still being processed. Wait until it has been handled or contact the studio.',
+  'Vos préférences de newsletter ont bien été enregistrées.':
+    'Your newsletter preferences have been saved.',
+  'Recevoir les actualités et les offres': 'Receive news and offers',
+  'Confirmez votre inscription avec le lien de l’e-mail envoyé à {email}.':
+    'Confirm your subscription with the link in the email sent to {email}.',
+  'Adresse de connexion :': 'Sign-in address:',
+  'Mot de passe actuel incorrect.': 'The current password is incorrect.',
+  'Au moins 8 caractères, dont une lettre et un chiffre.':
+    'At least 8 characters, including a letter and a digit.',
+  'Ajoutez un mot de passe pour vous connecter aussi avec votre adresse e-mail.':
+    'Add a password to also sign in with your email address.',
+  'Pour changer de mot de passe, saisissez le mot de passe actuel, puis le nouveau.':
+    'To change your password, enter the current one, then the new one.',
+  'Pour changer de mot de passe, saisissez le nouveau et répétez-le.':
+    'To change your password, enter the new one and repeat it.',
+  'Mot de passe actuel': 'Current password',
+  'Nouveau mot de passe': 'New password',
+  'Répétez le mot de passe': 'Repeat the password',
+  'Répétez le nouveau mot de passe': 'Repeat the new password',
+  'Ajouter un mot de passe': 'Add a password',
+  'Changer le mot de passe': 'Change password',
+  'Le mot de passe a bien été ajouté.': 'Your password has been added.',
+  'Le mot de passe a bien été modifié.': 'Your password has been changed.',
+  'Modifications non enregistrées': 'Unsaved changes',
+  Quitter: 'Leave',
+  'Continuer la modification': 'Continue editing',
+  'Vous avez modifié votre profil sans l’enregistrer. Si vous quittez maintenant, les modifications seront perdues.':
+    'You have changed your profile without saving it. If you leave now, your changes will be lost.',
+  'Saisissez votre mot de passe actuel.': 'Enter your current password.',
+  'Le mot de passe doit contenir au moins 8 caractères, dont une lettre et un chiffre.':
+    'The password must have at least 8 characters, including a letter and a digit.',
+  'Répétez le mot de passe.': 'Repeat the password.',
+  'Les mots de passe ne correspondent pas.': 'The passwords do not match.',
+  // « Мої записи » (designer mock-up 949:2914)
+  '{duration}, jusqu’à {time}': '{duration}, until {time}',
+  '{date} à {time}': '{date} at {time}',
+  'Déplacé le {date}': 'Moved on {date}',
+  'Annulé le {date}': 'Cancelled on {date}',
+  'Créé le {date}': 'Created on {date}',
+  Replier: 'Collapse',
+  Carte: 'Map',
+  'itinéraire vers le cabinet': 'directions to the studio',
+  '{price} · règlement au cabinet': '{price} · payment at the studio',
+  'Ajouter au calendrier': 'Add to calendar',
+  'Déplacer le rendez-vous': 'Reschedule',
+  'Vous pouvez déplacer ce rendez-vous en ligne jusqu’à aujourd’hui, {time}.':
+    'You can reschedule this appointment online until today, {time}.',
+  'Vous pouvez déplacer ce rendez-vous en ligne jusqu’au {date}, {time}.':
+    'You can reschedule this appointment online until {date}, {time}.',
+  'Le report en ligne n’est plus possible : il reste moins de 12 h avant le rendez-vous.':
+    'Online rescheduling is no longer possible: less than 12 hours remain before the appointment.',
+  Tous: 'All',
+  'Un autre massage': 'Another massage',
+  'Le même massage': 'The same massage',
+  'Souhaitez-vous réserver à nouveau « {service} » ou choisir un autre massage ?':
+    'Would you like to book “{service}” again or choose another massage?',
+  'Vous n’avez pas encore de rendez-vous': 'You have no appointments yet',
+  'Lorsque vous réserverez un massage, vos prochains rendez-vous et l’historique de vos visites apparaîtront ici.':
+    'When you book a massage, your upcoming appointments and the history of your visits will appear here.',
+  'Aucun rendez-vous à venir pour le moment': 'No upcoming appointments yet',
+  'Choisissez un massage et un horaire : votre nouveau rendez-vous apparaîtra ici.':
+    'Choose a massage and a convenient time: your new appointment will appear here.',
+  'Rendez-vous suivants': 'Next scheduled appointments',
+  'Afficher le détail': 'Show details',
+  'Aucun rendez-vous annulé.': 'No cancelled appointments.',
+  'Aucun rendez-vous passé.': 'No past appointments.',
+  '{shown} sur {total} rendez-vous affichés.':
+    '{shown} of {total} appointments shown.',
+  'Afficher plus': 'Show more',
+  'Annuler le rendez-vous ?': 'Cancel the appointment?',
+  Annuler: 'Cancel',
+  'L’annulation en ligne est possible jusqu’au début du rendez-vous.':
+    'Online cancellation is possible until the appointment starts.',
+  'Actuellement : {when} – {end}': 'Currently: {when} – {end}',
+  'Report en ligne possible jusqu’à aujourd’hui, {time}, soit 12 h avant le début de la séance.':
+    'Online rescheduling is available until today, {time}, 12 hours before the session starts.',
+  'Report en ligne possible jusqu’au {date}, {time}, soit 12 h avant le début de la séance.':
+    'Online rescheduling is available until {date}, {time}, 12 hours before the session starts.',
+  'Nouvelle date': 'New date',
+  'Masquer le calendrier': 'Hide calendar',
+  'Ouvrir le calendrier': 'Open calendar',
+  'Recherche des horaires disponibles…': 'Looking for available times…',
+  'Jours précédents': 'Previous days',
+  complet: 'fully booked',
+  'Jours suivants': 'Next days',
+  'Nouvel horaire': 'New time',
+  'Aucun horaire disponible pour le moment.': 'No times available for now.',
+  'Réserver une prestation': 'Book a service',
+  'Rendez-vous confirmé': 'Appointment confirmed',
+  'jusqu’au dimanche {date}, {time}': 'until Sunday, {date}, {time}',
+  'jusqu’au lundi {date}, {time}': 'until Monday, {date}, {time}',
+  'jusqu’au mardi {date}, {time}': 'until Tuesday, {date}, {time}',
+  'jusqu’au mercredi {date}, {time}': 'until Wednesday, {date}, {time}',
+  'jusqu’au jeudi {date}, {time}': 'until Thursday, {date}, {time}',
+  'jusqu’au vendredi {date}, {time}': 'until Friday, {date}, {time}',
+  'jusqu’au samedi {date}, {time}': 'until Saturday, {date}, {time}',
+  'jusqu’au début du rendez-vous': 'until the appointment starts',
+  'Voir mes réservations': 'Go to my bookings',
 };
 
 export default messages;
