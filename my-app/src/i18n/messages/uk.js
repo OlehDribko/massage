@@ -916,6 +916,7 @@ const messages = {
   'jusqu’au samedi {date}, {time}': 'до суботи, {date}, {time}',
   'jusqu’au début du rendez-vous': 'до початку запису',
   'Voir mes réservations': 'Перейти до моїх записів',
+  'Lire la suite': 'Читати повністю',
 };
 
 export default messages;
