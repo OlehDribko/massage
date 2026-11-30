@@ -199,6 +199,8 @@ export default function HomeMotion() {
 
         /* Lists and paragraphs of a block arrive one after another. */
         for (const list of section.querySelectorAll('ul, dl')) {
+          // Lists that animate themselves (the next reviews) are left alone.
+          if (list.closest('[data-motion="self"]')) continue;
           const items = list.querySelectorAll(':scope > li, :scope > div');
           if (!items.length) continue;
           gsap.from(items, {

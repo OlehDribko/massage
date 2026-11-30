@@ -259,16 +259,17 @@ export default function TestimonialsSection({ id }) {
             </div>
             {/* The new review slides in while the previous one slides out,
                 both in the same grid cell (globals.css). The invisible copies
-                of every review hold the cell at the tallest one. */}
+                of every review hold the cell at the tallest one (divs, so
+                HomeMotion's paragraph reveal leaves them alone). */}
             <div className="relative grid">
               {items.map((review, index) => (
-                <p
+                <div
                   key={`size-${index}`}
                   aria-hidden
                   className={`${QUOTE} ${quoteSize(review.quote)} invisible`}
                 >
                   « {review.quote} »
-                </p>
+                </div>
               ))}
               {leaving && leaving.index !== current ? (
                 <blockquote
@@ -308,7 +309,14 @@ export default function TestimonialsSection({ id }) {
         </div>
 
         {/* Mobile mock-up: only the featured review. */}
-        <ul className="hidden flex-col gap-10 lg:flex lg:w-[554px] lg:shrink-0">
+        {/* data-motion="self": the items slide in by themselves (CSS);
+            HomeMotion must not animate them too — its reveal read their
+            opacity during the CSS delay (0) and left them invisible until
+            the first change. */}
+        <ul
+          data-motion="self"
+          className="hidden flex-col gap-10 lg:flex lg:w-[554px] lg:shrink-0"
+        >
           {following.map(({ index: key, review }, index) => (
             <li
               key={key}
@@ -316,13 +324,22 @@ export default function TestimonialsSection({ id }) {
               className={`slide-${direction} flex flex-col gap-8 ${index ? 'border-t border-black/7 pt-10' : ''}`}
             >
               <RatingStars count={Math.round(review.rating)} />
-              {/* Always 4 lines high (the longest review fits in 4). */}
-              <blockquote
-                lang="fr"
-                className="font-montserrat text-body-lg line-clamp-4 min-h-[4lh] text-gray-900"
-              >
-                « {review.quote} »
-              </blockquote>
+              {/* Whole review, always as tall as the longest one: every
+                  review sits invisibly in the same grid cell. */}
+              <div className="font-montserrat text-body-lg grid text-gray-900">
+                {items.map((other, otherIndex) => (
+                  <p
+                    key={otherIndex}
+                    aria-hidden
+                    className="invisible [grid-area:1/1]"
+                  >
+                    « {other.quote} »
+                  </p>
+                ))}
+                <blockquote lang="fr" className="[grid-area:1/1]">
+                  « {review.quote} »
+                </blockquote>
+              </div>
               <p className="font-montserrat text-body-lg font-semibold text-gray-900">
                 {formatDate(review.date)}
               </p>
