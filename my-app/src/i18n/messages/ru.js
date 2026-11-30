@@ -154,7 +154,8 @@ const messages = {
   'À régler sur place': 'Оплата на месте',
   'Confirmation immédiate, sans acompte':
     'Мгновенное подтверждение, без предоплаты',
-  'Report en ligne jusqu’à 12 h avant': 'Перенос онлайн до 12 ч до визита',
+  'Report en ligne jusqu’à 2 heures ouvrées avant':
+    'Перенос онлайн до 2 рабочих часов до визита',
   'Annulation en ligne jusqu’au rendez-vous': 'Отмена онлайн до начала записи',
   Confirmer: 'Подтвердить',
   ' (terminé)': ' (выполнено)',
@@ -204,7 +205,8 @@ const messages = {
   'Rendez-vous annulé.': 'Запись отменена.',
   Itinéraire: 'Маршрут',
   'Report en ligne': 'Перенос онлайн',
-  'n’est plus possible (moins de 12 h)': 'уже невозможен (менее чем за 12 ч)',
+  'n’est plus possible (moins de 2 heures ouvrées)':
+    'уже невозможен (менее чем за 2 рабочих часа)',
   'Annuler le rendez-vous': 'Отменить запись',
   'Votre rendez-vous est confirmé.': 'Ваша запись подтверждена.',
   'Le règlement se fait sur place.': 'Оплата на месте.',
@@ -255,8 +257,8 @@ const messages = {
   'Voir le {date}': 'Посмотреть {date}',
   'Plus aucun horaire ouvert cette semaine.':
     'На этой неделе свободного времени больше нет.',
-  'Réservation au plus tard 12 h à l’avance, jusqu’à 45 jours. Horaires à l’heure de Bordeaux.':
-    'Запись минимум за 12 ч и не более чем на 45 дней вперёд. Время — по Бордо.',
+  'Réservation au moins 2 heures ouvrées à l’avance, jusqu’à 45 jours. Horaires à l’heure de Bordeaux.':
+    'Запись минимум за 2 рабочих часа и не более чем на 45 дней вперёд. Время — по Бордо.',
   'La déconnexion a échoué. Veuillez réessayer.':
     'Не удалось выйти. Попробуйте ещё раз.',
   'Connexion indisponible, réessayer': 'Вход недоступен, попробовать снова',
@@ -546,8 +548,8 @@ const messages = {
   'Indiquez votre nom.': 'Укажите своё имя.',
   'Compléter mon profil': 'Заполнить профиль',
   'Indiquez votre numéro de téléphone.': 'Укажите номер телефона.',
-  'Ce créneau commence dans moins de 12 heures.':
-    'Это время начинается менее чем через 12 часов.',
+  'Ce créneau commence dans moins de 2 heures ouvrées.':
+    'До этого времени остаётся меньше 2 рабочих часов.',
   'Ce créneau est trop éloigné dans le temps.':
     'Это время слишком далеко в будущем.',
   'Ce créneau ne correspond plus aux horaires du cabinet.':
@@ -559,8 +561,8 @@ const messages = {
     'Эта услуга больше не доступна для записи.',
   'Votre profil doit être complété avant de réserver.':
     'Перед записью нужно заполнить профиль.',
-  'Le rendez-vous ne peut plus être déplacé à moins de 12 heures. Vous pouvez encore l’annuler.':
-    'Запись уже нельзя перенести менее чем за 12 часов. Отменить её ещё можно.',
+  'Le rendez-vous ne peut plus être déplacé à moins de 2 heures ouvrées. Vous pouvez encore l’annuler.':
+    'Запись уже нельзя перенести менее чем за 2 рабочих часа. Отменить её ещё можно.',
   'Le rendez-vous a déjà commencé ou est terminé : il ne peut plus être annulé.':
     'Запись уже началась или завершилась: отменить её невозможно.',
   'Ce rendez-vous est annulé.': 'Эта запись отменена.',
@@ -861,8 +863,8 @@ const messages = {
     'Перенести запись онлайн можно до сегодня, {time}.',
   'Vous pouvez déplacer ce rendez-vous en ligne jusqu’au {date}, {time}.':
     'Перенести запись онлайн можно до {date}, {time}.',
-  'Le report en ligne n’est plus possible : il reste moins de 12 h avant le rendez-vous.':
-    'Онлайн-перенос уже недоступен: до записи осталось меньше 12 часов.',
+  'Le report en ligne n’est plus possible : il reste moins de 2 heures ouvrées avant le rendez-vous.':
+    'Онлайн-перенос уже недоступен: до записи осталось меньше 2 рабочих часов.',
   Tous: 'Все',
   'Un autre massage': 'Выбрать другой массаж',
   'Le même massage': 'Тот же массаж',
@@ -886,10 +888,10 @@ const messages = {
   'L’annulation en ligne est possible jusqu’au début du rendez-vous.':
     'Онлайн-отмена доступна до начала записи.',
   'Actuellement : {when} – {end}': 'Сейчас: {when} – {end}',
-  'Report en ligne possible jusqu’à aujourd’hui, {time}, soit 12 h avant le début de la séance.':
-    'Онлайн-перенос доступен до сегодня, {time} — за 12 ч до начала сеанса.',
-  'Report en ligne possible jusqu’au {date}, {time}, soit 12 h avant le début de la séance.':
-    'Онлайн-перенос доступен до {date}, {time} — за 12 ч до начала сеанса.',
+  'Report en ligne possible jusqu’à aujourd’hui, {time}, soit 2 heures ouvrées avant le début de la séance.':
+    'Онлайн-перенос доступен до сегодня, {time} — за 2 рабочих часа до начала сеанса.',
+  'Report en ligne possible jusqu’au {date}, {time}, soit 2 heures ouvrées avant le début de la séance.':
+    'Онлайн-перенос доступен до {date}, {time} — за 2 рабочих часа до начала сеанса.',
   'Nouvelle date': 'Новая дата',
   'Masquer le calendrier': 'Скрыть календарь',
   'Ouvrir le calendrier': 'Открыть календарь',

@@ -75,12 +75,10 @@ test('last event: the last history entry, else the creation', () => {
   assert.deepEqual(lastEvent({ createdAt: 'x' }), { type: 'created', at: 'x' });
 });
 
-test('reschedule limit: from the API, else 12 h before; none when cancelled', () => {
+test('reschedule limit: only from the API (working hours); none when cancelled', () => {
   const start = '2026-12-01T09:00:00.000Z';
-  assert.equal(
-    rescheduleUntil(booking('a', start)),
-    '2026-11-30T21:00:00.000Z'
-  );
+  // Without `deadlines` the client cannot know the working hours: no limit.
+  assert.equal(rescheduleUntil(booking('a', start)), null);
   assert.equal(
     rescheduleUntil(
       booking('b', start, 'confirmed', 'upcoming', {

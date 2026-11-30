@@ -343,7 +343,7 @@ export default function SlotPicker({
           <path d="M12 7v5l3 2" />
         </svg>
         {t(
-          'Réservation au plus tard 12 h à l’avance, jusqu’à 45 jours. Horaires à l’heure de Bordeaux.'
+          'Réservation au moins 2 heures ouvrées à l’avance, jusqu’à 45 jours. Horaires à l’heure de Bordeaux.'
         )}
       </p>
     </section>

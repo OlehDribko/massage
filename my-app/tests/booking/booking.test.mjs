@@ -195,7 +195,7 @@ test('readiness: documented blockers → steps that keep the booking context', (
 
 test('errors: French texts, never raw codes; retryable only when safe', () => {
   const slot = { code: 'SLOT_UNAVAILABLE', details: { reason: 'too_soon' } };
-  assert.match(bookingErrorMessage(slot), /12 heures/);
+  assert.match(bookingErrorMessage(slot), /2 heures ouvrées/);
   assert.doesNotMatch(bookingErrorMessage({ code: 'WHATEVER' }), /WHATEVER/);
   assert.equal(isRetryable({ code: 'CALENDAR_BUSY' }), true);
   assert.equal(isRetryable({ code: 'NETWORK_ERROR' }), true);

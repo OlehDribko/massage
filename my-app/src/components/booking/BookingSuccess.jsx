@@ -170,7 +170,7 @@ function ConfirmationCard({ booking }) {
                   date: formatLocalDate(untilDay, { weekday: undefined }),
                   time: formatTime(until),
                 })
-              : t('n’est plus possible (moins de 12 h)')}
+              : t('n’est plus possible (moins de 2 heures ouvrées)')}
           </Rule>
           <Rule icon="close-small" label={t('Annulation en ligne')}>
             {t('jusqu’au début du rendez-vous')}
