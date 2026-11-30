@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from 'react';
 
 import AccountButton from '@/components/account/AccountButton';
+import Tag from '@/components/account/Tag';
 import { useReportDirty } from '@/components/account/UnsavedChanges';
 import StatusMessage from '@/components/ui/StatusMessage';
 import TextField from '@/components/ui/TextField';
@@ -14,15 +15,6 @@ import {
 } from '@/lib/account/password';
 
 const EMPTY = { current: '', password: '', repeat: '' };
-
-/** Figma « Tag » (929:1573): sign-in method in the « Адреса входу » row. */
-function Tag({ children }) {
-  return (
-    <span className="border-secondary-200 font-montserrat inline-flex h-[22px] items-center rounded-lg border bg-white px-2 text-[0.6875rem] leading-normal font-semibold tracking-[0.06em] whitespace-nowrap text-gray-900 uppercase">
-      {children}
-    </span>
-  );
-}
 
 /** Figma « Login row » (929:1663): beige, radius 12, sign-in methods. */
 function LoginRow({ email, hasGoogle, hasPassword }) {
