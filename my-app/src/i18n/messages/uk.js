@@ -49,26 +49,15 @@ const messages = {
     'Наразі немає послуг, доступних для запису.',
   Désabonnement: 'Відписка',
   'Se <accent>désabonner</accent>': '<accent>Відписатися</accent>',
-  'Modifier mon adresse e-mail': 'Змінити адресу e-mail',
   'Adresse e-mail invalide.': 'Неправильна адреса e-mail.',
-  'C’est déjà votre adresse actuelle.': 'Це вже ваша поточна адреса.',
-  'Un lien de confirmation a été envoyé à {email}. Votre adresse changera après l’ouverture de ce lien ; vous devrez alors vous reconnecter.':
-    'Посилання для підтвердження надіслано на {email}. Адреса зміниться після того, як ви його відкриєте; потім потрібно буде увійти знову.',
-  'Nouvelle adresse e-mail': 'Нова адреса e-mail',
   'Envoi…': 'Надсилання…',
-  'Envoyer le lien': 'Надіслати посилання',
   Fermer: 'Закрити',
   'Vous n’êtes pas inscrit·e à la newsletter.': 'Ви не підписані на розсилку.',
-  'Inscription en attente : ouvrez le lien de confirmation reçu par e-mail.':
-    'Підписка очікує підтвердження: відкрийте посилання з листа.',
   'Vous êtes inscrit·e à la newsletter.': 'Ви підписані на розсилку.',
-  'Vous êtes désinscrit·e. Les e-mails liés à vos rendez-vous ne sont pas concernés.':
-    'Ви відписалися. Листів щодо ваших записів це не стосується.',
   'Le statut de la newsletter s’affiche une fois votre adresse e-mail confirmée.':
     'Статус розсилки з’явиться після підтвердження вашої адреси e-mail.',
   'L’inscription à la newsletter n’est pas encore ouverte.':
     'Підписка на розсилку ще не відкрита.',
-  'Recevoir la newsletter du cabinet': 'Отримувати розсилку кабінету',
   'Enregistrement…': 'Збереження…',
   Enregistrer: 'Зберегти',
   'Renvoyer l’e-mail de confirmation': 'Надіслати лист підтвердження ще раз',
@@ -90,9 +79,6 @@ const messages = {
   'Votre nom et votre téléphone sont nécessaires pour réserver.':
     'Для запису потрібні ваше ім’я та номер телефону.',
   'Adresse e-mail': 'Адреса e-mail',
-  '(confirmée)': '(підтверджено)',
-  '(non confirmée)': '(не підтверджено)',
-  'Mode de connexion': 'Спосіб входу',
   'Confirmez votre adresse e-mail': 'Підтвердьте адресу e-mail',
   'Un lien de confirmation a été envoyé à {email}. Après l’avoir ouvert, revenez ici et actualisez votre statut.':
     'Посилання для підтвердження надіслано на {email}. Відкривши його, поверніться сюди й оновіть статус.',
@@ -826,6 +812,73 @@ const messages = {
   'La thérapie Endosphères est une technologie de massage esthétique par micro-vibrations et compression. Elle aide à réduire la cellulite et les gonflements, améliore la tonicité de la peau et redessine les contours du corps, sans douleur.':
     'Endospheres-терапія — це технологія естетичного масажу мікровібрацією та компресією. Вона допомагає зменшити целюліт і набряки, покращує тонус шкіри та моделює контури тіла, без болю.',
   Populaires: 'Популярні',
+  // Profile (designer mock-up 931:1628)
+  'Saisissez votre nom et prénom.': 'Введіть ім’я та прізвище.',
+  'Saisissez le numéro au format international, par exemple +33612345678.':
+    'Введіть номер у міжнародному форматі, наприклад +33612345678.',
+  'Numéro de téléphone': 'Номер телефону',
+  'Saisissez le numéro au format international, par exemple +33…':
+    'Введіть номер у міжнародному форматі, наприклад +33…',
+  'Vos données ont bien été enregistrées.': 'Ваші дані успішно збережено.',
+  'Impossible d’enregistrer les modifications. Réessayez.':
+    'Не вдалося зберегти зміни. Спробуйте ще раз.',
+  'Supprimer mon compte': 'Видалити мій обліковий запис',
+  'Supprimer votre compte ?': 'Видалити обліковий запис?',
+  'Impossible de supprimer le compte. Réessayez.':
+    'Не вдалося видалити обліковий запис. Спробуйте ще раз.',
+  Supprimer: 'Видалити',
+  Conserver: 'Залишити',
+  'Cette action est irréversible. Après la suppression :':
+    'Цю дію не можна скасувати. Після видалення:',
+  'nous effaçons votre profil : nom, adresse e-mail et numéro de téléphone ;':
+    'ми видалимо ваш профіль: ім’я, адресу електронної пошти та номер телефону;',
+  'vous ne pourrez plus vous connecter avec Google ni avec un mot de passe à cette adresse ;':
+    'увійти через Google чи за паролем з цією адресою більше не вийде;',
+  'l’historique de vos visites reste au cabinet pendant 2 ans, puis il est anonymisé ;':
+    'історія ваших візитів зберігається у студії ще 2 роки, після чого її буде знеособлено;',
+  'votre inscription à la newsletter ne change pas : désinscription possible avec le lien de chaque e-mail.':
+    'підписка на розсилку не зміниться: відписатися можна за посиланням у будь-якому листі.',
+  'Impossible de supprimer votre compte pour l’instant':
+    'Наразі видалити обліковий запис не можна',
+  'Vous avez des rendez-vous à venir. Annulez-les pour pouvoir supprimer votre compte :':
+    'У вас є заплановані записи. Скасуйте їх, щоб мати змогу видалити обліковий запис:',
+  'Votre séance est en cours. Vous pourrez supprimer votre compte une fois qu’elle sera terminée.':
+    'Зараз триває ваш сеанс. Видалити обліковий запис можна буде після його завершення.',
+  'Votre demande de carte cadeau est en cours de traitement. Attendez qu’elle soit traitée ou contactez le cabinet.':
+    'Ваша заявка на подарунковий сертифікат ще обробляється. Дочекайтеся її завершення або зв’яжіться зі студією.',
+  'Vos préférences de newsletter ont bien été enregistrées.':
+    'Налаштування розсилки успішно збережено.',
+  'Recevoir les actualités et les offres': 'Отримувати новини та пропозиції',
+  'Confirmez votre inscription avec le lien de l’e-mail envoyé à {email}.':
+    'Підтвердьте підписку за посиланням у листі, який ми надіслали на {email}.',
+  'Adresse de connexion :': 'Адреса входу:',
+  'Mot de passe actuel incorrect.': 'Поточний пароль неправильний.',
+  'Au moins 8 caractères, dont une lettre et un chiffre.':
+    'Щонайменше 8 символів, серед них літера й цифра.',
+  'Ajoutez un mot de passe pour vous connecter aussi avec votre adresse e-mail.':
+    'Додайте пароль, щоб також входити за електронною поштою.',
+  'Pour changer de mot de passe, saisissez le mot de passe actuel, puis le nouveau.':
+    'Щоб змінити пароль, введіть поточний пароль, а потім — новий.',
+  'Pour changer de mot de passe, saisissez le nouveau et répétez-le.':
+    'Щоб змінити пароль, введіть новий і повторіть його.',
+  'Mot de passe actuel': 'Поточний пароль',
+  'Nouveau mot de passe': 'Новий пароль',
+  'Répétez le mot de passe': 'Повторіть пароль',
+  'Répétez le nouveau mot de passe': 'Повторіть новий пароль',
+  'Ajouter un mot de passe': 'Додати пароль',
+  'Changer le mot de passe': 'Змінити пароль',
+  'Le mot de passe a bien été ajouté.': 'Пароль успішно додано.',
+  'Le mot de passe a bien été modifié.': 'Пароль успішно змінено.',
+  'Modifications non enregistrées': 'Незбережені зміни',
+  Quitter: 'Вийти',
+  'Continuer la modification': 'Продовжити редагування',
+  'Vous avez modifié votre profil sans l’enregistrer. Si vous quittez maintenant, les modifications seront perdues.':
+    'Ви змінили дані профілю, але не зберегли їх. Якщо вийти зараз, зміни буде втрачено.',
+  'Saisissez votre mot de passe actuel.': 'Введіть поточний пароль.',
+  'Le mot de passe doit contenir au moins 8 caractères, dont une lettre et un chiffre.':
+    'Пароль має містити щонайменше 8 символів, серед них літеру й цифру.',
+  'Répétez le mot de passe.': 'Повторіть пароль.',
+  'Les mots de passe ne correspondent pas.': 'Паролі не збігаються.',
 };
 
 export default messages;

@@ -50,28 +50,17 @@ const messages = {
     'No treatment is open for booking.',
   Désabonnement: 'Unsubscribe',
   'Se <accent>désabonner</accent>': '<accent>Unsubscribe</accent>',
-  'Modifier mon adresse e-mail': 'Change my email address',
   'Adresse e-mail invalide.': 'Invalid email address.',
-  'C’est déjà votre adresse actuelle.': 'This is already your current address.',
-  'Un lien de confirmation a été envoyé à {email}. Votre adresse changera après l’ouverture de ce lien ; vous devrez alors vous reconnecter.':
-    'A confirmation link has been sent to {email}. Your address will change once you open this link; you will then need to sign in again.',
-  'Nouvelle adresse e-mail': 'New email address',
   'Envoi…': 'Sending…',
-  'Envoyer le lien': 'Send the link',
   Fermer: 'Close',
   'Vous n’êtes pas inscrit·e à la newsletter.':
     'You are not subscribed to the newsletter.',
-  'Inscription en attente : ouvrez le lien de confirmation reçu par e-mail.':
-    'Subscription pending: open the confirmation link you received by email.',
   'Vous êtes inscrit·e à la newsletter.':
     'You are subscribed to the newsletter.',
-  'Vous êtes désinscrit·e. Les e-mails liés à vos rendez-vous ne sont pas concernés.':
-    'You are unsubscribed. Emails about your appointments are not affected.',
   'Le statut de la newsletter s’affiche une fois votre adresse e-mail confirmée.':
     'The newsletter status is shown once your email address is confirmed.',
   'L’inscription à la newsletter n’est pas encore ouverte.':
     'Newsletter sign-up is not open yet.',
-  'Recevoir la newsletter du cabinet': 'Receive the practice’s newsletter',
   'Enregistrement…': 'Saving…',
   Enregistrer: 'Save',
   'Renvoyer l’e-mail de confirmation': 'Resend the confirmation email',
@@ -93,9 +82,6 @@ const messages = {
   'Votre nom et votre téléphone sont nécessaires pour réserver.':
     'Your name and phone number are needed to book.',
   'Adresse e-mail': 'Email address',
-  '(confirmée)': '(confirmed)',
-  '(non confirmée)': '(not confirmed)',
-  'Mode de connexion': 'Sign-in method',
   'Confirmez votre adresse e-mail': 'Confirm your email address',
   'Un lien de confirmation a été envoyé à {email}. Après l’avoir ouvert, revenez ici et actualisez votre statut.':
     'A confirmation link has been sent to {email}. Once you have opened it, come back here and refresh your status.',
@@ -810,6 +796,73 @@ const messages = {
   'La thérapie Endosphères est une technologie de massage esthétique par micro-vibrations et compression. Elle aide à réduire la cellulite et les gonflements, améliore la tonicité de la peau et redessine les contours du corps, sans douleur.':
     'Endospheres therapy is an aesthetic massage technology using micro-vibration and compression. It helps reduce cellulite and swelling, improves skin tone and reshapes the body’s contours, painlessly.',
   Populaires: 'Popular',
+  // Profile (designer mock-up 931:1628)
+  'Saisissez votre nom et prénom.': 'Enter your first and last name.',
+  'Saisissez le numéro au format international, par exemple +33612345678.':
+    'Enter the number in international format, for example +33612345678.',
+  'Numéro de téléphone': 'Phone number',
+  'Saisissez le numéro au format international, par exemple +33…':
+    'Enter the number in international format, for example +33…',
+  'Vos données ont bien été enregistrées.': 'Your details have been saved.',
+  'Impossible d’enregistrer les modifications. Réessayez.':
+    'Your changes could not be saved. Please try again.',
+  'Supprimer mon compte': 'Delete my account',
+  'Supprimer votre compte ?': 'Delete your account?',
+  'Impossible de supprimer le compte. Réessayez.':
+    'Your account could not be deleted. Please try again.',
+  Supprimer: 'Delete',
+  Conserver: 'Keep',
+  'Cette action est irréversible. Après la suppression :':
+    'This cannot be undone. After deletion:',
+  'nous effaçons votre profil : nom, adresse e-mail et numéro de téléphone ;':
+    'we erase your profile: name, email address and phone number;',
+  'vous ne pourrez plus vous connecter avec Google ni avec un mot de passe à cette adresse ;':
+    'you will no longer be able to sign in with Google or a password at this address;',
+  'l’historique de vos visites reste au cabinet pendant 2 ans, puis il est anonymisé ;':
+    'the history of your visits stays with the studio for 2 years, then it is anonymised;',
+  'votre inscription à la newsletter ne change pas : désinscription possible avec le lien de chaque e-mail.':
+    'your newsletter subscription does not change: you can unsubscribe with the link in any email.',
+  'Impossible de supprimer votre compte pour l’instant':
+    'Your account cannot be deleted yet',
+  'Vous avez des rendez-vous à venir. Annulez-les pour pouvoir supprimer votre compte :':
+    'You have upcoming appointments. Cancel them to be able to delete your account:',
+  'Votre séance est en cours. Vous pourrez supprimer votre compte une fois qu’elle sera terminée.':
+    'Your session is in progress. You can delete your account once it has ended.',
+  'Votre demande de carte cadeau est en cours de traitement. Attendez qu’elle soit traitée ou contactez le cabinet.':
+    'Your gift card request is still being processed. Wait until it has been handled or contact the studio.',
+  'Vos préférences de newsletter ont bien été enregistrées.':
+    'Your newsletter preferences have been saved.',
+  'Recevoir les actualités et les offres': 'Receive news and offers',
+  'Confirmez votre inscription avec le lien de l’e-mail envoyé à {email}.':
+    'Confirm your subscription with the link in the email sent to {email}.',
+  'Adresse de connexion :': 'Sign-in address:',
+  'Mot de passe actuel incorrect.': 'The current password is incorrect.',
+  'Au moins 8 caractères, dont une lettre et un chiffre.':
+    'At least 8 characters, including a letter and a digit.',
+  'Ajoutez un mot de passe pour vous connecter aussi avec votre adresse e-mail.':
+    'Add a password to also sign in with your email address.',
+  'Pour changer de mot de passe, saisissez le mot de passe actuel, puis le nouveau.':
+    'To change your password, enter the current one, then the new one.',
+  'Pour changer de mot de passe, saisissez le nouveau et répétez-le.':
+    'To change your password, enter the new one and repeat it.',
+  'Mot de passe actuel': 'Current password',
+  'Nouveau mot de passe': 'New password',
+  'Répétez le mot de passe': 'Repeat the password',
+  'Répétez le nouveau mot de passe': 'Repeat the new password',
+  'Ajouter un mot de passe': 'Add a password',
+  'Changer le mot de passe': 'Change password',
+  'Le mot de passe a bien été ajouté.': 'Your password has been added.',
+  'Le mot de passe a bien été modifié.': 'Your password has been changed.',
+  'Modifications non enregistrées': 'Unsaved changes',
+  Quitter: 'Leave',
+  'Continuer la modification': 'Continue editing',
+  'Vous avez modifié votre profil sans l’enregistrer. Si vous quittez maintenant, les modifications seront perdues.':
+    'You have changed your profile without saving it. If you leave now, your changes will be lost.',
+  'Saisissez votre mot de passe actuel.': 'Enter your current password.',
+  'Le mot de passe doit contenir au moins 8 caractères, dont une lettre et un chiffre.':
+    'The password must have at least 8 characters, including a letter and a digit.',
+  'Répétez le mot de passe.': 'Repeat the password.',
+  'Les mots de passe ne correspondent pas.': 'The passwords do not match.',
 };
 
 export default messages;
