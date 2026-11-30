@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 
-import AccountButton from '@/components/account/AccountButton';
+import AccountButton, { DIALOG_PAIR } from '@/components/account/AccountButton';
 import AccountDialog from '@/components/account/AccountDialog';
 import StatusMessage from '@/components/ui/StatusMessage';
 import { useFormat, useRouter, useT } from '@/i18n/client';
@@ -187,11 +187,13 @@ export default function DeleteAccount({ controller }) {
         title={t('Impossible de supprimer votre compte pour l’instant')}
         onClose={close}
         actions={
-          <div className="flex flex-col-reverse gap-3 sm:flex-row">
+          <div
+            className={`grid grid-cols-1 gap-3 ${upcoming.length ? 'sm:grid-cols-2' : ''}`}
+          >
             <AccountButton
               variant="outline"
               wide={false}
-              className="w-full sm:w-auto sm:flex-1"
+              className={`${DIALOG_PAIR} order-2 sm:order-1`}
               onClick={close}
               autoFocus={!upcoming.length}
             >
@@ -200,7 +202,7 @@ export default function DeleteAccount({ controller }) {
             {upcoming.length ? (
               <AccountButton
                 wide={false}
-                className="w-full px-4 sm:w-auto sm:flex-1"
+                className={`${DIALOG_PAIR} order-1 sm:order-2`}
                 href="/compte/reservations"
                 onClick={close}
               >

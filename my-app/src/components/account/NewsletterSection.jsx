@@ -190,7 +190,7 @@ export default function NewsletterSection({
           </div>
 
           <div className="flex flex-col items-start gap-3">
-            <div className="flex w-full flex-col items-start gap-3 sm:flex-row sm:items-center">
+            <div className="flex w-full flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <AccountButton
                 type="submit"
                 disabled={!changed || pending !== null}

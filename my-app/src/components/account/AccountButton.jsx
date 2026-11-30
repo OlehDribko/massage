@@ -23,6 +23,15 @@ const STYLES = {
 const DANGER =
   'font-montserrat text-error inline-flex min-h-11 items-center justify-center text-base leading-normal font-semibold tracking-[0.01em] underline underline-offset-2 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error disabled:opacity-50';
 
+/**
+ * Two buttons side by side in a 480 px dialog: equal halves, a long label
+ * (French « UN AUTRE MASSAGE ») wraps to a second line instead of pushing
+ * the button out of the dialog. Use with `wide={false}` in a
+ * `grid sm:grid-cols-2` row.
+ */
+export const DIALOG_PAIR =
+  'h-auto! min-h-12 w-full min-w-0 px-4 py-2.5 text-center whitespace-normal!';
+
 export function Spinner() {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- 16 px DS loader

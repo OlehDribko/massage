@@ -86,7 +86,7 @@ function AccountActions({ controller, isAdmin }) {
       aria-label={t('Compte')}
       className="flex flex-col gap-3 py-8 sm:py-10"
     >
-      <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <AccountButton
           variant="outline"
           onClick={signOut}
@@ -225,7 +225,7 @@ export default function AccountPanel() {
                       { email: profile.email }
                     )}
                   </p>
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                     <PillButton
                       onClick={() =>
                         run('refresh', () => controller.refreshVerification())
