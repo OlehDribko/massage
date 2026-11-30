@@ -901,6 +901,7 @@ const messages = {
   'jusqu’au samedi {date}, {time}': 'until Saturday, {date}, {time}',
   'jusqu’au début du rendez-vous': 'until the appointment starts',
   'Voir mes réservations': 'Go to my bookings',
+  'Lire la suite': 'Read more',
 };
 
 export default messages;

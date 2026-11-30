@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
+import AccountDialog from '@/components/account/AccountDialog';
 import PlanityBadge from '@/components/ui/PlanityBadge';
 import RatingStars from '@/components/ui/RatingStars';
 import { REVIEWS } from '@/content/reviews';
@@ -34,27 +35,46 @@ const AUTOPLAY_MS = 7000;
 // How long the outgoing review stays for its exit (globals.css).
 const EXIT_MS = 600;
 
-/** Its height follows the content smoothly (no jump between reviews). */
-function AutoHeight({ children, className = '' }) {
-  const inner = useRef(null);
-  const [height, setHeight] = useState();
+/*
+ * The featured review keeps one height whatever its length (no jump when
+ * it changes):
+ * - its type size steps down with the length (an editorial pattern), so a
+ *   long review does not need much more room than a short one;
+ * - every review sits invisibly in the same grid cell, so the cell is as
+ *   tall as the tallest one at the current width (pure CSS, follows
+ *   resizing; aria-hidden, so read once);
+ * - a review longer than 7 lines (phone) / 5 lines (from 640 px) is cut
+ *   with « Lire la suite », which opens it whole. None is today: this is
+ *   the safety net for future ones.
+ */
+const QUOTE =
+  'font-faustina text-secondary-900 font-light break-words italic line-clamp-7 sm:line-clamp-5 [grid-area:1/1]';
+
+/** Type size by length: short as in the mock-up (34 / 44 px), then smaller. */
+function quoteSize(quote) {
+  if (quote.length <= 80) {
+    return 'text-[34px] leading-[1.12] tracking-[-0.22px] sm:text-h4';
+  }
+  if (quote.length <= 140) {
+    return 'text-[28px] leading-[1.15] tracking-[-0.2px] sm:text-[36px] sm:leading-[1.14]';
+  }
+  return 'text-[24px] leading-[1.2] tracking-[-0.15px] sm:text-[30px] sm:leading-[1.18]';
+}
+
+/** True while the element shows fewer lines than its text has. */
+function useClamped(ref, key) {
+  const [clamped, setClamped] = useState(false);
   useLayoutEffect(() => {
-    const element = inner.current;
+    const element = ref.current;
     if (!element) return undefined;
-    const observer = new ResizeObserver(() => setHeight(element.offsetHeight));
+    const check = () =>
+      setClamped(element.scrollHeight > element.clientHeight + 1);
+    check();
+    const observer = new ResizeObserver(check);
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
-  return (
-    <div
-      style={{ height }}
-      className="[overflow-y:clip] transition-[height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-    >
-      <div ref={inner} className={className}>
-        {children}
-      </div>
-    </div>
-  );
+  }, [ref, key]);
+  return clamped;
 }
 
 const arrowButton =
@@ -70,7 +90,7 @@ const arrowButton =
  * paused on hover / keyboard focus; it stops for good once the visitor
  * changes the review (arrows or swipe), so they read at their own pace.
  * Never with reduced motion. No pause button (design choice). A changed
- * review slides in.
+ * review slides in. The section keeps one height (see QUOTE).
  */
 export default function TestimonialsSection({ id }) {
   const t = useT();
@@ -91,6 +111,10 @@ export default function TestimonialsSection({ id }) {
   const [leaving, setLeaving] = useState(null);
   // Set once the visitor changes the review: no more autoplay.
   const [stopped, setStopped] = useState(false);
+  // « Lire la suite »: the featured review whole, in a dialog.
+  const [reading, setReading] = useState(false);
+  const quoteRef = useRef(null);
+  const clamped = useClamped(quoteRef, current);
   const shownRef = useRef(0);
   const reducedRef = useRef(true);
   const change = (next, side) => {
@@ -234,15 +258,24 @@ export default function TestimonialsSection({ id }) {
               </div>
             </div>
             {/* The new review slides in while the previous one slides out,
-                both in the same grid cell; the height follows smoothly
-                (globals.css). */}
-            <AutoHeight className="grid">
+                both in the same grid cell (globals.css). The invisible copies
+                of every review hold the cell at the tallest one. */}
+            <div className="relative grid">
+              {items.map((review, index) => (
+                <p
+                  key={`size-${index}`}
+                  aria-hidden
+                  className={`${QUOTE} ${quoteSize(review.quote)} invisible`}
+                >
+                  « {review.quote} »
+                </p>
+              ))}
               {leaving && leaving.index !== current ? (
                 <blockquote
                   lang="fr"
                   key={`out-${leaving.index}`}
                   aria-hidden
-                  className={`slide-out-${leaving.side} font-faustina text-secondary-900 sm:text-h4 pointer-events-none text-[34px] leading-[1.12] font-light tracking-[-0.22px] break-words italic [grid-area:1/1]`}
+                  className={`slide-out-${leaving.side} ${QUOTE} ${quoteSize(items[leaving.index].quote)} pointer-events-none self-start`}
                 >
                   « {items[leaving.index].quote} »
                 </blockquote>
@@ -250,12 +283,25 @@ export default function TestimonialsSection({ id }) {
               <blockquote
                 lang="fr"
                 key={current}
+                ref={quoteRef}
                 aria-live={running ? 'off' : 'polite'}
-                className={`slide-${direction} font-faustina text-secondary-900 sm:text-h4 text-[34px] leading-[1.12] font-light tracking-[-0.22px] break-words italic [grid-area:1/1]`}
+                className={`slide-${direction} ${QUOTE} ${quoteSize(featured.quote)} self-start`}
               >
                 « {featured.quote} »
               </blockquote>
-            </AutoHeight>
+              {clamped ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStopped(true);
+                    setReading(true);
+                  }}
+                  className="font-montserrat text-body text-secondary-900 hover:text-third-200 focus-visible:outline-third-200 from-secondary-100/0 via-secondary-100 to-secondary-100 absolute right-0 bottom-0 bg-gradient-to-r from-0% via-30% pl-16 font-semibold underline underline-offset-4 focus-visible:outline-2"
+                >
+                  {t('Lire la suite')}
+                </button>
+              ) : null}
+            </div>
           </figure>
 
           <PlanityBadge />
@@ -270,9 +316,10 @@ export default function TestimonialsSection({ id }) {
               className={`slide-${direction} flex flex-col gap-8 ${index ? 'border-t border-black/7 pt-10' : ''}`}
             >
               <RatingStars count={Math.round(review.rating)} />
+              {/* Always 4 lines high (the longest review fits in 4). */}
               <blockquote
                 lang="fr"
-                className="font-montserrat text-body-lg text-gray-900"
+                className="font-montserrat text-body-lg line-clamp-4 min-h-[4lh] text-gray-900"
               >
                 « {review.quote} »
               </blockquote>
@@ -283,6 +330,28 @@ export default function TestimonialsSection({ id }) {
           ))}
         </ul>
       </div>
+
+      <AccountDialog
+        open={reading}
+        title={t('Avis Planity')}
+        closeLabel={t('Fermer')}
+        onClose={() => setReading(false)}
+      >
+        <div className="flex flex-col gap-3">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <RatingStars count={Math.round(featured.rating)} />
+            <span className="text-body-sm text-gray-800">
+              {formatDate(featured.date)}
+            </span>
+          </p>
+          <blockquote
+            lang="fr"
+            className="font-faustina text-secondary-900 text-2xl leading-[1.25] font-light italic"
+          >
+            « {featured.quote} »
+          </blockquote>
+        </div>
+      </AccountDialog>
     </section>
   );
 }
