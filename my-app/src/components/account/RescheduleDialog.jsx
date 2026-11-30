@@ -214,11 +214,11 @@ export default function RescheduleDialog({ booking, onClose, onSave }) {
           <p className="text-body-sm tracking-[0.01em]">
             {deadline.today
               ? t(
-                  'Report en ligne possible jusqu’à aujourd’hui, {time}, soit 12 h avant le début de la séance.',
+                  'Report en ligne possible jusqu’à aujourd’hui, {time}, soit 2 heures ouvrées avant le début de la séance.',
                   deadline
                 )
               : t(
-                  'Report en ligne possible jusqu’au {date}, {time}, soit 12 h avant le début de la séance.',
+                  'Report en ligne possible jusqu’au {date}, {time}, soit 2 heures ouvrées avant le début de la séance.',
                   deadline
                 )}
           </p>
