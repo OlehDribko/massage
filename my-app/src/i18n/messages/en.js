@@ -291,42 +291,21 @@ const messages = {
   'Offrir une carte cadeau': 'Give a gift card',
   'Traduction (seul le texte français ci-dessus fait foi) : {text}':
     'Translation (only the French text above is binding): {text}',
-  'Nous vous contacterons à': 'We will contact you at',
-  Nom: 'Name',
   'Modifier mon profil': 'Edit my profile',
   'Choisissez le soin à offrir.': 'Choose the treatment to give.',
   '{n} caractères maximum.': '{n} characters maximum.',
   'Choisissez comment vous préférez être contacté.':
     'Choose how you would like to be contacted.',
-  'Que souhaitez-vous offrir ? *': 'What would you like to give? *',
-  'Soin offert *': 'Treatment given *',
-  'La liste des soins est indisponible pour le moment. Choisissez « Un montant » et précisez le soin dans votre message.':
-    'The list of treatments is unavailable right now. Choose « An amount » and mention the treatment in your message.',
-  'Chargement des soins…': 'Loading treatments…',
-  'Choisir un soin': 'Choose a treatment',
-  '{soin} : carte de {price} (tarif actuel).':
-    '{soin}: a {price} card (current price).',
-  'La carte vaut le prix actuel du soin choisi.':
-    'The card is worth the current price of the chosen treatment.',
   'Montant de la carte *': 'Card amount *',
   'Montant libre en euros, par exemple 80 ou 120,50.':
     'Any amount in euros, for example 80 or 120.50.',
-  'Message — facultatif': 'Message — optional',
   'Pour l’anniversaire de ma sœur, un massage relaxant…':
     'For my sister’s birthday, a relaxing massage…',
-  'Comment préférez-vous être contacté ? *':
-    'How would you like to be contacted? *',
-  'Pas de paiement en ligne : la praticienne vous recontacte pour convenir du règlement et de la remise de la carte.':
-    'No online payment: the practitioner will get back to you to arrange payment and delivery of the card.',
   'Réessayer l’envoi': 'Retry sending',
   'Envoyer la demande': 'Send the request',
-  'Demande n° {number} envoyée.': 'Request no. {number} sent.',
-  'Nous vous contacterons pour la suite. La carte cadeau n’est ni réglée ni émise à ce stade : le règlement et la remise se font avec la praticienne.':
-    'We will contact you about the next steps. The gift card is neither paid for nor issued at this stage: payment and delivery are arranged with the practitioner.',
   Montant: 'Amount',
   Contact: 'Contact',
   Message: 'Message',
-  'Faire une autre demande': 'Make another request',
   'La demande en ligne est momentanément indisponible. Contactez-nous directement (coordonnées ci-dessous).':
     'Online requests are temporarily unavailable. Contact us directly (details below).',
   'Demandez une carte cadeau': 'Request a gift card',
@@ -649,8 +628,6 @@ const messages = {
     'The amount must be greater than €0.',
   'Ce message contient des caractères non autorisés.':
     'This message contains characters that are not allowed.',
-  'Un montant': 'An amount',
-  'Un soin': 'A treatment',
   Nouvelle: 'New',
   Traitée: 'Handled',
   Clôturée: 'Closed',
@@ -902,6 +879,25 @@ const messages = {
   'jusqu’au début du rendez-vous': 'until the appointment starts',
   'Voir mes réservations': 'Go to my bookings',
   'Lire la suite': 'Read more',
+  'Que souhaitez-vous offrir ?': 'What would you like to give?',
+  'Choisissez une prestation *': 'Choose a treatment *',
+  'La liste des prestations est indisponible pour le moment. Choisissez « Montant » et précisez la prestation dans votre commentaire.':
+    'The list of treatments is unavailable right now. Choose “Amount” and name the treatment in your comment.',
+  'Chargement des prestations…': 'Loading treatments…',
+  'Choisir une prestation': 'Choose a treatment',
+  '{soin} : carte à {price} (tarif actuel).':
+    '{soin}: card worth {price} (current price).',
+  'La carte vaut le prix actuel de la prestation choisie.':
+    'The card is worth the current price of the chosen treatment.',
+  'Commentaire (facultatif)': 'Comment (optional)',
+  'Pour l’anniversaire de ma sœur…': 'For my sister’s birthday…',
+  'Comment vous contacter ?': 'How should we contact you?',
+  Cadeau: 'Gift',
+  Prix: 'Price',
+  'Demande envoyée': 'Request sent',
+  'Nous vous contacterons pour convenir du paiement et de la remise de la carte.':
+    'We will contact you to arrange payment and delivery of the card.',
+  'Envoyer une autre demande': 'Send another request',
 };
 
 export default messages;
