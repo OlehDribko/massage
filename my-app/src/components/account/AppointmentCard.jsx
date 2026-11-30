@@ -241,21 +241,25 @@ export default function AppointmentCard({
                 ) : null}
               </div>
             </div>
-            <p className="text-body-sm text-center tracking-[0.01em] text-gray-900 sm:text-left">
-              {canMove && until
-                ? texts.deadline(until).today
-                  ? t(
-                      'Vous pouvez déplacer ce rendez-vous en ligne jusqu’à aujourd’hui, {time}.',
-                      texts.deadline(until)
-                    )
+            {/* The limit comes from the API (2 working hours before); an
+                older answer without it shows no limit line. */}
+            {canMove && !until ? null : (
+              <p className="text-body-sm text-center tracking-[0.01em] text-gray-900 sm:text-left">
+                {canMove
+                  ? texts.deadline(until).today
+                    ? t(
+                        'Vous pouvez déplacer ce rendez-vous en ligne jusqu’à aujourd’hui, {time}.',
+                        texts.deadline(until)
+                      )
+                    : t(
+                        'Vous pouvez déplacer ce rendez-vous en ligne jusqu’au {date}, {time}.',
+                        texts.deadline(until)
+                      )
                   : t(
-                      'Vous pouvez déplacer ce rendez-vous en ligne jusqu’au {date}, {time}.',
-                      texts.deadline(until)
-                    )
-                : t(
-                    'Le report en ligne n’est plus possible : il reste moins de 12 h avant le rendez-vous.'
-                  )}
-            </p>
+                      'Le report en ligne n’est plus possible : il reste moins de 2 heures ouvrées avant le rendez-vous.'
+                    )}
+              </p>
+            )}
           </div>
         </div>
       ) : null}

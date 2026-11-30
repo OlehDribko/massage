@@ -156,7 +156,8 @@ const messages = {
   Soin: 'Treatment',
   'À régler sur place': 'Payable on site',
   'Confirmation immédiate, sans acompte': 'Instant confirmation, no deposit',
-  'Report en ligne jusqu’à 12 h avant': 'Reschedule online up to 12 h before',
+  'Report en ligne jusqu’à 2 heures ouvrées avant':
+    'Reschedule online up to 2 working hours before',
   'Annulation en ligne jusqu’au rendez-vous':
     'Cancel online up to the appointment',
   Confirmer: 'Confirm',
@@ -208,7 +209,8 @@ const messages = {
   'Rendez-vous annulé.': 'Appointment cancelled.',
   Itinéraire: 'Directions',
   'Report en ligne': 'Online rescheduling',
-  'n’est plus possible (moins de 12 h)': 'no longer possible (less than 12 h)',
+  'n’est plus possible (moins de 2 heures ouvrées)':
+    'no longer possible (less than 2 working hours)',
   'Annuler le rendez-vous': 'Cancel the appointment',
   'Votre rendez-vous est confirmé.': 'Your appointment is confirmed.',
   'Le règlement se fait sur place.': 'Payment is made on site.',
@@ -257,8 +259,8 @@ const messages = {
   'Aucun horaire ce jour-là': 'No times on this day',
   'Voir le {date}': 'See {date}',
   'Plus aucun horaire ouvert cette semaine.': 'No more times open this week.',
-  'Réservation au plus tard 12 h à l’avance, jusqu’à 45 jours. Horaires à l’heure de Bordeaux.':
-    'Book at least 12 h ahead, up to 45 days. Times are Bordeaux time.',
+  'Réservation au moins 2 heures ouvrées à l’avance, jusqu’à 45 jours. Horaires à l’heure de Bordeaux.':
+    'Book at least 2 working hours ahead, up to 45 days. Times are Bordeaux time.',
   'La déconnexion a échoué. Veuillez réessayer.':
     'Sign-out failed. Please try again.',
   'Connexion indisponible, réessayer': 'Sign-in unavailable, try again',
@@ -544,8 +546,8 @@ const messages = {
   'Indiquez votre nom.': 'Enter your name.',
   'Compléter mon profil': 'Complete my profile',
   'Indiquez votre numéro de téléphone.': 'Enter your phone number.',
-  'Ce créneau commence dans moins de 12 heures.':
-    'This time slot starts in less than 12 hours.',
+  'Ce créneau commence dans moins de 2 heures ouvrées.':
+    'Less than 2 working hours remain before this time slot.',
   'Ce créneau est trop éloigné dans le temps.':
     'This time slot is too far ahead.',
   'Ce créneau ne correspond plus aux horaires du cabinet.':
@@ -557,8 +559,8 @@ const messages = {
     'This treatment can no longer be booked.',
   'Votre profil doit être complété avant de réserver.':
     'Your profile must be completed before booking.',
-  'Le rendez-vous ne peut plus être déplacé à moins de 12 heures. Vous pouvez encore l’annuler.':
-    'The appointment can no longer be moved less than 12 hours before. You can still cancel it.',
+  'Le rendez-vous ne peut plus être déplacé à moins de 2 heures ouvrées. Vous pouvez encore l’annuler.':
+    'The appointment can no longer be moved less than 2 working hours before. You can still cancel it.',
   'Le rendez-vous a déjà commencé ou est terminé : il ne peut plus être annulé.':
     'The appointment has already started or is over: it can no longer be cancelled.',
   'Ce rendez-vous est annulé.': 'This appointment is cancelled.',
@@ -850,8 +852,8 @@ const messages = {
     'You can reschedule this appointment online until today, {time}.',
   'Vous pouvez déplacer ce rendez-vous en ligne jusqu’au {date}, {time}.':
     'You can reschedule this appointment online until {date}, {time}.',
-  'Le report en ligne n’est plus possible : il reste moins de 12 h avant le rendez-vous.':
-    'Online rescheduling is no longer possible: less than 12 hours remain before the appointment.',
+  'Le report en ligne n’est plus possible : il reste moins de 2 heures ouvrées avant le rendez-vous.':
+    'Online rescheduling is no longer possible: less than 2 working hours remain before the appointment.',
   Tous: 'All',
   'Un autre massage': 'Another massage',
   'Le même massage': 'The same massage',
@@ -875,10 +877,10 @@ const messages = {
   'L’annulation en ligne est possible jusqu’au début du rendez-vous.':
     'Online cancellation is possible until the appointment starts.',
   'Actuellement : {when} – {end}': 'Currently: {when} – {end}',
-  'Report en ligne possible jusqu’à aujourd’hui, {time}, soit 12 h avant le début de la séance.':
-    'Online rescheduling is available until today, {time}, 12 hours before the session starts.',
-  'Report en ligne possible jusqu’au {date}, {time}, soit 12 h avant le début de la séance.':
-    'Online rescheduling is available until {date}, {time}, 12 hours before the session starts.',
+  'Report en ligne possible jusqu’à aujourd’hui, {time}, soit 2 heures ouvrées avant le début de la séance.':
+    'Online rescheduling is available until today, {time}, 2 working hours before the session starts.',
+  'Report en ligne possible jusqu’au {date}, {time}, soit 2 heures ouvrées avant le début de la séance.':
+    'Online rescheduling is available until {date}, {time}, 2 working hours before the session starts.',
   'Nouvelle date': 'New date',
   'Masquer le calendrier': 'Hide calendar',
   'Ouvrir le calendrier': 'Open calendar',

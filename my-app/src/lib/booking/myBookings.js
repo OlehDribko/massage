@@ -8,11 +8,6 @@
 export const HISTORY_FILTERS = ['all', 'past', 'cancelled'];
 export const HISTORY_PAGE = 5;
 
-// Moving is allowed only while more than 12 h remain (docs/booking.md §2);
-// the API gives the exact limit in `deadlines` since the account deletion
-// release, this is the fallback for an older answer.
-const RESCHEDULE_NOTICE_MS = 12 * 60 * 60 * 1000;
-
 const byStart = (a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt);
 
 /**
@@ -53,15 +48,15 @@ export function lastEvent(booking) {
   return last ?? { type: 'created', at: booking.createdAt };
 }
 
-/** Last moment for an online move (exclusive), or null. */
+/**
+ * Last moment for an online move (inclusive: possible while now <= it), or
+ * null. Only the API knows it: the limit is 2 working hours of the
+ * masseuse's schedule before the start (nights and days off do not count),
+ * the same rule as a new booking (docs/booking.md, « Правила часу »).
+ */
 export function rescheduleUntil(booking) {
   if (booking.status !== 'confirmed') return null;
-  if (booking.deadlines && 'rescheduleUntil' in booking.deadlines) {
-    return booking.deadlines.rescheduleUntil;
-  }
-  return new Date(
-    Date.parse(booking.startsAt) - RESCHEDULE_NOTICE_MS
-  ).toISOString();
+  return booking.deadlines?.rescheduleUntil ?? null;
 }
 
 const IOS = /iPad|iPhone|iPod/;

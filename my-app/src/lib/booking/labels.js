@@ -62,7 +62,7 @@ export function readinessSteps(blockers, { returnTo, t = frenchT } = {}) {
 }
 
 const SLOT_REASONS = {
-  too_soon: msg('Ce créneau commence dans moins de 12 heures.'),
+  too_soon: msg('Ce créneau commence dans moins de 2 heures ouvrées.'),
   beyond_horizon: msg('Ce créneau est trop éloigné dans le temps.'),
   outside_schedule: msg(
     'Ce créneau ne correspond plus aux horaires du cabinet.'
@@ -82,7 +82,7 @@ export function bookingErrorMessage(error, t = frenchT) {
       return t('Votre profil doit être complété avant de réserver.');
     case 'RESCHEDULE_WINDOW_CLOSED':
       return t(
-        'Le rendez-vous ne peut plus être déplacé à moins de 12 heures. Vous pouvez encore l’annuler.'
+        'Le rendez-vous ne peut plus être déplacé à moins de 2 heures ouvrées. Vous pouvez encore l’annuler.'
       );
     case 'CANCELLATION_WINDOW_CLOSED':
       return t(
