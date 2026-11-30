@@ -79,8 +79,8 @@ export function descriptionError(description, t = frenchT) {
  * reads it there).
  */
 export const GIFT_KINDS = [
-  { value: 'amount', label: msg('Un montant') },
-  { value: 'soin', label: msg('Un soin') },
+  { value: 'amount', label: msg('Montant') },
+  { value: 'soin', label: msg('Prestation') },
 ];
 
 /**
