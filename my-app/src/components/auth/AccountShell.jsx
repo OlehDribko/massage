@@ -55,7 +55,13 @@ export function AccountNav({ current, isAdmin }) {
  * account (member/admin); otherwise the matching state, never private data.
  * `children` is a function of the session so pages read the shared state.
  */
-export default function AccountShell({ title, current, returnTo, children }) {
+export default function AccountShell({
+  title,
+  current,
+  returnTo,
+  action,
+  children,
+}) {
   const t = useT();
   const auth = useAuth();
   const { enabled, controller, status } = auth;
@@ -107,9 +113,16 @@ export default function AccountShell({ title, current, returnTo, children }) {
     <section className="flex flex-col gap-7 sm:gap-10">
       {/* `title={null}`: the page renders its own h1 (e.g. confirmation). */}
       {title || content ? (
-        <h1 className="font-faustina text-secondary-900 text-[2.75rem] leading-[1.08] font-normal tracking-[-0.01em] sm:text-[3.375rem] xl:text-[4rem]">
-          {title ?? t('Mon compte')}
-        </h1>
+        // `action`: a button beside the title (« Записатися на послугу »),
+        // under it on a phone.
+        <div
+          className={`flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-6 ${action ? 'sm:pb-2' : ''}`}
+        >
+          <h1 className="font-faustina text-secondary-900 text-[2.75rem] leading-[1.08] font-normal tracking-[-0.01em] sm:text-[3.375rem] xl:text-[4rem]">
+            {title ?? t('Mon compte')}
+          </h1>
+          {action && !content ? action : null}
+        </div>
       ) : null}
       {content ?? (
         <>

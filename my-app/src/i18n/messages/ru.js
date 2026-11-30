@@ -231,23 +231,14 @@ const messages = {
   'L’horaire sera libéré pour quelqu’un d’autre. Cette action est définitive.':
     'Это время освободится для других. Действие нельзя отменить.',
   'Mon <accent>rendez-vous</accent>': 'Моя <accent>запись</accent>',
-  Tout: 'Все',
   Passés: 'Прошедшие',
   Annulés: 'Отменённые',
   'Aujourd’hui': 'Сегодня',
-  Demain: 'Завтра',
-  'Dans {n} jours': 'Через {n} дн.',
   'Réserver à nouveau': 'Записаться снова',
   'Chargement de vos réservations…': 'Загрузка ваших записей…',
-  'Vous n’avez pas encore de réservation.': 'У вас ещё нет записей.',
-  'Réserver un soin': 'Записаться на процедуру',
   'Prochain rendez-vous': 'Ближайшая запись',
   'En cours': 'В процессе',
-  Gérer: 'Управлять',
-  'Aucun rendez-vous à venir.': 'Ближайших записей нет.',
-  Ensuite: 'Далее',
   'Filtrer l’historique': 'Фильтр истории',
-  'Aucun rendez-vous dans cette catégorie.': 'В этой категории записей нет.',
   'Mes <accent>réservations</accent>': 'Мои <accent>записи</accent>',
   'Voir les {n} forfaits — jusqu’à {percent} % d’économie':
     'Посмотреть абонементы ({n}) — экономия до {percent} %',
@@ -874,6 +865,61 @@ const messages = {
     'Пароль должен содержать не менее 8 символов, среди них букву и цифру.',
   'Répétez le mot de passe.': 'Повторите пароль.',
   'Les mots de passe ne correspondent pas.': 'Пароли не совпадают.',
+  // « Мої записи » (designer mock-up 949:2914)
+  '{duration}, jusqu’à {time}': '{duration}, до {time}',
+  '{date} à {time}': '{date} в {time}',
+  'Déplacé le {date}': 'Перенесено {date}',
+  'Annulé le {date}': 'Отменено {date}',
+  'Créé le {date}': 'Создано {date}',
+  Replier: 'Свернуть',
+  Carte: 'Карта',
+  'itinéraire vers le cabinet': 'маршрут до кабинета',
+  '{price} · règlement au cabinet': '{price} · оплата в кабинете',
+  'Ajouter au calendrier': 'Добавить в календарь',
+  'Déplacer le rendez-vous': 'Перенести запись',
+  'Vous pouvez déplacer ce rendez-vous en ligne jusqu’à aujourd’hui, {time}.':
+    'Перенести запись онлайн можно до сегодня, {time}.',
+  'Vous pouvez déplacer ce rendez-vous en ligne jusqu’au {date}, {time}.':
+    'Перенести запись онлайн можно до {date}, {time}.',
+  'Le report en ligne n’est plus possible : il reste moins de 12 h avant le rendez-vous.':
+    'Онлайн-перенос уже недоступен: до записи осталось меньше 12 часов.',
+  Tous: 'Все',
+  'Un autre massage': 'Выбрать другой массаж',
+  'Le même massage': 'Тот же массаж',
+  'Souhaitez-vous réserver à nouveau « {service} » ou choisir un autre massage ?':
+    'Хотите снова записаться на «{service}» или выбрать другой массаж?',
+  'Vous n’avez pas encore de rendez-vous': 'У вас ещё нет записей',
+  'Lorsque vous réserverez un massage, vos prochains rendez-vous et l’historique de vos visites apparaîtront ici.':
+    'Когда вы запишетесь на массаж, здесь появятся ваши ближайшие записи и история посещений.',
+  'Aucun rendez-vous à venir pour le moment': 'Ближайших записей пока нет',
+  'Choisissez un massage et un horaire : votre nouveau rendez-vous apparaîtra ici.':
+    'Выберите массаж и удобное время — новая запись появится здесь.',
+  'Rendez-vous suivants': 'Следующие запланированные записи',
+  'Afficher le détail': 'Показать детали',
+  'Aucun rendez-vous annulé.': 'Отменённых записей нет.',
+  'Aucun rendez-vous passé.': 'Прошедших записей нет.',
+  '{shown} sur {total} rendez-vous affichés.':
+    'Показано {shown} из {total} записей.',
+  'Afficher plus': 'Показать ещё',
+  'Annuler le rendez-vous ?': 'Отменить запись?',
+  Annuler: 'Отменить',
+  'L’annulation en ligne est possible jusqu’au début du rendez-vous.':
+    'Онлайн-отмена доступна до начала записи.',
+  'Actuellement : {when} – {end}': 'Сейчас: {when} – {end}',
+  'Report en ligne possible jusqu’à aujourd’hui, {time}, soit 12 h avant le début de la séance.':
+    'Онлайн-перенос доступен до сегодня, {time} — за 12 ч до начала сеанса.',
+  'Report en ligne possible jusqu’au {date}, {time}, soit 12 h avant le début de la séance.':
+    'Онлайн-перенос доступен до {date}, {time} — за 12 ч до начала сеанса.',
+  'Nouvelle date': 'Новая дата',
+  'Masquer le calendrier': 'Скрыть календарь',
+  'Ouvrir le calendrier': 'Открыть календарь',
+  'Recherche des horaires disponibles…': 'Ищем свободное время…',
+  'Jours précédents': 'Предыдущие дни',
+  complet: 'нет свободного времени',
+  'Jours suivants': 'Следующие дни',
+  'Nouvel horaire': 'Новое время',
+  'Aucun horaire disponible pour le moment.': 'Сейчас свободного времени нет.',
+  'Réserver une prestation': 'Записаться на услугу',
 };
 
 export default messages;

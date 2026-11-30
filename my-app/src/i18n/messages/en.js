@@ -235,23 +235,14 @@ const messages = {
   'L’horaire sera libéré pour quelqu’un d’autre. Cette action est définitive.':
     'The time slot will be released for someone else. This cannot be undone.',
   'Mon <accent>rendez-vous</accent>': 'My <accent>appointment</accent>',
-  Tout: 'All',
   Passés: 'Past',
   Annulés: 'Cancelled',
   'Aujourd’hui': 'Today',
-  Demain: 'Tomorrow',
-  'Dans {n} jours': 'In {n} days',
   'Réserver à nouveau': 'Book again',
   'Chargement de vos réservations…': 'Loading your bookings…',
-  'Vous n’avez pas encore de réservation.': 'You don’t have any bookings yet.',
-  'Réserver un soin': 'Book a treatment',
   'Prochain rendez-vous': 'Next appointment',
   'En cours': 'In progress',
-  Gérer: 'Manage',
-  'Aucun rendez-vous à venir.': 'No upcoming appointment.',
-  Ensuite: 'Later',
   'Filtrer l’historique': 'Filter the history',
-  'Aucun rendez-vous dans cette catégorie.': 'No appointment in this category.',
   'Mes <accent>réservations</accent>': 'My <accent>bookings</accent>',
   'Voir les {n} forfaits — jusqu’à {percent} % d’économie':
     'See the {n} packages — save up to {percent}%',
@@ -863,6 +854,61 @@ const messages = {
     'The password must have at least 8 characters, including a letter and a digit.',
   'Répétez le mot de passe.': 'Repeat the password.',
   'Les mots de passe ne correspondent pas.': 'The passwords do not match.',
+  // « Мої записи » (designer mock-up 949:2914)
+  '{duration}, jusqu’à {time}': '{duration}, until {time}',
+  '{date} à {time}': '{date} at {time}',
+  'Déplacé le {date}': 'Moved on {date}',
+  'Annulé le {date}': 'Cancelled on {date}',
+  'Créé le {date}': 'Created on {date}',
+  Replier: 'Collapse',
+  Carte: 'Map',
+  'itinéraire vers le cabinet': 'directions to the studio',
+  '{price} · règlement au cabinet': '{price} · payment at the studio',
+  'Ajouter au calendrier': 'Add to calendar',
+  'Déplacer le rendez-vous': 'Reschedule',
+  'Vous pouvez déplacer ce rendez-vous en ligne jusqu’à aujourd’hui, {time}.':
+    'You can reschedule this appointment online until today, {time}.',
+  'Vous pouvez déplacer ce rendez-vous en ligne jusqu’au {date}, {time}.':
+    'You can reschedule this appointment online until {date}, {time}.',
+  'Le report en ligne n’est plus possible : il reste moins de 12 h avant le rendez-vous.':
+    'Online rescheduling is no longer possible: less than 12 hours remain before the appointment.',
+  Tous: 'All',
+  'Un autre massage': 'Another massage',
+  'Le même massage': 'The same massage',
+  'Souhaitez-vous réserver à nouveau « {service} » ou choisir un autre massage ?':
+    'Would you like to book “{service}” again or choose another massage?',
+  'Vous n’avez pas encore de rendez-vous': 'You have no appointments yet',
+  'Lorsque vous réserverez un massage, vos prochains rendez-vous et l’historique de vos visites apparaîtront ici.':
+    'When you book a massage, your upcoming appointments and the history of your visits will appear here.',
+  'Aucun rendez-vous à venir pour le moment': 'No upcoming appointments yet',
+  'Choisissez un massage et un horaire : votre nouveau rendez-vous apparaîtra ici.':
+    'Choose a massage and a convenient time: your new appointment will appear here.',
+  'Rendez-vous suivants': 'Next scheduled appointments',
+  'Afficher le détail': 'Show details',
+  'Aucun rendez-vous annulé.': 'No cancelled appointments.',
+  'Aucun rendez-vous passé.': 'No past appointments.',
+  '{shown} sur {total} rendez-vous affichés.':
+    '{shown} of {total} appointments shown.',
+  'Afficher plus': 'Show more',
+  'Annuler le rendez-vous ?': 'Cancel the appointment?',
+  Annuler: 'Cancel',
+  'L’annulation en ligne est possible jusqu’au début du rendez-vous.':
+    'Online cancellation is possible until the appointment starts.',
+  'Actuellement : {when} – {end}': 'Currently: {when} – {end}',
+  'Report en ligne possible jusqu’à aujourd’hui, {time}, soit 12 h avant le début de la séance.':
+    'Online rescheduling is available until today, {time}, 12 hours before the session starts.',
+  'Report en ligne possible jusqu’au {date}, {time}, soit 12 h avant le début de la séance.':
+    'Online rescheduling is available until {date}, {time}, 12 hours before the session starts.',
+  'Nouvelle date': 'New date',
+  'Masquer le calendrier': 'Hide calendar',
+  'Ouvrir le calendrier': 'Open calendar',
+  'Recherche des horaires disponibles…': 'Looking for available times…',
+  'Jours précédents': 'Previous days',
+  complet: 'fully booked',
+  'Jours suivants': 'Next days',
+  'Nouvel horaire': 'New time',
+  'Aucun horaire disponible pour le moment.': 'No times available for now.',
+  'Réserver une prestation': 'Book a service',
 };
 
 export default messages;

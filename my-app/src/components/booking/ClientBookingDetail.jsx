@@ -384,7 +384,7 @@ function Detail({ bookingId, controller, enabled, firstName }) {
           <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
             <AddToCalendar booking={booking} className="w-full sm:w-auto" />
             <PillButton
-              href={`/compte/reservations/${booking.id}`}
+              href={`/compte/reservations?rdv=${booking.id}`}
               variant="outline"
               tone="dark"
               className="w-full! sm:w-auto!"

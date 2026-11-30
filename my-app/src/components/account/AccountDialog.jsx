@@ -19,6 +19,8 @@ export default function AccountDialog({
   actions,
   busy = false,
   onClose,
+  wide = false,
+  closeLabel,
 }) {
   const dialogRef = useRef(null);
   const titleId = useId();
@@ -51,14 +53,32 @@ export default function AccountDialog({
       ref={dialogRef}
       aria-labelledby={titleId}
       aria-busy={busy || undefined}
-      className="font-montserrat mx-auto mt-24 mb-4 w-[min(480px,calc(100vw-2rem))] max-w-none rounded-[20px] bg-white px-5 py-6 text-gray-900 backdrop:bg-[rgba(28,25,20,0.55)] sm:rounded-3xl sm:p-8"
+      className={`font-montserrat mx-auto mt-4 mb-4 max-h-[calc(100dvh-2rem)] max-w-none overflow-y-auto rounded-[20px] bg-white px-5 py-6 text-gray-900 backdrop:bg-[rgba(28,25,20,0.55)] sm:mt-24 sm:max-h-[calc(100dvh-7rem)] sm:rounded-3xl sm:p-8 ${
+        wide
+          ? 'w-[min(680px,calc(100vw-2rem))]'
+          : 'w-[min(480px,calc(100vw-2rem))]'
+      }`}
     >
-      <h2
-        id={titleId}
-        className="font-faustina text-secondary-900 text-[1.625rem] leading-[1.15] font-normal sm:text-[1.875rem]"
-      >
-        {title}
-      </h2>
+      <div className="flex items-center gap-4">
+        <h2
+          id={titleId}
+          className="font-faustina text-secondary-900 min-w-0 flex-1 text-[1.625rem] leading-[1.15] font-normal sm:text-[1.875rem]"
+        >
+          {title}
+        </h2>
+        {closeLabel ? (
+          <button
+            type="button"
+            onClick={() => !busy && onClose?.()}
+            disabled={busy}
+            aria-label={closeLabel}
+            className="focus-visible:outline-third-200 -my-2 -mr-2 flex size-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 disabled:opacity-50"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- Figma icon */}
+            <img src="/icons/account/close.svg" alt="" width={24} height={24} />
+          </button>
+        ) : null}
+      </div>
       <div className="text-body pt-3 tracking-[0.01em] text-gray-900">
         {children}
       </div>
