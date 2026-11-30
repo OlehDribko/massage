@@ -257,7 +257,7 @@ function Success({ bookingId, enabled, firstName }) {
         <div className="flex w-full justify-center pt-7 text-left sm:pt-10">
           <ConfirmationCard booking={booking} />
         </div>
-        <div className="flex w-full flex-col gap-3 pt-6 sm:flex-row sm:justify-center sm:gap-4 sm:pt-8">
+        <div className="flex w-full flex-col gap-3 pt-6 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4 sm:pt-8">
           <AccountButton
             href={listHref}
             className="h-[54px] px-3 sm:min-w-[260px] sm:px-10"

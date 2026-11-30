@@ -114,9 +114,13 @@ export default function AccountShell({
       {/* `title={null}`: the page renders its own h1 (e.g. confirmation). */}
       {title || content ? (
         // `action`: a button beside the title (« Записатися на послугу »),
-        // under it on a phone.
+        // under it on a phone and a tablet (one row from lg, 1024 px).
         <div
-          className={`flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-6 ${action ? 'sm:pb-2' : ''}`}
+          className={`flex flex-col gap-5 ${
+            action
+              ? 'items-start lg:flex-row lg:items-end lg:justify-between lg:gap-6 lg:pb-2'
+              : 'sm:flex-row sm:items-end sm:justify-between sm:gap-6'
+          }`}
         >
           <h1 className="font-faustina text-secondary-900 text-[2.75rem] leading-[1.08] font-normal tracking-[-0.01em] sm:text-[3.375rem] xl:text-[4rem]">
             {title ?? t('Mon compte')}
