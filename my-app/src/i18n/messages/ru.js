@@ -289,41 +289,21 @@ const messages = {
   'Offrir une carte cadeau': 'Подарить сертификат',
   'Traduction (seul le texte français ci-dessus fait foi) : {text}':
     'Перевод (юридическую силу имеет только французский текст выше): {text}',
-  'Nous vous contacterons à': 'Мы свяжемся с вами',
-  Nom: 'Имя',
   'Modifier mon profil': 'Изменить профиль',
   'Choisissez le soin à offrir.': 'Выберите процедуру в подарок.',
   '{n} caractères maximum.': 'Не более {n} символов.',
   'Choisissez comment vous préférez être contacté.':
     'Выберите, как с вами лучше связаться.',
-  'Que souhaitez-vous offrir ? *': 'Что вы хотите подарить? *',
-  'Soin offert *': 'Процедура в подарок *',
-  'La liste des soins est indisponible pour le moment. Choisissez « Un montant » et précisez le soin dans votre message.':
-    'Список процедур сейчас недоступен. Выберите «Сумму» и укажите процедуру в сообщении.',
-  'Chargement des soins…': 'Загрузка процедур…',
-  'Choisir un soin': 'Выберите процедуру',
-  '{soin} : carte de {price} (tarif actuel).':
-    '{soin}: сертификат на {price} (текущая цена).',
-  'La carte vaut le prix actuel du soin choisi.':
-    'Сертификат равен текущей цене выбранной процедуры.',
   'Montant de la carte *': 'Сумма сертификата *',
   'Montant libre en euros, par exemple 80 ou 120,50.':
     'Любая сумма в евро, например 80 или 120,50.',
-  'Message — facultatif': 'Сообщение — необязательно',
   'Pour l’anniversaire de ma sœur, un massage relaxant…':
     'На день рождения сестры, расслабляющий массаж…',
-  'Comment préférez-vous être contacté ? *': 'Как с вами лучше связаться? *',
-  'Pas de paiement en ligne : la praticienne vous recontacte pour convenir du règlement et de la remise de la carte.':
-    'Онлайн-оплаты нет: мастер свяжется с вами, чтобы договориться об оплате и передаче сертификата.',
   'Réessayer l’envoi': 'Отправить ещё раз',
   'Envoyer la demande': 'Отправить запрос',
-  'Demande n° {number} envoyée.': 'Запрос № {number} отправлен.',
-  'Nous vous contacterons pour la suite. La carte cadeau n’est ni réglée ni émise à ce stade : le règlement et la remise se font avec la praticienne.':
-    'Мы свяжемся с вами по поводу дальнейших шагов. На этом этапе сертификат ещё не оплачен и не выдан: оплату и передачу вы согласуете с мастером.',
   Montant: 'Сумма',
   Contact: 'Связь',
   Message: 'Сообщение',
-  'Faire une autre demande': 'Отправить ещё один запрос',
   'La demande en ligne est momentanément indisponible. Contactez-nous directement (coordonnées ci-dessous).':
     'Онлайн-запросы временно недоступны. Свяжитесь с нами напрямую (контакты ниже).',
   'Demandez une carte cadeau': 'Закажите подарочный сертификат',
@@ -651,8 +631,6 @@ const messages = {
   'Le montant doit être supérieur à 0 €.': 'Сумма должна быть больше 0 €.',
   'Ce message contient des caractères non autorisés.':
     'Сообщение содержит недопустимые символы.',
-  'Un montant': 'Сумма',
-  'Un soin': 'Процедура',
   Nouvelle: 'Новый',
   Traitée: 'Обработан',
   Clôturée: 'Закрыт',
@@ -913,6 +891,25 @@ const messages = {
   'jusqu’au début du rendez-vous': 'до начала записи',
   'Voir mes réservations': 'Перейти к моим записям',
   'Lire la suite': 'Читать полностью',
+  'Que souhaitez-vous offrir ?': 'Что вы хотите подарить?',
+  'Choisissez une prestation *': 'Выберите услугу *',
+  'La liste des prestations est indisponible pour le moment. Choisissez « Montant » et précisez la prestation dans votre commentaire.':
+    'Список услуг сейчас недоступен. Выберите «Сумма» и укажите услугу в комментарии.',
+  'Chargement des prestations…': 'Загрузка услуг…',
+  'Choisir une prestation': 'Выберите услугу',
+  '{soin} : carte à {price} (tarif actuel).':
+    '{soin}: сертификат на {price} (текущая цена).',
+  'La carte vaut le prix actuel de la prestation choisie.':
+    'Сертификат стоит столько, сколько сейчас стоит выбранная услуга.',
+  'Commentaire (facultatif)': 'Комментарий (необязательно)',
+  'Pour l’anniversaire de ma sœur…': 'На день рождения сестры…',
+  'Comment vous contacter ?': 'Как с вами связаться?',
+  Cadeau: 'Подарок',
+  Prix: 'Цена',
+  'Demande envoyée': 'Заявка отправлена',
+  'Nous vous contacterons pour convenir du paiement et de la remise de la carte.':
+    'Мы свяжемся с вами, чтобы договориться об оплате и передаче сертификата.',
+  'Envoyer une autre demande': 'Отправить ещё одну заявку',
 };
 
 export default messages;

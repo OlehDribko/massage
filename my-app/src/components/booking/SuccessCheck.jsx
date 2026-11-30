@@ -1,3 +1,5 @@
+import { cloneElement } from 'react';
+
 /*
  * Figma « Booking / Success check » (976:4753): 96 × 96, black and white,
  * no fill — circle 64 (2 px secondary-900 line), tick 32, and for the
@@ -7,6 +9,16 @@
  */
 
 const INK = '#1C1914';
+
+// Theme « On dark » (gift card panel): circle and tick white, confetti
+// white / gray-100 / gray-200 and one gold.
+const ON_DARK = {
+  [INK]: '#FDFDFD',
+  '#636363': '#B7B4B0',
+  '#B7B4B0': '#B7B4B0',
+  '#868686': '#868686',
+};
+const GOLD_CONFETTI = 2;
 
 // Confetti of the « Burst » frame (Figma coordinates, the group is moved
 // so the circle centre is at 48 × 48) and the way back to that centre.
@@ -98,7 +110,14 @@ const CONFETTI = [
   },
 ];
 
-export default function SuccessCheck({ className = '' }) {
+export default function SuccessCheck({ className = '', onDark = false }) {
+  const ink = onDark ? ON_DARK[INK] : INK;
+  const paint = (shape, index) => {
+    if (!onDark) return shape;
+    const fill =
+      index === GOLD_CONFETTI ? '#CD984F' : ON_DARK[shape.props.fill];
+    return cloneElement(shape, { fill });
+  };
   return (
     <svg
       viewBox="0 0 96 96"
@@ -114,7 +133,7 @@ export default function SuccessCheck({ className = '' }) {
         cx="48"
         cy="48"
         r="39"
-        stroke={INK}
+        stroke={ink}
         strokeWidth="2"
       />
       <g className="success-badge">
@@ -123,14 +142,14 @@ export default function SuccessCheck({ className = '' }) {
           cx="48"
           cy="48"
           r="31"
-          stroke={INK}
+          stroke={ink}
           strokeWidth="2"
         />
         <path
           className="success-tick"
           d="M40.32 48.96L45.44 54.08L56 42.88"
           pathLength="1"
-          stroke={INK}
+          stroke={ink}
           strokeWidth="2.56"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -142,7 +161,7 @@ export default function SuccessCheck({ className = '' }) {
             key={index}
             style={{ '--from-x': `${from[0]}px`, '--from-y': `${from[1]}px` }}
           >
-            {shape}
+            {paint(shape, index)}
           </g>
         ))}
       </g>
