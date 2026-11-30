@@ -356,6 +356,19 @@ test('ACCOUNT_DISABLED: sign out with a notice', async () => {
   assert.equal(controller.getSnapshot().notice, 'account_disabled');
 });
 
+test('ACCOUNT_DELETED: the deletion is finished, then sign out', async () => {
+  const { fb, api, controller } = setup({ persisted: makeUser('member-1') });
+  controller.start();
+  await flush();
+  api.pending[0].respond(403, { code: 'ACCOUNT_DELETED' });
+  await flush();
+  assert.equal(api.pending[1].method, 'DELETE');
+  assert.match(api.pending[1].url, /\/api\/me$/);
+  api.pending[1].respond(204, null);
+  await flush();
+  assert.equal(fb.calls.signOut, 1);
+});
+
 test('switching accounts directly clears the previous profile first', async () => {
   const { fb, api, controller } = setup({ persisted: makeUser('member-1') });
   controller.start();

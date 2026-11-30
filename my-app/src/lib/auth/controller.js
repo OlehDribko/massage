@@ -110,6 +110,21 @@ export function createAuthController({
       ...options,
     });
 
+  /**
+   * 403 ACCOUNT_DELETED: the profile was erased but the Firebase user was
+   * not removed (DELETE /api/me answered 502 and was not repeated). The
+   * same call with this token finishes the deletion; then the session ends
+   * either way.
+   */
+  async function finishDeletion(user) {
+    try {
+      await request(user, '/api/me', { method: 'DELETE' });
+    } catch {
+      // Already complete (401) or still failing: nothing more to do here.
+    }
+    if (currentUid() === user.uid) await signOut();
+  }
+
   async function handleSyncError(user, error) {
     const code = error instanceof ApiError ? error.code : 'UNKNOWN';
 
@@ -121,6 +136,10 @@ export function createAuthController({
     if (code === 'ACCOUNT_DISABLED') {
       set({ notice: 'account_disabled' });
       await signOut();
+      return;
+    }
+    if (code === 'ACCOUNT_DELETED') {
+      await finishDeletion(user);
       return;
     }
     // Still invalid after the forced refresh: the account was deleted or the
@@ -444,6 +463,12 @@ export function createAuthController({
       return await request(user, path, options);
     } catch (error) {
       if (
+        error instanceof ApiError &&
+        error.code === 'ACCOUNT_DELETED' &&
+        currentUid() === user.uid
+      ) {
+        await finishDeletion(user);
+      } else if (
         error instanceof ApiError &&
         (error.code === 'SESSION_REVOKED' ||
           error.code === 'ACCOUNT_DISABLED') &&
