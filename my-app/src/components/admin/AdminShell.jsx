@@ -16,6 +16,7 @@ const TABS = [
     href: '/admin/cartes-cadeaux',
     label: msg('Cartes cadeaux'),
   },
+  { key: 'offres', href: '/admin/offres', label: msg('Offres de saison') },
 ];
 
 /**

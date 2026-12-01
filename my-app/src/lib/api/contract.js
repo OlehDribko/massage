@@ -1,7 +1,8 @@
 /*
  * Runtime checks of the API answers the site depends on: catalogue,
- * availability, profile, a created booking, and the admin schedule blocks
- * (manual busy times) with the schedule days that list them.
+ * availability, profile, a created booking, the admin schedule blocks
+ * (manual busy times) with the schedule days that list them, and the
+ * admin seasonal offers (services with their sales).
  *
  * Source of truth: `docs/openapi.json` of Massage-backend (OpenAPI 3.1,
  * generated from the backend's Zod schemas; the backend CI fails when the
@@ -133,6 +134,31 @@ const scheduleBlock = object({
 const timeZone = { type: 'string', enum: ['Europe/Paris'] };
 
 /**
+ * components/schemas/AdminSale — a seasonal offer of one service:
+ * `startsOn` / `endsOn` are studio dates, both included.
+ */
+const adminSale = object({
+  id: string,
+  serviceId: string,
+  salePriceCents: integer,
+  startsOn: string,
+  endsOn: string,
+  startsAt: string,
+  endsAt: string,
+  status: { type: 'string', enum: ['scheduled', 'active', 'finished'] },
+});
+
+/** components/schemas/AdminService — a bookable service with its sales. */
+const adminService = object({
+  id: string,
+  name: string,
+  durationMinutes: integer,
+  priceCents: integer,
+  currency: string,
+  sales: array(adminSale),
+});
+
+/**
  * components/schemas/ScheduleDays — the calendar layers of each date.
  * `blocks` is optional here: an API without blocks (staging before the
  * migration) still shows the calendar, without busy times.
@@ -189,6 +215,22 @@ export const CONTRACT = {
   scheduleBlocks: {
     component: 'ScheduleBlockList',
     schema: object({ timeZone, blocks: array(scheduleBlock) }),
+  },
+  adminServices: {
+    component: 'AdminServiceList',
+    schema: object({ timeZone, services: array(adminService) }),
+  },
+  adminSales: {
+    component: 'AdminSaleBatchResult',
+    schema: object({ timeZone, sales: array(adminSale) }),
+  },
+  adminSale: {
+    component: 'AdminSaleResult',
+    schema: object({ timeZone, sale: adminSale }),
+  },
+  adminSaleDeleted: {
+    component: 'AdminSaleDeleted',
+    schema: object({ id: string, deleted: boolean }),
   },
   scheduleBlockDeleted: {
     // Inline in the operation (no named component).
