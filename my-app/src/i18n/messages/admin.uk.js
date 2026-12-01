@@ -394,6 +394,89 @@ const messages = {
   'Jours affichés — flèches gauche et droite pour changer de période':
     'Показані дні — стрілки вліво й вправо змінюють період',
   'Changer de jours': 'Змінити дні',
+  /* Offres de saison (/admin/offres). */
+  'Offres de saison — administration': 'Сезонні акції — адміністрування',
+  'Offres de saison': 'Сезонні акції',
+  'Offres de <accent>saison</accent>': 'Сезонні <accent>акції</accent>',
+  'Chargement des offres…': 'Завантаження акцій…',
+  'Offres en cours et programmées': 'Діючі й заплановані акції',
+  'Aucune offre en cours ni programmée.': 'Діючих і запланованих акцій немає.',
+  'Offres terminées ({n})': 'Завершені акції ({n})',
+  Active: 'Діє',
+  Programmée: 'Запланована',
+  Terminée: 'Завершена',
+  'Du {start} au {end} inclus': 'З {start} по {end} включно',
+  'Annuler l’offre': 'Скасувати акцію',
+  'Annuler cette offre ?': 'Скасувати цю акцію?',
+  'Supprimer cette offre ?': 'Видалити цю акцію?',
+  'Oui, annuler l’offre': 'Так, скасувати акцію',
+  'Oui, supprimer l’offre': 'Так, видалити акцію',
+  'L’offre sur « {service} » s’arrête maintenant : les nouvelles réservations seront au prix habituel ({price}). Les rendez-vous déjà pris gardent leur prix.':
+    'Акція на «{service}» завершиться зараз: нові записи будуть за звичайною ціною ({price}). Уже зроблені записи зберігають свою ціну.',
+  'L’offre du {start} au {end} sur « {service} » sera supprimée. Elle n’a pas encore commencé : aucun rendez-vous n’est concerné.':
+    'Акцію з {start} по {end} на «{service}» буде видалено. Вона ще не почалася, тож жодного запису це не стосується.',
+  'L’offre est annulée.': 'Акцію скасовано.',
+  'L’offre est supprimée.': 'Акцію видалено.',
+  'Offre lancée pour {n} prestation.|Offre lancée pour {n} prestations.': {
+    one: 'Акцію запущено для {n} послуги.',
+    few: 'Акцію запущено для {n} послуг.',
+    many: 'Акцію запущено для {n} послуг.',
+    other: 'Акцію запущено для {n} послуг.',
+  },
+  'Nouvelle offre de saison': 'Нова сезонна акція',
+  'Choisissez les dates, puis les prestations et leur prix. Sur le site, les clients voient « Offre de saison » et le prix habituel barré. Le prix est fixé au moment de la réservation : les rendez-vous déjà pris gardent leur prix.':
+    'Оберіть дати, потім послуги та їхні ціни. На сайті клієнти бачать «Offre de saison» і перекреслену звичайну ціну. Ціна фіксується в момент запису: уже зроблені записи зберігають свою ціну.',
+  Du: 'З',
+  'Au (inclus)': 'По (включно)',
+  'Remise par catégorie, %': 'Знижка на категорію, %',
+  'Dates du cabinet (heure de Paris), du premier jour 00:00 au dernier jour 24:00. Le bouton de remise arrondit chaque prix à l’euro ; chaque prix reste modifiable.':
+    'Дати кабінету (час Парижа): з 00:00 першого дня до 24:00 останнього. Кнопка знижки округлює кожну ціну до євро; кожну ціну можна змінити.',
+  '−{percent} % sur la catégorie': '−{percent} % на категорію',
+  'Autres prestations': 'Інші послуги',
+  'prix habituel {price}': 'звичайна ціна {price}',
+  'Prix de l’offre, {duration}': 'Акційна ціна, {duration}',
+  'Offre déjà prévue du {start} au {end} : annulez-la d’abord.':
+    'Акція вже є з {start} по {end}: спершу скасуйте її.',
+  '{n} prestation sélectionnée|{n} prestations sélectionnées': {
+    one: 'Обрано {n} послугу',
+    few: 'Обрано {n} послуги',
+    many: 'Обрано {n} послуг',
+    other: 'Обрано {n} послуги',
+  },
+  'Lancer l’offre': 'Запустити акцію',
+  'Choisissez la date de début.': 'Оберіть дату початку.',
+  'La date de début ne peut pas être passée.':
+    'Дата початку не може бути в минулому.',
+  'Choisissez la date de fin.': 'Оберіть дату завершення.',
+  'La date de fin doit suivre la date de début.':
+    'Дата завершення має бути не раніше дати початку.',
+  'Sélectionnez au moins une prestation.': 'Оберіть хоча б одну послугу.',
+  'Une offre existe déjà sur ces dates : annulez-la d’abord.':
+    'На ці дати вже є акція: спершу скасуйте її.',
+  'Indiquez le prix de l’offre.': 'Вкажіть акційну ціну.',
+  'Le prix de l’offre doit être inférieur au prix habituel.':
+    'Акційна ціна має бути нижчою за звичайну.',
+  'Cette prestation n’est plus proposée.': 'Ця послуга більше не пропонується.',
+  'Prix refusé : il doit être supérieur à 0 et inférieur au prix habituel.':
+    'Ціну відхилено: вона має бути більшою за 0 і нижчою за звичайну.',
+  'Date de début refusée : aujourd’hui ou plus tard.':
+    'Дату початку відхилено: сьогодні або пізніше.',
+  'Date de fin refusée : pas avant la date de début.':
+    'Дату завершення відхилено: не раніше дати початку.',
+  'Une offre existe déjà du {start} au {end} : annulez-la d’abord.':
+    'Акція вже є з {start} по {end}: спершу скасуйте її.',
+  'Une offre est déjà en cours ou programmée pour certaines prestations. Rien n’a été enregistré : annulez d’abord l’offre existante, puis lancez la nouvelle.':
+    'Для деяких послуг акція вже діє або запланована. Нічого не збережено: спершу скасуйте наявну акцію, потім запустіть нову.',
+  'Cette offre a déjà commencé : elle ne peut plus être supprimée, seulement annulée.':
+    'Ця акція вже почалася: її не можна видалити, лише скасувати.',
+  'Cette offre n’est plus en cours. La liste est mise à jour.':
+    'Ця акція вже не діє. Список оновлено.',
+  'Cette offre n’existe plus. La liste est mise à jour.':
+    'Цієї акції вже немає. Список оновлено.',
+  'Les offres sont en cours de modification. Réessayez dans quelques secondes.':
+    'Акції зараз змінюються. Спробуйте за кілька секунд.',
+  'Cette demande a déjà servi. Vérifiez la liste des offres, puis lancez à nouveau.':
+    'Цей запит уже використано. Перевірте список акцій і запустіть знову.',
 };
 
 export default messages;

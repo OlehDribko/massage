@@ -3,8 +3,9 @@
  * Compares the backend's OpenAPI with the snapshot this site was checked
  * against (contracts/openapi-subset.json): the components of the
  * boundaries the site relies on (catalogue, availability, profile,
- * booking, admin schedule days and blocks), the Error body, and the inline
- * responses listed in RESPONSES (operations without a named component).
+ * booking, admin schedule days and blocks, admin seasonal offers), the
+ * Error body, and the inline responses listed in RESPONSES (operations
+ * without a named component).
  *
  *   npm run contract:check -- ../../Massage-backend/docs/openapi.json
  *   npm run contract:check -- <file> --write --commit <backend sha>
@@ -32,6 +33,10 @@ export const COMPONENTS = [
   'ScheduleBlockResult',
   'ScheduleBlockUpdateResult',
   'ScheduleBlockList',
+  'AdminServiceList',
+  'AdminSaleBatchResult',
+  'AdminSaleResult',
+  'AdminSaleDeleted',
   'Error',
 ];
 /** "METHOD path status" of answers whose schema is inline in the path. */

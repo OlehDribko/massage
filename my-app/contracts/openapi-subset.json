@@ -2,7 +2,7 @@
   "source": {
     "repository": "OlehDribko/Massage-backend",
     "file": "docs/openapi.json",
-    "commit": "bcfe3af8bf626b07c24181d93a77786923ff4a7e",
+    "commit": "b290783ab66b48f79e2e19a645e3565512cfd489",
     "apiVersion": "1.0.0"
   },
   "components": {
@@ -40,7 +40,7 @@
         "effectivePriceCents": {
           "type": "integer",
           "minimum": 0,
-          "description": "Price of a booking created now: the sale price while a sale is active, otherwise priceCents"
+          "description": "Price of a visit starting now: the sale price while a seasonal sale is active, otherwise priceCents"
         },
         "salePriceCents": {
           "anyOf": [
@@ -53,7 +53,7 @@
               "type": "null"
             }
           ],
-          "description": "Only while a sale is active; otherwise null"
+          "description": "Only while a sale is active now; otherwise null"
         },
         "saleEndsAt": {
           "anyOf": [
@@ -67,11 +67,39 @@
               "type": "null"
             }
           ],
-          "description": "End of the active sale (UTC, exclusive); otherwise null"
+          "description": "End of the sale active now (UTC, exclusive); otherwise null"
         },
         "currency": {
           "type": "string",
           "const": "EUR"
+        },
+        "sales": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "salePriceCents": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Integer euro cents"
+              },
+              "startsAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Start of the period (00:00 Paris of its first date), inclusive",
+                "examples": ["2027-03-02T08:00:00.000Z"]
+              },
+              "endsAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "End of the period (24:00 Paris of its last date, or the moment it was ended early), exclusive",
+                "examples": ["2027-03-02T08:00:00.000Z"]
+              }
+            },
+            "required": ["salePriceCents", "startsAt", "endsAt"],
+            "additionalProperties": false
+          },
+          "description": "Active and upcoming seasonal sales (\"Offre de saison\") overlapping the booking horizon, by start. A booking created now for a visit whose start lies in [startsAt, endsAt) gets salePriceCents; use it to show the price of the chosen day"
         }
       },
       "required": [
@@ -84,7 +112,8 @@
         "effectivePriceCents",
         "salePriceCents",
         "saleEndsAt",
-        "currency"
+        "currency",
+        "sales"
       ],
       "additionalProperties": false,
       "examples": [
@@ -97,8 +126,20 @@
           "priceCents": 8500,
           "effectivePriceCents": 6900,
           "salePriceCents": 6900,
-          "saleEndsAt": "2026-11-30T23:00:00.000Z",
-          "currency": "EUR"
+          "saleEndsAt": "2026-12-31T23:00:00.000Z",
+          "currency": "EUR",
+          "sales": [
+            {
+              "salePriceCents": 6900,
+              "startsAt": "2026-11-30T23:00:00.000Z",
+              "endsAt": "2026-12-31T23:00:00.000Z"
+            },
+            {
+              "salePriceCents": 7500,
+              "startsAt": "2027-01-09T23:00:00.000Z",
+              "endsAt": "2027-01-12T23:00:00.000Z"
+            }
+          ]
         }
       ]
     },
@@ -604,7 +645,25 @@
             "priceCents": {
               "type": "integer",
               "minimum": 0,
-              "description": "Integer euro cents"
+              "description": "What the visit costs, fixed when the booking was created: the seasonal sale price if a sale covered startsAt then, otherwise the regular price. Rescheduling and later changes of sales never change it. Paid on site"
+            },
+            "regularPriceCents": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Regular price when the booking was created; show it crossed out when salePriceCents is set"
+            },
+            "salePriceCents": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Integer euro cents"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The sale price applied when the booking was created (= priceCents); null when none"
             },
             "currency": {
               "type": "string"
@@ -615,10 +674,12 @@
             "name",
             "durationMinutes",
             "priceCents",
+            "regularPriceCents",
+            "salePriceCents",
             "currency"
           ],
           "additionalProperties": false,
-          "description": "Snapshot taken when the booking was created: priceCents is the agreed price (the sale price if a sale was active then). Never changed afterwards (rescheduling, end of a sale, catalogue changes)"
+          "description": "Snapshot taken when the booking was created; never changed afterwards (rescheduling, changes of sales or of the catalogue)"
         },
         "payment": {
           "type": "string",
@@ -772,6 +833,42 @@
           "description": "Moment in UTC, ISO 8601 with Z",
           "examples": ["2027-03-02T08:00:00.000Z"]
         },
+        "deadlines": {
+          "type": "object",
+          "properties": {
+            "rescheduleUntil": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Moment in UTC, ISO 8601 with Z",
+                  "examples": ["2027-03-02T08:00:00.000Z"]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Last moment at which rescheduling is possible, INCLUSIVE (possible while now <= it): the current start could still be booked as a new one, i.e. at least 2 working hours (working intervals of the current schedule minus closed dates and blocks) remain before startsAt. Exact instant, UTC; null when cancelled"
+            },
+            "cancelUntil": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Moment in UTC, ISO 8601 with Z",
+                  "examples": ["2027-03-02T08:00:00.000Z"]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Cancelling is possible while now is strictly before this moment (= startsAt); null when cancelled"
+            }
+          },
+          "required": ["rescheduleUntil", "cancelUntil"],
+          "additionalProperties": false,
+          "description": "Time limits of the client's own actions, for display. May lie in the past; allowedActions and the server decide"
+        },
         "notification": {
           "anyOf": [
             {
@@ -836,6 +933,7 @@
         "allowedActions",
         "history",
         "createdAt",
+        "deadlines",
         "notification"
       ],
       "additionalProperties": false
@@ -1326,6 +1424,438 @@
       "required": ["timeZone", "blocks"],
       "additionalProperties": false
     },
+    "AdminServiceList": {
+      "type": "object",
+      "properties": {
+        "timeZone": {
+          "type": "string",
+          "const": "Europe/Paris"
+        },
+        "services": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "name": {
+                "type": "string"
+              },
+              "durationMinutes": {
+                "type": "integer"
+              },
+              "priceCents": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Regular price, integer euro cents"
+              },
+              "currency": {
+                "type": "string",
+                "const": "EUR"
+              },
+              "sales": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "serviceId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "salePriceCents": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Sale price, integer euro cents (> 0 and below the regular price when set)"
+                    },
+                    "startsOn": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "First date (Europe/Paris), inclusive: from 00:00; today or later when set",
+                      "examples": ["2027-03-02"]
+                    },
+                    "endsOn": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Last date (Europe/Paris), inclusive: until 24:00 (the date of the early end when ended early)",
+                      "examples": ["2027-03-02"]
+                    },
+                    "startsAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Start of the period, inclusive",
+                      "examples": ["2027-03-02T08:00:00.000Z"]
+                    },
+                    "endsAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "End of the period, exclusive (the moment of the early end when ended early)",
+                      "examples": ["2027-03-02T08:00:00.000Z"]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": ["scheduled", "active", "finished"],
+                      "description": "By the server clock: not started, running, over"
+                    },
+                    "endedEarlyAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "Moment in UTC, ISO 8601 with Z",
+                          "examples": ["2027-03-02T08:00:00.000Z"]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "When the admin ended it early; otherwise null"
+                    },
+                    "createdByProfileId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Admin who created it; null for a sale copied from the old service sale fields by the migration"
+                    },
+                    "updatedByProfileId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Admin who last changed it; null as above"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Moment in UTC, ISO 8601 with Z",
+                      "examples": ["2027-03-02T08:00:00.000Z"]
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Moment in UTC, ISO 8601 with Z",
+                      "examples": ["2027-03-02T08:00:00.000Z"]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "serviceId",
+                    "salePriceCents",
+                    "startsOn",
+                    "endsOn",
+                    "startsAt",
+                    "endsAt",
+                    "status",
+                    "endedEarlyAt",
+                    "createdByProfileId",
+                    "updatedByProfileId",
+                    "createdAt",
+                    "updatedAt"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "All sales of the service (active, scheduled, finished), oldest first"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "durationMinutes",
+              "priceCents",
+              "currency",
+              "sales"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Bookable (not archived) services by name"
+        }
+      },
+      "required": ["timeZone", "services"],
+      "additionalProperties": false
+    },
+    "AdminSaleBatchResult": {
+      "type": "object",
+      "properties": {
+        "timeZone": {
+          "type": "string",
+          "const": "Europe/Paris"
+        },
+        "sales": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "serviceId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "salePriceCents": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Sale price, integer euro cents (> 0 and below the regular price when set)"
+              },
+              "startsOn": {
+                "type": "string",
+                "format": "date",
+                "description": "First date (Europe/Paris), inclusive: from 00:00; today or later when set",
+                "examples": ["2027-03-02"]
+              },
+              "endsOn": {
+                "type": "string",
+                "format": "date",
+                "description": "Last date (Europe/Paris), inclusive: until 24:00 (the date of the early end when ended early)",
+                "examples": ["2027-03-02"]
+              },
+              "startsAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Start of the period, inclusive",
+                "examples": ["2027-03-02T08:00:00.000Z"]
+              },
+              "endsAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "End of the period, exclusive (the moment of the early end when ended early)",
+                "examples": ["2027-03-02T08:00:00.000Z"]
+              },
+              "status": {
+                "type": "string",
+                "enum": ["scheduled", "active", "finished"],
+                "description": "By the server clock: not started, running, over"
+              },
+              "endedEarlyAt": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Moment in UTC, ISO 8601 with Z",
+                    "examples": ["2027-03-02T08:00:00.000Z"]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "When the admin ended it early; otherwise null"
+              },
+              "createdByProfileId": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Admin who created it; null for a sale copied from the old service sale fields by the migration"
+              },
+              "updatedByProfileId": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Admin who last changed it; null as above"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Moment in UTC, ISO 8601 with Z",
+                "examples": ["2027-03-02T08:00:00.000Z"]
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Moment in UTC, ISO 8601 with Z",
+                "examples": ["2027-03-02T08:00:00.000Z"]
+              }
+            },
+            "required": [
+              "id",
+              "serviceId",
+              "salePriceCents",
+              "startsOn",
+              "endsOn",
+              "startsAt",
+              "endsAt",
+              "status",
+              "endedEarlyAt",
+              "createdByProfileId",
+              "updatedByProfileId",
+              "createdAt",
+              "updatedAt"
+            ],
+            "additionalProperties": false
+          },
+          "description": "In the order of the items"
+        }
+      },
+      "required": ["timeZone", "sales"],
+      "additionalProperties": false
+    },
+    "AdminSaleResult": {
+      "type": "object",
+      "properties": {
+        "timeZone": {
+          "type": "string",
+          "const": "Europe/Paris"
+        },
+        "sale": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "serviceId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "salePriceCents": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Sale price, integer euro cents (> 0 and below the regular price when set)"
+            },
+            "startsOn": {
+              "type": "string",
+              "format": "date",
+              "description": "First date (Europe/Paris), inclusive: from 00:00; today or later when set",
+              "examples": ["2027-03-02"]
+            },
+            "endsOn": {
+              "type": "string",
+              "format": "date",
+              "description": "Last date (Europe/Paris), inclusive: until 24:00 (the date of the early end when ended early)",
+              "examples": ["2027-03-02"]
+            },
+            "startsAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Start of the period, inclusive",
+              "examples": ["2027-03-02T08:00:00.000Z"]
+            },
+            "endsAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "End of the period, exclusive (the moment of the early end when ended early)",
+              "examples": ["2027-03-02T08:00:00.000Z"]
+            },
+            "status": {
+              "type": "string",
+              "enum": ["scheduled", "active", "finished"],
+              "description": "By the server clock: not started, running, over"
+            },
+            "endedEarlyAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Moment in UTC, ISO 8601 with Z",
+                  "examples": ["2027-03-02T08:00:00.000Z"]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When the admin ended it early; otherwise null"
+            },
+            "createdByProfileId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Admin who created it; null for a sale copied from the old service sale fields by the migration"
+            },
+            "updatedByProfileId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Admin who last changed it; null as above"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Moment in UTC, ISO 8601 with Z",
+              "examples": ["2027-03-02T08:00:00.000Z"]
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Moment in UTC, ISO 8601 with Z",
+              "examples": ["2027-03-02T08:00:00.000Z"]
+            }
+          },
+          "required": [
+            "id",
+            "serviceId",
+            "salePriceCents",
+            "startsOn",
+            "endsOn",
+            "startsAt",
+            "endsAt",
+            "status",
+            "endedEarlyAt",
+            "createdByProfileId",
+            "updatedByProfileId",
+            "createdAt",
+            "updatedAt"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": ["timeZone", "sale"],
+      "additionalProperties": false
+    },
+    "AdminSaleDeleted": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "deleted": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": ["id", "deleted"],
+      "additionalProperties": false
+    },
     "Error": {
       "type": "object",
       "properties": {
@@ -1378,12 +1908,109 @@
           "enum": ["too_soon", "beyond_horizon", "outside_schedule", "taken"]
         },
         "retryAfterSeconds": {
-          "description": "When to retry (also sent as the Retry-After header): AUTH_UNAVAILABLE, CALENDAR_BUSY, CONFIRMATION_EMAIL_NOT_SENT, GIFT_CARD_REQUEST_BUSY, GIFT_CARD_REQUEST_LIMIT_REACHED",
+          "description": "When to retry (also sent as the Retry-After header): AUTH_UNAVAILABLE, ACCOUNT_DELETION_BUSY, CALENDAR_BUSY, CONFIRMATION_EMAIL_NOT_SENT, GIFT_CARD_REQUEST_BUSY, GIFT_CARD_REQUEST_LIMIT_REACHED, SALE_BUSY",
           "type": "integer"
         },
         "currentConsentTextVersion": {
           "description": "CONSENT_TEXT_OUTDATED: the version to show instead",
           "type": "string"
+        },
+        "saleConflicts": {
+          "description": "SALE_OVERLAP: existing sales whose period overlaps the requested one (at most one sale per service at any moment)",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "itemIndex": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Index of the item in the batch (POST); null for PATCH"
+              },
+              "serviceId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "serviceName": {
+                "type": "string"
+              },
+              "sale": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "salePriceCents": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Integer euro cents"
+                  },
+                  "startsOn": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Local date of the studio (Europe/Paris), YYYY-MM-DD",
+                    "examples": ["2027-03-02"]
+                  },
+                  "endsOn": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Local date of the studio (Europe/Paris), YYYY-MM-DD",
+                    "examples": ["2027-03-02"]
+                  },
+                  "startsAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Moment in UTC, ISO 8601 with Z",
+                    "examples": ["2027-03-02T08:00:00.000Z"]
+                  },
+                  "endsAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Moment in UTC, ISO 8601 with Z",
+                    "examples": ["2027-03-02T08:00:00.000Z"]
+                  }
+                },
+                "required": [
+                  "id",
+                  "salePriceCents",
+                  "startsOn",
+                  "endsOn",
+                  "startsAt",
+                  "endsAt"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": ["itemIndex", "serviceId", "serviceName", "sale"],
+            "additionalProperties": false
+          }
+        },
+        "campaignStatus": {
+          "description": "CAMPAIGN_NOT_DRAFT, CAMPAIGN_ALREADY_FINISHED: the campaign's current status",
+          "type": "string",
+          "enum": ["draft", "sending", "sent", "cancelled", "stopped_no_offers"]
+        },
+        "missingSettings": {
+          "description": "CAMPAIGN_SENDER_DETAILS_MISSING: server settings to set (MARKETING_SENDER_ADDRESS, MARKETING_SENDER_CONTACT, PUBLIC_API_URL)",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "providerCode": {
+          "description": "CAMPAIGN_TEST_NOT_SENT: fixed code of the provider failure",
+          "type": "string"
+        },
+        "saleStatus": {
+          "description": "SALE_NOT_ACTIVE, SALE_ALREADY_STARTED (change or delete of a sale that has started): the sale's current status",
+          "type": "string",
+          "enum": ["scheduled", "active", "finished"]
         },
         "conflicts": {
           "description": "SCHEDULE_CONFLICT: active bookings the change would leave outside working hours",
@@ -1412,6 +2039,65 @@
               }
             },
             "required": ["bookingId", "startsAt", "endsAt", "serviceName"],
+            "additionalProperties": false
+          }
+        },
+        "activeBookings": {
+          "description": "ACCOUNT_DELETION_BLOCKED: confirmed bookings that have not ended (upcoming or in progress), earliest first; may be empty",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "startsAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Moment in UTC, ISO 8601 with Z",
+                "examples": ["2027-03-02T08:00:00.000Z"]
+              },
+              "endsAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Moment in UTC, ISO 8601 with Z",
+                "examples": ["2027-03-02T08:00:00.000Z"]
+              },
+              "serviceName": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string",
+                "enum": ["upcoming", "in_progress"]
+              }
+            },
+            "required": ["id", "startsAt", "endsAt", "serviceName", "phase"],
+            "additionalProperties": false
+          }
+        },
+        "openGiftCardRequests": {
+          "description": "ACCOUNT_DELETION_BLOCKED: gift card requests still being handled, oldest first; may be empty",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "status": {
+                "type": "string",
+                "enum": ["new", "in_progress"]
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Moment in UTC, ISO 8601 with Z",
+                "examples": ["2027-03-02T08:00:00.000Z"]
+              }
+            },
+            "required": ["id", "status", "createdAt"],
             "additionalProperties": false
           }
         },
