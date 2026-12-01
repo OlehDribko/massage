@@ -399,9 +399,6 @@ const messages = {
   'Offres de saison': 'Сезонні акції',
   'Offres de <accent>saison</accent>': 'Сезонні <accent>акції</accent>',
   'Chargement des offres…': 'Завантаження акцій…',
-  'Offres en cours et programmées': 'Діючі й заплановані акції',
-  'Aucune offre en cours ni programmée.': 'Діючих і запланованих акцій немає.',
-  'Offres terminées ({n})': 'Завершені акції ({n})',
   Active: 'Діє',
   Programmée: 'Запланована',
   Terminée: 'Завершена',
@@ -500,6 +497,15 @@ const messages = {
   'Les nouvelles réservations sont au prix habituel. Les rendez-vous déjà pris gardent leur prix.':
     'Нові записи будуть за звичайною ціною. Уже зроблені записи зберігають свою ціну.',
   'L’offre programmée a été retirée.': 'Заплановану акцію прибрано.',
+  Actives: 'Діючі',
+  Programmées: 'Заплановані',
+  Terminées: 'Завершені',
+  Offres: 'Акції',
+  'Filtrer les offres': 'Фільтр акцій',
+  'Aucune offre en cours.': 'Діючих акцій немає.',
+  'Aucune offre programmée.': 'Запланованих акцій немає.',
+  'Aucune offre terminée.': 'Завершених акцій немає.',
+  '{shown} sur {total} offres affichées.': 'Показано {shown} з {total} акцій.',
 };
 
 export default messages;

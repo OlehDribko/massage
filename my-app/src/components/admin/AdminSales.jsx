@@ -14,6 +14,7 @@ import TextField from '@/components/ui/TextField';
 import { CATEGORIES, SERVICE_GROUPS } from '@/content/services';
 import { useFormat, useServiceName, useT } from '@/i18n/client';
 import { rich } from '@/i18n/rich';
+import { msg } from '@/i18n/translate';
 import { createBlockIntent } from '@/lib/admin/blocks';
 import {
   ADMIN_SERVICES_PATH,
@@ -75,56 +76,212 @@ function Prices({ regularCents, saleCents }) {
 
 /* --- Running and planned offers -------------------------------------------- */
 
-function SaleRow({ row, onAction }) {
+const FILTERS = [
+  { key: 'active', label: msg('Actives') },
+  { key: 'scheduled', label: msg('Programmées') },
+  { key: 'finished', label: msg('Terminées') },
+];
+const PAGE = 5;
+const SECTION_LABEL =
+  'font-montserrat text-label-sm font-medium tracking-[0.08em] text-gray-800 uppercase';
+const LIST_BOX =
+  'flex w-full flex-col divide-y divide-black/7 overflow-hidden rounded-[20px] border border-black/7 bg-white sm:rounded-3xl';
+
+/**
+ * One offer as a row of the client's appointment list: service and
+ * period, with a chevron; opened, the prices, the status and the action
+ * (cancel a running offer, delete a planned one).
+ */
+function SaleRow({ row, open, onToggle, onAction }) {
   const t = useT();
-  const { formatLocalDate } = useFormat();
+  const { formatLocalDate, formatPrice } = useFormat();
   const label = useServiceLabel();
+  const panelId = useId();
   const { sale, service } = row;
   const status = SALE_STATUSES[sale.status] ?? SALE_STATUSES.finished;
+  const period = t('Du {start} au {end} inclus', {
+    start: formatLocalDate(sale.startsOn, { year: true }),
+    end: formatLocalDate(sale.endsOn, { year: true }),
+  });
+
   return (
-    <li
-      className={`${CARD} sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center`}
-    >
-      <div className="font-montserrat flex min-w-0 flex-col gap-1.5">
-        <p className="font-faustina text-third-900 text-[1.375rem] leading-tight">
-          {label(service)}
-        </p>
-        <p className="text-body">
-          <Prices
-            regularCents={service.priceCents}
-            saleCents={sale.salePriceCents}
-          />
-        </p>
-        <p className="text-body-sm text-gray-800">
-          {t('Du {start} au {end} inclus', {
-            start: formatLocalDate(sale.startsOn, { year: true }),
-            end: formatLocalDate(sale.endsOn, { year: true }),
-          })}
-        </p>
+    <div className="font-montserrat">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={onToggle}
+        className="hover:bg-secondary-50 focus-visible:outline-third-200 flex w-full items-center gap-4 px-4 py-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 sm:px-6 sm:py-5"
+      >
+        <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <span className="text-base leading-normal font-semibold text-gray-900 sm:text-[1.0625rem]">
+            {label(service)}
+          </span>
+          <span className="text-body-sm tracking-[0.01em] text-gray-800">
+            {formatPrice(sale.salePriceCents)} · {period}
+          </span>
+        </span>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          aria-hidden
+          className={`size-5 shrink-0 text-gray-900 transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+      {open ? (
+        <div
+          id={panelId}
+          className="flex flex-col gap-4 px-4 pb-5 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+        >
+          <div className="flex flex-col gap-2">
+            <p className="text-body">
+              <Prices
+                regularCents={service.priceCents}
+                saleCents={sale.salePriceCents}
+              />
+            </p>
+            <StatusBadge tone={status.tone}>{t(status.label)}</StatusBadge>
+          </div>
+          {sale.status === 'active' ? (
+            <PillButton
+              variant="outline"
+              tone="dark"
+              size="sm"
+              onClick={() => onAction({ kind: 'end', row })}
+              className="max-sm:w-full"
+            >
+              {t('Annuler l’offre')}
+            </PillButton>
+          ) : sale.status === 'scheduled' ? (
+            <PillButton
+              variant="outline"
+              tone="dark"
+              size="sm"
+              onClick={() => onAction({ kind: 'delete', row })}
+              className="max-sm:w-full"
+            >
+              {t('Supprimer')}
+            </PillButton>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * « Offres » below the form, like the client's appointment history: a
+ * segmented filter (running / planned / finished), rows that open, five
+ * at a time with « Afficher plus ».
+ */
+function SalesList({ services, onAction }) {
+  const t = useT();
+  const groups = {
+    active: currentSales(services).filter(
+      (row) => row.sale.status === 'active'
+    ),
+    scheduled: currentSales(services).filter(
+      (row) => row.sale.status === 'scheduled'
+    ),
+    finished: finishedSales(services, Infinity),
+  };
+  const [filter, setFilter] = useState(() =>
+    groups.active.length
+      ? 'active'
+      : groups.scheduled.length
+        ? 'scheduled'
+        : 'active'
+  );
+  const [shown, setShown] = useState(PAGE);
+  const [open, setOpen] = useState(() => new Set());
+  const rows = groups[filter];
+  const visible = rows.slice(0, shown);
+  const toggle = (id) =>
+    setOpen((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  return (
+    <section aria-labelledby="offres-liste" className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h2 id="offres-liste" className={SECTION_LABEL}>
+          {t('Offres')}
+        </h2>
+        <div
+          role="group"
+          aria-label={t('Filtrer les offres')}
+          className="font-montserrat flex gap-1 self-start rounded-full border border-black/7 bg-white p-1"
+        >
+          {FILTERS.map(({ key, label }) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={filter === key}
+              onClick={() => {
+                setFilter(key);
+                setShown(PAGE);
+              }}
+              className={`text-body-sm focus-visible:outline-third-200 h-9 rounded-full px-4 tracking-[0.01em] whitespace-nowrap focus-visible:outline-2 ${
+                filter === key
+                  ? 'bg-secondary-900 text-white'
+                  : 'hover:text-third-200 text-gray-900'
+              }`}
+            >
+              {t(label)} ({groups[key].length})
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="flex flex-wrap items-center gap-3 sm:flex-col sm:items-end">
-        <StatusBadge tone={status.tone}>{t(status.label)}</StatusBadge>
-        {sale.status === 'active' ? (
-          <PillButton
-            variant="outline"
-            tone="dark"
-            size="sm"
-            onClick={() => onAction({ kind: 'end', row })}
-          >
-            {t('Annuler l’offre')}
-          </PillButton>
-        ) : sale.status === 'scheduled' ? (
-          <PillButton
-            variant="outline"
-            tone="dark"
-            size="sm"
-            onClick={() => onAction({ kind: 'delete', row })}
-          >
-            {t('Supprimer')}
-          </PillButton>
-        ) : null}
-      </div>
-    </li>
+      {visible.length ? (
+        <ul className={LIST_BOX}>
+          {visible.map((row) => (
+            <li key={row.sale.id}>
+              <SaleRow
+                row={row}
+                open={open.has(row.sale.id)}
+                onToggle={() => toggle(row.sale.id)}
+                onAction={onAction}
+              />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="font-montserrat text-body-sm text-gray-800">
+          {filter === 'active'
+            ? t('Aucune offre en cours.')
+            : filter === 'scheduled'
+              ? t('Aucune offre programmée.')
+              : t('Aucune offre terminée.')}
+        </p>
+      )}
+      {rows.length > PAGE ? (
+        <div className="flex flex-col items-start gap-2 pl-1 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-montserrat text-xs tracking-[0.01em] text-gray-800">
+            {t('{shown} sur {total} offres affichées.', {
+              shown: visible.length,
+              total: rows.length,
+            })}
+          </p>
+          {visible.length < rows.length ? (
+            <PillButton
+              variant="outline"
+              tone="dark"
+              size="sm"
+              onClick={() => setShown((value) => value + PAGE)}
+            >
+              {t('Afficher plus')}
+            </PillButton>
+          ) : null}
+        </div>
+      ) : null}
+    </section>
   );
 }
 
@@ -714,6 +871,8 @@ function Sales({ enabled, controller }) {
   const [action, setAction] = useState(null);
   const [done, setDone] = useState(null);
   const [formKey, setFormKey] = useState(0);
+  // A new key after a change: the list opens again on its default filter.
+  const [listKey, setListKey] = useState(0);
 
   if (status === 'loading' || status === 'idle') {
     return (
@@ -733,26 +892,9 @@ function Sales({ enabled, controller }) {
   }
 
   const services = data.services;
-  const current = currentSales(services);
-  const finished = finishedSales(services);
 
   return (
     <div className="flex flex-col gap-12">
-      <section className="flex flex-col gap-5">
-        <h2 className={HEADING}>{t('Offres en cours et programmées')}</h2>
-        {current.length ? (
-          <ul className="flex flex-col gap-3">
-            {current.map((row) => (
-              <SaleRow key={row.sale.id} row={row} onAction={setAction} />
-            ))}
-          </ul>
-        ) : (
-          <p className="font-montserrat text-body text-gray-800">
-            {t('Aucune offre en cours ni programmée.')}
-          </p>
-        )}
-      </section>
-
       <NewSaleForm
         key={formKey}
         services={services}
@@ -760,23 +902,12 @@ function Sales({ enabled, controller }) {
         onCreated={(created) => {
           setDone({ kind: 'created', ...created });
           setFormKey((value) => value + 1);
+          setListKey((value) => value + 1);
           reload();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
       />
 
-      {finished.length ? (
-        <details className="group flex flex-col gap-4">
-          <summary className="font-montserrat text-body hover:text-third-200 cursor-pointer font-medium text-gray-900">
-            {t('Offres terminées ({n})', { n: finished.length })}
-          </summary>
-          <ul className="mt-4 flex flex-col gap-3">
-            {finished.map((row) => (
-              <SaleRow key={row.sale.id} row={row} onAction={setAction} />
-            ))}
-          </ul>
-        </details>
-      ) : null}
+      <SalesList key={listKey} services={services} onAction={setAction} />
 
       <SuccessDialog
         open={Boolean(done)}
