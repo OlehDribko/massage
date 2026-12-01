@@ -922,6 +922,16 @@ const messages = {
   'Gérer les cookies': 'Налаштування cookies',
   'Vos données servent uniquement à traiter votre demande de carte cadeau.':
     'Ваші дані використовуються лише для обробки заявки на сертифікат.',
+  /* Seasonal offers. */
+  '{price} (offre de saison, au lieu de {regular})':
+    '{price} (сезонна акційна пропозиція, замість {regular})',
+  '· offre de saison': '· сезонна акційна пропозиція',
+  'Offre de saison': 'Сезонна акційна пропозиція',
+  'Du {start} au {end} : {price} au lieu de {regular}.':
+    'З {start} по {end}: {price} замість {regular}.',
+  'Jusqu’au {end} : {price} au lieu de {regular}.':
+    'До {end}: {price} замість {regular}.',
+  'Le prix affiché est celui du jour choisi.': 'Показано ціну на обраний день.',
 };
 
 export default messages;

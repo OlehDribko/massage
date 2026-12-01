@@ -1,6 +1,7 @@
 'use client';
 
 import { useFormat, useServiceName, useT } from '@/i18n/client';
+import { bookingRegularPrice } from '@/lib/booking/catalog';
 import { localDateOf } from '@/lib/format';
 
 /** Calendar tile: "NOV." over "10". */
@@ -41,6 +42,7 @@ export default function BookingCard({ booking, eyebrow, children }) {
     useFormat();
   const date = localDateOf(booking.startsAt);
   const cancelled = booking.status === 'cancelled';
+  const regular = bookingRegularPrice(booking.service);
   return (
     <div className="rounded-panel overflow-hidden border border-black/10 bg-white">
       <div
@@ -82,6 +84,17 @@ export default function BookingCard({ booking, eyebrow, children }) {
           <span className="font-faustina text-[1.75rem] leading-none">
             {formatPrice(booking.service.priceCents, booking.service.currency)}
           </span>
+          {regular !== null ? (
+            <span
+              className={`font-montserrat text-xs ${cancelled ? 'text-gray-800' : 'text-secondary-200'}`}
+            >
+              <s>
+                <span className="sr-only">{t('au lieu de ')} </span>
+                {formatPrice(regular, booking.service.currency)}
+              </s>{' '}
+              {t('· offre de saison')}
+            </span>
+          ) : null}
           <span
             className={`font-montserrat text-xs ${cancelled ? 'text-gray-800' : 'text-secondary-200'}`}
           >

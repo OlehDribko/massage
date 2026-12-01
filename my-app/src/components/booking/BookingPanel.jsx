@@ -9,11 +9,13 @@ import { rich } from '@/i18n/rich';
 import BookingReadiness from '@/components/booking/BookingReadiness';
 import BookingSteps from '@/components/booking/BookingSteps';
 import PriceTag from '@/components/booking/PriceTag';
+import SeasonalOffers from '@/components/booking/SeasonalOffers';
 import SlotPicker from '@/components/booking/SlotPicker';
 import Notice from '@/components/ui/Notice';
 import PillButton from '@/components/ui/PillButton';
 import { validatorFor } from '@/lib/api/contract';
 import { currentProfile } from '@/lib/auth/session';
+import { saleAt } from '@/lib/booking/catalog';
 import {
   afterBookingError,
   bookingAccount,
@@ -306,6 +308,7 @@ export default function BookingPanel({ service, intro }) {
             <>
               {intro}
               {errorNotice}
+              <SeasonalOffers service={service} />
               <SlotPicker
                 serviceId={service.id}
                 value={slot?.startsAt}
@@ -408,9 +411,14 @@ export default function BookingPanel({ service, intro }) {
             <div className="flex items-baseline justify-between gap-4 border-t border-black/10 pt-3">
               <dt className="text-gray-800">{t('À régler sur place')}</dt>
               <dd className="font-faustina text-third-900 text-[1.625rem]">
-                <PriceTag service={service} />
+                <PriceTag service={service} at={slot?.startsAt} />
               </dd>
             </div>
+            {slot && saleAt(service, slot.startsAt) ? (
+              <p className="text-body-sm text-third-900 -mt-1 text-right">
+                {t('Offre de saison')}
+              </p>
+            ) : null}
           </dl>
 
           {action}
@@ -440,7 +448,7 @@ export default function BookingPanel({ service, intro }) {
             </span>
             <span className="block text-gray-800">
               {formatDuration(service.durationMinutes)} ·{' '}
-              <PriceTag service={service} />
+              <PriceTag service={service} at={slot.startsAt} />
             </span>
           </p>
           <div className="shrink-0">
