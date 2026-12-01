@@ -9,6 +9,7 @@ import DateField from '@/components/ui/DateField';
 import Notice from '@/components/ui/Notice';
 import PillButton from '@/components/ui/PillButton';
 import StatusBadge from '@/components/ui/StatusBadge';
+import SuccessDialog from '@/components/ui/SuccessDialog';
 import TextField from '@/components/ui/TextField';
 import { CATEGORIES, SERVICE_GROUPS } from '@/content/services';
 import { useFormat, useServiceName, useT } from '@/i18n/client';
@@ -579,7 +580,11 @@ function NewSaleForm({ services, controller, onCreated }) {
       intent.settle(null);
       setForm(newSaleForm(today));
       setTouched(false);
-      onCreated(answer.sales.length);
+      onCreated({
+        n: answer.sales.length,
+        startsOn: body.startsOn,
+        endsOn: body.endsOn,
+      });
     } catch (error) {
       intent.settle(error);
       setFailure({ error, items: body.items });
@@ -701,6 +706,7 @@ function NewSaleForm({ services, controller, onCreated }) {
 
 function Sales({ enabled, controller }) {
   const t = useT();
+  const { formatLocalDate } = useFormat();
   const { status, data, error, reload } = useAccountData(
     enabled ? ADMIN_SERVICES_PATH : null,
     { enabled, validate: checkServices }
@@ -732,23 +738,6 @@ function Sales({ enabled, controller }) {
 
   return (
     <div className="flex flex-col gap-12">
-      {done ? (
-        <div role="status">
-          <Notice>
-            {done.kind === 'created'
-              ? t(
-                  'Offre lancée pour {n} prestation.|Offre lancée pour {n} prestations.',
-                  {
-                    n: done.n,
-                  }
-                )
-              : done.kind === 'ended'
-                ? t('L’offre est annulée.')
-                : t('L’offre est supprimée.')}
-          </Notice>
-        </div>
-      ) : null}
-
       <section className="flex flex-col gap-5">
         <h2 className={HEADING}>{t('Offres en cours et programmées')}</h2>
         {current.length ? (
@@ -768,8 +757,8 @@ function Sales({ enabled, controller }) {
         key={formKey}
         services={services}
         controller={controller}
-        onCreated={(n) => {
-          setDone({ kind: 'created', n });
+        onCreated={(created) => {
+          setDone({ kind: 'created', ...created });
           setFormKey((value) => value + 1);
           reload();
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -788,6 +777,40 @@ function Sales({ enabled, controller }) {
           </ul>
         </details>
       ) : null}
+
+      <SuccessDialog
+        open={Boolean(done)}
+        title={
+          done?.kind === 'created'
+            ? t('Nouvelle offre ajoutée')
+            : done?.kind === 'ended'
+              ? t('Offre annulée')
+              : t('Offre supprimée')
+        }
+        closeLabel={t('Parfait')}
+        onClose={() => setDone(null)}
+      >
+        {done?.kind === 'created' ? (
+          <p>
+            {t(
+              'L’offre de saison est enregistrée pour {n} prestation, du {start} au {end}.|L’offre de saison est enregistrée pour {n} prestations, du {start} au {end}.',
+              {
+                n: done.n,
+                start: formatLocalDate(done.startsOn, { weekday: undefined }),
+                end: formatLocalDate(done.endsOn, { weekday: undefined }),
+              }
+            )}
+          </p>
+        ) : done?.kind === 'ended' ? (
+          <p>
+            {t(
+              'Les nouvelles réservations sont au prix habituel. Les rendez-vous déjà pris gardent leur prix.'
+            )}
+          </p>
+        ) : done ? (
+          <p>{t('L’offre programmée a été retirée.')}</p>
+        ) : null}
+      </SuccessDialog>
 
       <SaleActionDialog
         action={action}
