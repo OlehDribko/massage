@@ -11,7 +11,7 @@ const BIO = [
     'Je suis Stefaniia, masseuse certifiée avec plus de 10 ans d’expérience.'
   ),
   msg(
-    'J’ai travaillé à l’Institut de Vertébrologie et je suis spécialisée dans différents types de massages : thérapeutique, drainage lymphatique, anti-cellulite, relaxant et bien d’autres.'
+    'J’ai travaillé à l’Institut de Vertébrologie et je suis spécialisée dans différents types de massages : bien-être, drainage lymphatique, anti-cellulite, relaxant et bien d’autres.'
   ),
   msg(
     'Mon objectif n’est pas seulement de réaliser une séance, mais d’obtenir des résultats concrets et d’améliorer votre bien-être.'
