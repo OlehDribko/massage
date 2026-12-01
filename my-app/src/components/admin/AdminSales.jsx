@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useMemo, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 
 import AdminShell, { AdminError } from '@/components/admin/AdminShell';
 import { useAccountData } from '@/components/auth/useAccountData';
@@ -24,6 +24,7 @@ import {
   applyPercent,
   blockingSale,
   createSalesBody,
+  eurosToCents,
   currentSales,
   finishedSales,
   hasErrors,
@@ -209,11 +210,11 @@ function SaleActionDialog({ action, controller, onClose, onDone }) {
 /* --- New offer -------------------------------------------------------------- */
 
 /**
- * One duration of a prestation: tick + duration + regular price on the
- * left, the offer price field (€) on the right. A duration that already
- * has an offer on these dates is locked, with the reason.
+ * One duration inside an opened prestation: tick, duration and regular
+ * price on the left, the offer price (€) on the right. A duration that
+ * already has an offer on these dates is locked, with the reason.
  */
-function ServiceRow({ service, form, errors, onRow }) {
+function DurationRow({ service, form, errors, onRow }) {
   const t = useT();
   const { formatDuration, formatLocalDate, formatPrice } = useFormat();
   const checkId = useId();
@@ -229,7 +230,7 @@ function ServiceRow({ service, form, errors, onRow }) {
     : null;
 
   return (
-    <li className="grid gap-x-4 gap-y-2 py-4 sm:grid-cols-[minmax(0,1fr)_11rem] sm:items-end">
+    <li className="grid gap-x-6 gap-y-2 py-4 sm:grid-cols-[minmax(0,1fr)_10rem] sm:items-end">
       <div className="flex items-center gap-3">
         <input
           id={checkId}
@@ -243,12 +244,12 @@ function ServiceRow({ service, form, errors, onRow }) {
         />
         <label
           htmlFor={checkId}
-          className={`font-montserrat text-body flex min-w-0 flex-col ${blocking ? 'text-gray-800' : 'text-gray-900'}`}
+          className={`flex min-w-0 flex-wrap items-baseline gap-x-2 ${blocking ? 'text-gray-800' : 'text-gray-900'}`}
         >
-          <span className="font-medium">
+          <span className="text-body font-medium whitespace-nowrap after:ml-2 after:content-['·']">
             {formatDuration(service.durationMinutes)}
           </span>
-          <span className="text-body-sm text-gray-800">
+          <span className="text-body-sm whitespace-nowrap text-gray-800">
             {t('prix habituel {price}', {
               price: formatPrice(service.priceCents),
             })}
@@ -272,23 +273,151 @@ function ServiceRow({ service, form, errors, onRow }) {
           })
         }
         action={
-          <span aria-hidden className="font-montserrat text-body text-gray-800">
+          <span aria-hidden className="text-body text-gray-800">
             €
           </span>
         }
         className="pl-8 sm:pl-0"
+        inputClassName="text-right"
       />
     </li>
   );
 }
 
+function Chevron({ open }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden
+      className={`size-4 shrink-0 transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}
+    >
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  );
+}
+
 /**
- * A category card: first its own « discount on the whole category » (%),
- * then the prices of the separate services.
+ * A prestation as a row of the client catalogue (/reserver): name and
+ * durations on the left; on the right « dès » the lowest price and the
+ * « Prix par durée » button that opens its durations. Closed by default:
+ * the category discount is the usual way; a row is opened only to set a
+ * price per duration. Closed, it says which durations are in the offer.
  */
-function CategoryBlock({ section, title, form, errors, onRow, onPercent }) {
+function PrestationRow({ prestation, form, errors, open, onToggle, onRow }) {
   const t = useT();
   const serviceName = useServiceName();
+  const { formatDuration, formatPrice } = useFormat();
+  const panelId = useId();
+  const { variants } = prestation;
+  const name = serviceName({ key: prestation.key, name: prestation.name });
+  const free = variants.filter(
+    (service) => !blockingSale(service, form.startsOn, form.endsOn)
+  );
+  const chosen = free.filter((service) => form.rows[service.id]?.on);
+  const busy = variants.length - free.length;
+  const failed = variants.some((service) => errors.rows?.[service.id]);
+  const lowest = Math.min(...variants.map((service) => service.priceCents));
+
+  const offerText = (service) => {
+    const cents = eurosToCents(form.rows[service.id]?.price);
+    return `${formatDuration(service.durationMinutes)} — ${
+      cents === null ? '…' : formatPrice(cents)
+    }`;
+  };
+
+  return (
+    <article className="font-montserrat border-b border-black/7">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-3 py-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8 md:py-6">
+        <div className="min-w-0">
+          <h4 className="text-base leading-[1.4] font-semibold tracking-[0.01em] text-gray-900 md:text-[1.125rem]">
+            {name}
+          </h4>
+          <p className="text-body-sm mt-1 text-gray-800">
+            {variants
+              .map((service) => formatDuration(service.durationMinutes))
+              .join(' · ')}
+          </p>
+          {chosen.length ? (
+            <p className="text-third-200 mt-1.5 text-xs font-semibold">
+              {t('Offre : {list}', {
+                list: chosen.map(offerText).join(', '),
+              })}
+            </p>
+          ) : null}
+          {busy ? (
+            <p className="mt-1.5 text-xs text-gray-800">
+              {t(
+                '{n} durée a déjà une offre sur ces dates.|{n} durées ont déjà une offre sur ces dates.',
+                { n: busy }
+              )}
+            </p>
+          ) : null}
+          {failed && !open ? (
+            <p className="text-error mt-1.5 text-xs font-semibold">
+              {t('Vérifiez les prix de cette prestation.')}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="flex items-center justify-end gap-4 md:flex-col md:items-end md:gap-3 lg:flex-row lg:items-center lg:gap-6">
+          <p className="text-[1.125rem] font-medium whitespace-nowrap text-gray-900">
+            {t('dès {price}', { price: formatPrice(lowest) })}
+          </p>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={onToggle}
+            className="rounded-pill hover:border-third-200 hover:text-third-200 focus-visible:outline-primary-300 inline-flex h-11 min-w-[120px] shrink-0 items-center justify-center gap-2 border border-gray-900 px-6 text-[0.875rem] font-medium tracking-[0.05em] text-gray-900 uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
+          >
+            {t('Prix par durée')}
+            <Chevron open={open} />
+            <span className="sr-only"> — {name}</span>
+          </button>
+        </div>
+      </div>
+
+      {open ? (
+        <div
+          id={panelId}
+          className="border-secondary-200 bg-secondary-100 mb-5 rounded-[20px] border px-5 sm:rounded-3xl sm:px-8"
+        >
+          <ul className="flex flex-col divide-y divide-black/7">
+            {variants.map((service) => (
+              <DurationRow
+                key={service.id}
+                service={service}
+                form={form}
+                errors={errors}
+                onRow={onRow}
+              />
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
+/**
+ * A category like a section of the client catalogue: serif title with
+ * the number of prestations, its own « Remise sur toute la catégorie »,
+ * then the prestations as rows.
+ */
+function CategoryBlock({
+  section,
+  title,
+  form,
+  errors,
+  opened,
+  onToggle,
+  onRow,
+  onPercent,
+}) {
+  const t = useT();
   const percentId = useId();
   const services = section.items.flatMap((prestation) => prestation.variants);
   const value = form.percents[section.key] ?? String(DEFAULT_PERCENT);
@@ -300,19 +429,20 @@ function CategoryBlock({ section, title, form, errors, onRow, onPercent }) {
     percent < 100;
 
   return (
-    <section className={CARD} aria-label={title}>
-      <h3 className="font-faustina text-third-900 text-[1.5rem] leading-tight sm:text-[1.75rem]">
-        {title}
-      </h3>
-
-      <div className="flex flex-col gap-3 rounded-2xl bg-white/70 p-4 sm:p-5">
-        <p className="font-montserrat text-body font-medium text-gray-900">
-          {t('Remise sur toute la catégorie')}
-        </p>
-        <div className="flex flex-wrap items-end gap-4">
+    <section aria-label={title} className="font-montserrat">
+      <div className="border-secondary-200 flex flex-col gap-4 border-b pb-4 md:flex-row md:items-end md:justify-between">
+        <div className="flex items-baseline gap-2.5">
+          <h3 className="font-faustina text-2xl leading-[1.2] font-normal text-gray-900 md:text-[1.75rem]">
+            {title}
+          </h3>
+          <span className="text-xs text-gray-800">
+            ({section.items.length})
+          </span>
+        </div>
+        <div className="flex items-end gap-4">
           <TextField
             id={percentId}
-            label={t('Remise')}
+            label={t('Remise sur la catégorie')}
             inputMode="numeric"
             autoComplete="off"
             value={value}
@@ -321,14 +451,11 @@ function CategoryBlock({ section, title, form, errors, onRow, onPercent }) {
             }
             onChange={(event) => onPercent(null, event.target.value)}
             action={
-              <span
-                aria-hidden
-                className="font-montserrat text-body text-gray-800"
-              >
+              <span aria-hidden className="text-body text-gray-800">
                 %
               </span>
             }
-            className="w-32"
+            className="w-40"
             inputClassName="pl-5 text-center text-[1.25rem] font-medium"
           />
           <PillButton
@@ -337,43 +464,26 @@ function CategoryBlock({ section, title, form, errors, onRow, onPercent }) {
             size="sm"
             disabled={!valid}
             onClick={() => onPercent(services, value)}
-            className="disabled:opacity-40"
+            className="shrink-0 disabled:opacity-40"
           >
-            {t('Appliquer à la catégorie')}
+            {t('Appliquer')}
           </PillButton>
         </div>
-        <p className="font-montserrat text-xs text-gray-800">
-          {t(
-            'Toutes les prestations libres de la catégorie sont sélectionnées, prix arrondi à l’euro. Chaque prix reste modifiable ci-dessous.'
-          )}
-        </p>
       </div>
-
-      <div className="flex flex-col">
-        <p className="font-montserrat text-label-sm font-medium text-gray-800 uppercase">
-          {t('Ou un prix par prestation')}
-        </p>
-        <ul className="flex flex-col divide-y divide-black/10">
-          {section.items.map((prestation) => (
-            <li key={prestation.key} className="flex flex-col pt-4">
-              <p className="font-montserrat text-body font-semibold text-gray-900">
-                {serviceName({ key: prestation.key, name: prestation.name })}
-              </p>
-              <ul className="flex flex-col divide-y divide-black/5">
-                {prestation.variants.map((service) => (
-                  <ServiceRow
-                    key={service.id}
-                    service={service}
-                    form={form}
-                    errors={errors}
-                    onRow={onRow}
-                  />
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className="flex flex-col">
+        {section.items.map((prestation) => (
+          <li key={prestation.key}>
+            <PrestationRow
+              prestation={prestation}
+              form={form}
+              errors={errors}
+              open={opened.has(prestation.key)}
+              onToggle={() => onToggle(prestation.key)}
+              onRow={onRow}
+            />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -389,11 +499,34 @@ function NewSaleForm({ services, controller, onCreated }) {
   const [intent] = useState(() => createBlockIntent());
   const busy = useRef(false);
   const ids = { startsOn: useId(), endsOn: useId() };
-
-  const sections = useMemo(
-    () => catalogSections(buildCatalog(services, SERVICE_GROUPS), CATEGORIES),
-    [services]
+  const sections = catalogSections(
+    buildCatalog(services, SERVICE_GROUPS),
+    CATEGORIES
   );
+  // Prestations opened for a price per duration (closed by default).
+  const [opened, setOpened] = useState(() => new Set());
+  // Rows with an error are opened, so the faulty price is in sight.
+  const openWith = (rows) => {
+    const ids = Object.keys(rows ?? {});
+    if (!ids.length) return;
+    setOpened((current) => {
+      const next = new Set(current);
+      for (const section of sections) {
+        for (const prestation of section.items) {
+          if (prestation.variants.some((service) => ids.includes(service.id)))
+            next.add(prestation.key);
+        }
+      }
+      return next;
+    });
+  };
+  const toggle = (key) =>
+    setOpened((current) => {
+      const next = new Set(current);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
 
   const hints = touched
     ? validateSaleForm(form, services, today, t)
@@ -429,6 +562,7 @@ function NewSaleForm({ services, controller, onCreated }) {
     event.preventDefault();
     setTouched(true);
     const found = validateSaleForm(form, services, today, t);
+    openWith(found.rows);
     if (hasErrors(found) || busy.current) return;
     const body = createSalesBody(form, services);
     busy.current = true;
@@ -449,6 +583,7 @@ function NewSaleForm({ services, controller, onCreated }) {
     } catch (error) {
       intent.settle(error);
       setFailure({ error, items: body.items });
+      openWith(saleErrorsFrom(error, body.items, t).rows);
     } finally {
       busy.current = false;
       setPending(false);
@@ -506,21 +641,32 @@ function NewSaleForm({ services, controller, onCreated }) {
         </p>
       </div>
 
-      <p className="font-montserrat text-body font-medium text-gray-900">
-        {t('2. Prestations et prix')}
-      </p>
+      <div className="flex flex-col gap-2">
+        <p className="font-montserrat text-body font-medium text-gray-900">
+          {t('2. Prestations et prix')}
+        </p>
+        <p className="font-montserrat text-body-sm max-w-3xl text-gray-800">
+          {t(
+            'Appliquez une remise à toute la catégorie (prix arrondi à l’euro), ou ouvrez « Prix par durée » pour fixer le prix d’une durée précise.'
+          )}
+        </p>
+      </div>
 
-      {sections.map((section) => (
-        <CategoryBlock
-          key={section.key}
-          section={section}
-          title={titleOf(section.key)}
-          form={form}
-          errors={errors}
-          onRow={setRow}
-          onPercent={percentOf(section.key)}
-        />
-      ))}
+      <div className="flex flex-col gap-10 md:gap-12">
+        {sections.map((section) => (
+          <CategoryBlock
+            key={section.key}
+            section={section}
+            title={titleOf(section.key)}
+            form={form}
+            errors={errors}
+            opened={opened}
+            onToggle={toggle}
+            onRow={setRow}
+            onPercent={percentOf(section.key)}
+          />
+        ))}
+      </div>
 
       <div className={`${CARD} sm:flex-row sm:items-center sm:justify-between`}>
         <div className="flex flex-col gap-3">

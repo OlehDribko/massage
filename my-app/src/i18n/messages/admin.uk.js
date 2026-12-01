@@ -473,17 +473,26 @@ const messages = {
   'Cette demande a déjà servi. Vérifiez la liste des offres, puis lancez à nouveau.':
     'Цей запит уже використано. Перевірте список акцій і запустіть знову.',
   'Prix de l’offre': 'Акційна ціна',
-  'Remise sur toute la catégorie': 'Знижка на всю категорію',
-  Remise: 'Знижка',
   'Entre 1 et 99 %.': 'Від 1 до 99 %.',
-  'Appliquer à la catégorie': 'Застосувати до категорії',
-  'Toutes les prestations libres de la catégorie sont sélectionnées, prix arrondi à l’euro. Chaque prix reste modifiable ci-dessous.':
-    'Буде обрано всі вільні послуги категорії, ціну округлено до євро. Кожну ціну можна змінити нижче.',
-  'Ou un prix par prestation': 'Або ціна для окремої послуги',
   '1. Période de l’offre': '1. Період акції',
   'Dates du cabinet (heure de Paris), du premier jour 00:00 au dernier jour 24:00.':
     'Дати кабінету (час Парижа): з 00:00 першого дня до 24:00 останнього.',
   '2. Prestations et prix': '2. Послуги й ціни',
+  'Offre : {list}': 'Акція: {list}',
+  '{n} durée a déjà une offre sur ces dates.|{n} durées ont déjà une offre sur ces dates.':
+    {
+      one: '{n} тривалість уже має акцію на ці дати.',
+      few: '{n} тривалості вже мають акцію на ці дати.',
+      many: '{n} тривалостей уже мають акцію на ці дати.',
+      other: '{n} тривалості вже мають акцію на ці дати.',
+    },
+  'Vérifiez les prix de cette prestation.': 'Перевірте ціни цієї послуги.',
+  'dès {price}': 'від {price}',
+  'Prix par durée': 'Ціна за тривалістю',
+  'Remise sur la catégorie': 'Знижка на категорію',
+  Appliquer: 'Застосувати',
+  'Appliquez une remise à toute la catégorie (prix arrondi à l’euro), ou ouvrez « Prix par durée » pour fixer le prix d’une durée précise.':
+    'Застосуйте знижку до всієї категорії (ціну округлено до євро) або відкрийте «Ціна за тривалістю», щоб задати ціну окремої тривалості.',
 };
 
 export default messages;
