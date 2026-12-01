@@ -74,7 +74,7 @@ test('applyPercent: free services get the discounted price', () => {
     startsOn: '2026-12-15',
     endsOn: '2026-12-31',
   };
-  const next = applyPercent(form, [services[0], busy]);
+  const next = applyPercent(form, [services[0], busy], '15');
   assert.deepEqual(next.rows, { a: { on: true, price: '51' } });
 });
 
@@ -87,7 +87,7 @@ test('validateSaleForm and createSalesBody', () => {
   const form = {
     startsOn: '2026-12-05',
     endsOn: '2026-12-10',
-    percent: '15',
+    percents: {},
     rows: {
       a: { on: true, price: '51' },
       b: { on: true, price: '90' },

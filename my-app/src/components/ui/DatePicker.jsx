@@ -70,10 +70,11 @@ export default function DatePicker({
   const { formatLocalDate, intlLocale } = useFormat();
   const WEEKDAYS = weekdays(intlLocale, 'narrow');
   const WEEKDAY_NAMES = weekdays(intlLocale, 'long');
+  // An empty value (no date chosen yet) opens on today's month.
   const [month, setMonth] = useState(
-    () => (value ?? today ?? '').slice(0, 7) || null
+    () => (value || today || '').slice(0, 7) || null
   );
-  const shown = month ?? (value ?? today)?.slice(0, 7);
+  const shown = month ?? (value || today)?.slice(0, 7);
   if (!shown) return null;
 
   const days = monthGrid(shown);

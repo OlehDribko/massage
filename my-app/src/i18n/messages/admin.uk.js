@@ -428,13 +428,8 @@ const messages = {
     'Оберіть дати, потім послуги та їхні ціни. На сайті клієнти бачать «Offre de saison» і перекреслену звичайну ціну. Ціна фіксується в момент запису: уже зроблені записи зберігають свою ціну.',
   Du: 'З',
   'Au (inclus)': 'По (включно)',
-  'Remise par catégorie, %': 'Знижка на категорію, %',
-  'Dates du cabinet (heure de Paris), du premier jour 00:00 au dernier jour 24:00. Le bouton de remise arrondit chaque prix à l’euro ; chaque prix reste modifiable.':
-    'Дати кабінету (час Парижа): з 00:00 першого дня до 24:00 останнього. Кнопка знижки округлює кожну ціну до євро; кожну ціну можна змінити.',
-  '−{percent} % sur la catégorie': '−{percent} % на категорію',
   'Autres prestations': 'Інші послуги',
   'prix habituel {price}': 'звичайна ціна {price}',
-  'Prix de l’offre, {duration}': 'Акційна ціна, {duration}',
   'Offre déjà prévue du {start} au {end} : annulez-la d’abord.':
     'Акція вже є з {start} по {end}: спершу скасуйте її.',
   '{n} prestation sélectionnée|{n} prestations sélectionnées': {
@@ -477,6 +472,18 @@ const messages = {
     'Акції зараз змінюються. Спробуйте за кілька секунд.',
   'Cette demande a déjà servi. Vérifiez la liste des offres, puis lancez à nouveau.':
     'Цей запит уже використано. Перевірте список акцій і запустіть знову.',
+  'Prix de l’offre': 'Акційна ціна',
+  'Remise sur toute la catégorie': 'Знижка на всю категорію',
+  Remise: 'Знижка',
+  'Entre 1 et 99 %.': 'Від 1 до 99 %.',
+  'Appliquer à la catégorie': 'Застосувати до категорії',
+  'Toutes les prestations libres de la catégorie sont sélectionnées, prix arrondi à l’euro. Chaque prix reste modifiable ci-dessous.':
+    'Буде обрано всі вільні послуги категорії, ціну округлено до євро. Кожну ціну можна змінити нижче.',
+  'Ou un prix par prestation': 'Або ціна для окремої послуги',
+  '1. Période de l’offre': '1. Період акції',
+  'Dates du cabinet (heure de Paris), du premier jour 00:00 au dernier jour 24:00.':
+    'Дати кабінету (час Парижа): з 00:00 першого дня до 24:00 останнього.',
+  '2. Prestations et prix': '2. Послуги й ціни',
 };
 
 export default messages;
