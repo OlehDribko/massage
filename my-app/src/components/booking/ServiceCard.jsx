@@ -1,7 +1,5 @@
 'use client';
 
-import ForfaitsBlock from '@/components/booking/ForfaitsBlock';
-import { FORFAITS, bestOffer, forfaitRows } from '@/content/forfaits';
 import {
   hasActiveSale,
   shownVariant,
@@ -87,12 +85,6 @@ export default function ServiceCard({
   const selected = shownVariant(prestation);
   const { description } = variantTexts(selected);
   const Heading = headingLevel;
-  // Packages: a badge with the saving and the lowest price per session
-  // (content/forfaits.js).
-  const forfaits = FORFAITS[prestation.key]
-    ? forfaitRows(FORFAITS[prestation.key], variants[0].priceCents)
-    : null;
-  const offer = forfaits ? bestOffer(forfaits) : null;
 
   return (
     <article className="font-montserrat relative grid grid-cols-[minmax(0,1fr)] items-start gap-3 border-b border-black/7 py-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8 md:py-6 lg:gap-6">
@@ -102,13 +94,6 @@ export default function ServiceCard({
             {name}
           </Heading>
           {hasActiveSale(selected) ? <PromoBadge /> : null}
-          {offer?.maxPercent ? (
-            <ForfaitsBlock
-              rows={forfaits}
-              name={name}
-              percent={offer.maxPercent}
-            />
-          ) : null}
         </div>
         {categoryLabel ? (
           <p className="mt-0.5 text-xs text-gray-800">{categoryLabel}</p>
@@ -116,13 +101,6 @@ export default function ServiceCard({
         {description ? (
           <p className="text-body-sm mt-1.5 max-w-[640px] text-gray-800">
             {description}
-          </p>
-        ) : null}
-        {offer?.minPerSessionCents ? (
-          <p className="text-third-200 mt-1.5 text-xs font-semibold">
-            {t('ou dès {price} / séance en forfait', {
-              price: formatPrice(offer.minPerSessionCents),
-            })}
           </p>
         ) : null}
       </div>

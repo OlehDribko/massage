@@ -225,18 +225,9 @@ const messages = {
   'En cours': 'У процесі',
   'Filtrer l’historique': 'Фільтр історії',
   'Mes <accent>réservations</accent>': 'Мої <accent>записи</accent>',
-  'Voir les {n} forfaits — jusqu’à {percent} % d’économie':
-    'Переглянути абонементи ({n}) — економія до {percent} %',
-  'Forfaits −{percent} %': 'Абонементи −{percent} %',
-  'Forfaits — {name}': 'Абонементи — {name}',
-  'soit {price} / séance': 'тобто {price} / сеанс',
-  'Forfait réglé au cabinet, chaque séance se réserve ensuite en ligne. Pour en profiter :':
-    'Абонемент оплачується в кабінеті, а кожен сеанс потім бронюється онлайн. Щоб придбати:',
-  'par e-mail': 'електронною поштою',
   'au lieu de ': 'замість ',
   'offre valable jusqu’au {date}': 'пропозиція діє до {date}',
   'Avant de réserver :': 'Перед записом:',
-  'ou dès {price} / séance en forfait': 'або від {price} / сеанс з абонементом',
   'Du {from} au {to}': 'З {from} до {to}',
   'Semaine précédente': 'Попередній тиждень',
   'Semaine suivante': 'Наступний тиждень',
@@ -454,11 +445,6 @@ const messages = {
     other: '{n} перевірених відгуків',
   },
   'Note parfaite : {rating} / 5': 'Ідеальна оцінка: {rating} / 5',
-  '6 séances · demi-corps': '6 сеансів · половина тіла',
-  '12 séances · demi-corps': '12 сеансів · половина тіла',
-  '18 séances · demi-corps': '18 сеансів · половина тіла',
-  '24 séances · demi-corps': '24 сеанси · половина тіла',
-  '12 séances · corps complet': '12 сеансів · усе тіло',
   'Massages chinois': 'Китайські масажі',
   'Massages relaxants': 'Розслаблювальні масажі',
   'Massages spécifiques': 'Спеціальні масажі',
@@ -932,6 +918,21 @@ const messages = {
   'Jusqu’au {end} : {price} au lieu de {regular}.':
     'До {end}: {price} замість {regular}.',
   'Le prix affiché est celui du jour choisi.': 'Показано ціну на обраний день.',
+  /* Packages (catalogue). */
+  '{price} / séance': '{price} / сеанс',
+  '{n} séances': '{n} сеансів',
+  dès: 'від',
+  '/ séance · jusqu’à −{percent} %': '/ сеанс · до −{percent} %',
+  '/ séance': '/ сеанс',
+  'Masquer les tarifs': 'Сховати ціни',
+  'Voir les tarifs': 'Переглянути ціни',
+  'Pour réserver un abonnement, appelez la praticienne :':
+    'Щоб придбати абонемент, зателефонуйте масажистці:',
+  'Abonnements Massage sportif': 'Абонементи на спортивний масаж',
+  'Abonnements Massage Tuina': 'Абонементи на масаж Туйна',
+  'Cures Endosphères': 'Курси Endosphères',
+  '½ corps · 45 min': '½ тіла · 45 хв',
+  'Corps complet · 45 min': 'Усе тіло · 45 хв',
 };
 
 export default messages;

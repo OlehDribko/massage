@@ -1,5 +1,6 @@
 import { BUSINESS, SITE, SITE_URL } from '@/config/site';
-import { FORFAITS } from '@/content/forfaits';
+import { ABONNEMENTS } from '@/content/abonnements';
+import { frenchT } from '@/i18n/translate';
 import { CATEGORIES } from '@/content/services';
 import { loadCatalog } from '@/lib/booking/loadCatalog';
 import { formatDuration, formatPrice } from '@/lib/format';
@@ -85,14 +86,20 @@ export async function GET(request) {
     '',
     priceList(catalog),
     '',
-    '## Forfaits Endosphères',
+    '## Abonnements et cures',
     '',
-    'Achetés au cabinet (non réservables en ligne) ; chaque séance se réserve ensuite en ligne.',
+    'Achetés au cabinet par téléphone (non réservables en ligne) ; chaque séance se réserve ensuite en ligne.',
     '',
-    ...FORFAITS.endospheres.map(
-      (forfait) => `- ${forfait.label} : ${formatPrice(forfait.priceCents)}`
-    ),
-    '',
+    ...ABONNEMENTS.flatMap((abonnement) => [
+      `### ${frenchT(abonnement.title)}`,
+      ...abonnement.groups.flatMap((group) =>
+        group.options.map(
+          (option) =>
+            `- ${group.label ? frenchT(group.label) : formatDuration(group.minutes)} · ${option.sessions} séances : ${formatPrice(option.priceCents)}`
+        )
+      ),
+      '',
+    ]),
     '## Carte cadeau',
     '',
     'Un montant libre ou un soin précis, au choix.',

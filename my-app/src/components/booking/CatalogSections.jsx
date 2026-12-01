@@ -1,6 +1,8 @@
 'use client';
 
+import AbonnementBlock from '@/components/booking/AbonnementBlock';
 import ServiceCard from '@/components/booking/ServiceCard';
+import { abonnementsOf } from '@/content/abonnements';
 import { CATEGORIES } from '@/content/services';
 import { useT } from '@/i18n/client';
 import { msg } from '@/i18n/translate';
@@ -12,6 +14,16 @@ const TITLES = {
   [OTHERS]: msg('Autres soins'),
 };
 
+/**
+ * Regular price of one session of prestation `key` at a duration, from
+ * the API catalogue (for the savings of its packages); null when absent.
+ */
+const singlePriceIn = (items, key) => (minutes) =>
+  items
+    .find((prestation) => prestation.key === key)
+    ?.variants.find((service) => service.durationMinutes === minutes)
+    ?.priceCents ?? null;
+
 const categoryOf = (key) =>
   CATEGORIES.find((category) => category.key === key) ?? null;
 
@@ -19,7 +31,8 @@ const categoryOf = (key) =>
  * Catalogue sections of /reserver (`catalogSections`): a serif title with
  * the number of prestations, the category's intro if any, then the rows.
  * In « Promotions en cours » and « Massages populaires » each row names
- * its category. Section heads
+ * its category. A category ends with its packages (content/abonnements.js),
+ * closed by default. Section heads
  * and rows carry `data-flip-id` for the glide of CatalogBrowser.
  */
 export default function CatalogSections({ sections }) {
@@ -70,6 +83,23 @@ export default function CatalogSections({ sections }) {
                 </li>
               ))}
             </ul>
+            {category
+              ? abonnementsOf(section.key).map((abonnement) => (
+                  <div
+                    key={abonnement.key}
+                    data-flip-id={`abo:${abonnement.key}`}
+                    className="pt-6 pb-2 md:pt-7 md:pb-4"
+                  >
+                    <AbonnementBlock
+                      abonnement={abonnement}
+                      singlePrice={singlePriceIn(
+                        section.items,
+                        abonnement.compareWith
+                      )}
+                    />
+                  </div>
+                ))
+              : null}
           </section>
         );
       })}

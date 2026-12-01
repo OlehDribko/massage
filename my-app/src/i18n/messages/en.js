@@ -228,19 +228,9 @@ const messages = {
   'En cours': 'In progress',
   'Filtrer l’historique': 'Filter the history',
   'Mes <accent>réservations</accent>': 'My <accent>bookings</accent>',
-  'Voir les {n} forfaits — jusqu’à {percent} % d’économie':
-    'See the {n} packages — save up to {percent}%',
-  'Forfaits −{percent} %': 'Packages −{percent}%',
-  'Forfaits — {name}': 'Packages — {name}',
-  'soit {price} / séance': 'i.e. {price} / session',
-  'Forfait réglé au cabinet, chaque séance se réserve ensuite en ligne. Pour en profiter :':
-    'Packages are paid at the practice; each session is then booked online. To get one:',
-  'par e-mail': 'by email',
   'au lieu de ': 'instead of ',
   'offre valable jusqu’au {date}': 'offer valid until {date}',
   'Avant de réserver :': 'Before booking:',
-  'ou dès {price} / séance en forfait':
-    'or from {price} / session with a package',
   'Du {from} au {to}': '{from} to {to}',
   'Semaine précédente': 'Previous week',
   'Semaine suivante': 'Next week',
@@ -452,11 +442,6 @@ const messages = {
     other: '{n} verified reviews',
   },
   'Note parfaite : {rating} / 5': 'Perfect score: {rating} / 5',
-  '6 séances · demi-corps': '6 sessions · half body',
-  '12 séances · demi-corps': '12 sessions · half body',
-  '18 séances · demi-corps': '18 sessions · half body',
-  '24 séances · demi-corps': '24 sessions · half body',
-  '12 séances · corps complet': '12 sessions · full body',
   'Massages chinois': 'Chinese massages',
   'Massages relaxants': 'Relaxing massages',
   'Massages spécifiques': 'Specialised massages',
@@ -920,6 +905,21 @@ const messages = {
     'Until {end}: {price} instead of {regular}.',
   'Le prix affiché est celui du jour choisi.':
     'The price shown is the one of the chosen day.',
+  /* Packages (catalogue). */
+  '{price} / séance': '{price} / session',
+  '{n} séances': '{n} sessions',
+  dès: 'from',
+  '/ séance · jusqu’à −{percent} %': '/ session · up to −{percent} %',
+  '/ séance': '/ session',
+  'Masquer les tarifs': 'Hide prices',
+  'Voir les tarifs': 'See prices',
+  'Pour réserver un abonnement, appelez la praticienne :':
+    'To book a package, call the practitioner:',
+  'Abonnements Massage sportif': 'Sports massage packages',
+  'Abonnements Massage Tuina': 'Tuina massage packages',
+  'Cures Endosphères': 'Endospheres courses',
+  '½ corps · 45 min': '½ body · 45 min',
+  'Corps complet · 45 min': 'Full body · 45 min',
 };
 
 export default messages;
