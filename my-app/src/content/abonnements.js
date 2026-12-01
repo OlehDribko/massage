@@ -10,14 +10,15 @@
  * the studio's Planity page where it shows them, and must be updated here
  * by hand when they change.
  * TODO: confirm the Tuina 10-session / 2 h prices with the practitioner
- * (not visible on Planity), and add the sportif packages.
+ * (not visible on Planity). Sportif: the Planity prices (owner, 2026-12-02).
  *
  * - `category`: the catalogue category it is shown under;
  * - `compareWith`: the prestation (content/services.js key) whose single
  *   session price, at the same duration, gives the saving;
  * - `layout`: 'duree' — a table durations × number of sessions; 'cures' —
  *   one card per kind of session;
- * - `groups`: a duration (`minutes`) or a card (`label`), with its
+ * - `groups`: a duration (`minutes`; `compareMinutes` when the single
+ *   session to compare with has another length) or a card (`label`), with its
  *   `options` `{ sessions, priceCents }`; `compare: false` on a group with
  *   no single session to compare with.
  */
@@ -51,6 +52,26 @@ export const ABONNEMENTS = [
           { sessions: 5, priceCents: 72000 },
           { sessions: 10, priceCents: 130000 },
         ],
+      },
+    ],
+  },
+  {
+    key: 'sportif',
+    category: 'specifiques',
+    title: msg('Abonnements Massage sportif'),
+    compareWith: 'sportif',
+    layout: 'duree',
+    // Planity (2026-12-02): 5 séances only. Its « 1 h » is the API's 55 min
+    // session: compared with that one.
+    groups: [
+      {
+        minutes: 60,
+        compareMinutes: 55,
+        options: [{ sessions: 5, priceCents: 43500 }],
+      },
+      {
+        minutes: 90,
+        options: [{ sessions: 5, priceCents: 68500 }],
       },
     ],
   },
@@ -94,7 +115,9 @@ export const abonnementsOf = (category) =>
 export function abonnementGroups(abonnement, singlePrice) {
   return abonnement.groups.map((group) => {
     const single =
-      group.compare === false ? null : (singlePrice(group.minutes) ?? null);
+      group.compare === false
+        ? null
+        : (singlePrice(group.compareMinutes ?? group.minutes) ?? null);
     return {
       ...group,
       options: group.options.map((option) => {

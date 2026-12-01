@@ -915,6 +915,7 @@ const messages = {
   'Voir les tarifs': 'See prices',
   'Pour réserver un abonnement, appelez la praticienne :':
     'To book a package, call the practitioner:',
+  'Abonnements Massage sportif': 'Sports massage packages',
   'Abonnements Massage Tuina': 'Tuina massage packages',
   'Cures Endosphères': 'Endospheres courses',
   '½ corps · 45 min': '½ body · 45 min',

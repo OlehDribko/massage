@@ -926,6 +926,7 @@ const messages = {
   'Voir les tarifs': 'Посмотреть цены',
   'Pour réserver un abonnement, appelez la praticienne :':
     'Чтобы купить абонемент, позвоните массажистке:',
+  'Abonnements Massage sportif': 'Абонементы на спортивный массаж',
   'Abonnements Massage Tuina': 'Абонементы на массаж Туйна',
   'Cures Endosphères': 'Курсы Endosphères',
   '½ corps · 45 min': '½ тела · 45 мин',

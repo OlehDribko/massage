@@ -57,6 +57,21 @@ test('Endosphères: half body compared, full body not', () => {
   });
 });
 
+test('sportif: 5 séances, « 1 h » compared with the 55 min session', () => {
+  const sportif = ABONNEMENTS.find((item) => item.key === 'sportif');
+  const SPORTIF = { 55: 10000, 90: 14300, 120: 18500 };
+  const groups = abonnementGroups(sportif, (minutes) => SPORTIF[minutes]);
+  assert.deepEqual(
+    groups.map((g) => g.options.map((o) => [o.perSessionCents, o.percent])),
+    [[[8700, 13]], [[13700, 4]]]
+  );
+  assert.deepEqual(sessionColumns(groups), [5]);
+  assert.deepEqual(
+    abonnementsOf('specifiques').map((item) => item.key),
+    ['sportif']
+  );
+});
+
 test('no single price: no saving shown', () => {
   const groups = abonnementGroups(tuina, () => null);
   assert.ok(groups.every((g) => g.options.every((o) => o.percent === null)));
