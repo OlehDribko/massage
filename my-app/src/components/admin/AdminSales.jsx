@@ -328,7 +328,8 @@ function CategoryBlock({ section, title, form, errors, onRow, onPercent }) {
                 %
               </span>
             }
-            className="w-28"
+            className="w-32"
+            inputClassName="pl-5 text-center text-[1.25rem] font-medium"
           />
           <PillButton
             variant="outline"
@@ -474,41 +475,31 @@ function NewSaleForm({ services, controller, onCreated }) {
         <p className="font-montserrat text-body font-medium text-gray-900">
           {t('1. Période de l’offre')}
         </p>
-        <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start">
-          <div className="flex flex-col gap-1.5">
-            <DateField
-              buttonId={ids.startsOn}
-              label={t('Du')}
-              value={form.startsOn}
-              today={today}
-              min={today}
-              invalid={Boolean(errors.startsOn)}
-              onChange={setField('startsOn')}
-            />
-            {errors.startsOn ? (
-              <p className="font-montserrat text-body-sm text-error">
-                {errors.startsOn}
-              </p>
-            ) : null}
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <DateField
-              buttonId={ids.endsOn}
-              label={t('Au (inclus)')}
-              value={form.endsOn}
-              today={today}
-              min={form.startsOn || today}
-              invalid={Boolean(errors.endsOn)}
-              onChange={setField('endsOn')}
-            />
-            {errors.endsOn ? (
-              <p className="font-montserrat text-body-sm text-error">
-                {errors.endsOn}
-              </p>
-            ) : null}
-          </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {[
+            ['startsOn', t('Du'), today],
+            ['endsOn', t('Au (inclus)'), form.startsOn || today],
+          ].map(([field, label, min]) => (
+            <div key={field} className="flex flex-col gap-1.5">
+              <DateField
+                wide
+                buttonId={ids[field]}
+                label={label}
+                value={form[field]}
+                today={today}
+                min={min}
+                invalid={Boolean(errors[field])}
+                onChange={setField(field)}
+              />
+              {errors[field] ? (
+                <p className="font-montserrat text-body-sm text-error text-center">
+                  {errors[field]}
+                </p>
+              ) : null}
+            </div>
+          ))}
         </div>
-        <p className="font-montserrat text-xs text-gray-800">
+        <p className="font-montserrat text-center text-xs text-gray-800">
           {t(
             'Dates du cabinet (heure de Paris), du premier jour 00:00 au dernier jour 24:00.'
           )}
