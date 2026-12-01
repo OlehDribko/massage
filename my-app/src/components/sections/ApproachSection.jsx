@@ -25,7 +25,7 @@ const COLUMNS = [
     heading: msg('Ce que vous recevez'),
     items: [
       msg('Spécialiste certifiée, formée à l’Institut de Vertébrologie'),
-      msg('Un traitement personnalisé selon votre morphologie.'),
+      msg('Une séance personnalisée selon votre morphologie.'),
       msg('Des techniques professionnelles éprouvées'),
     ],
   },
@@ -35,8 +35,8 @@ const COLUMNS = [
     imageFirst: true,
     heading: msg('Résultats'),
     items: [
-      msg('Dès la 1ère séance — soulagement immédiat'),
-      msg('Après 3 séances — mobilité restaurée'),
+      msg('Dès la 1ère séance — une détente profonde'),
+      msg('Après 3 séances — plus de légèreté dans le corps'),
       msg(
         'Suivi régulier — bien-être durable, dans un cadre confortable et confidentiel'
       ),

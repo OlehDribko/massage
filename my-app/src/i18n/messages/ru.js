@@ -23,8 +23,8 @@ const messages = {
   'Prendre rendez-vous': 'Записаться',
   'Massage à Bordeaux | Massage by Stefania Ben':
     'Массаж в Бордо | Massage by Stefania Ben',
-  'Cabinet de massage à Bordeaux, rue Castéja : massage thérapeutique et relaxant, Tuina, drainage lymphatique, anti-cellulite et Endosphères. Réservez en ligne.':
-    'Массажный кабинет в Бордо, улица Кастежа: лечебный и расслабляющий массаж, Туйна, лимфодренаж, антицеллюлитный массаж и Endospheres. Онлайн-запись.',
+  'Cabinet de massage à Bordeaux, rue Castéja : massage bien-être et relaxant, Tuina, drainage lymphatique, anti-cellulite et Endosphères. Réservez en ligne.':
+    'Массажный кабинет в Бордо, улица Кастежа: массаж для хорошего самочувствия и расслабления, Туйна, лимфодренаж, антицеллюлитный массаж и Endospheres. Онлайн-запись.',
   '← Toutes les prestations': '← Все услуги',
   'Cette prestation ne peut pas être affichée pour le moment. Réessayez dans quelques instants.':
     'Эту услугу сейчас не удаётся показать. Попробуйте ещё раз через минуту.',
@@ -267,8 +267,8 @@ const messages = {
   'À propos': 'Обо мне',
   'Nos réalisations': 'Наши работы',
   Avis: 'Отзывы',
-  'Massage thérapeutique et bien-être, dans un cadre calme et confidentiel à Bordeaux.':
-    'Лечебный и оздоровительный массаж в спокойной, конфиденциальной обстановке в Бордо.',
+  'Massage bien-être, sans visée médicale ni thérapeutique, dans un cadre calme et confidentiel à Bordeaux.':
+    'Массаж для хорошего самочувствия, без медицинской и лечебной цели, в спокойной, конфиденциальной обстановке в Бордо.',
   'Navigation du pied de page': 'Навигация в подвале сайта',
   NAVIGATION: 'НАВИГАЦИЯ',
   CONTACT: 'КОНТАКТЫ',
@@ -337,8 +337,8 @@ const messages = {
   'Fermer le message': 'Закрыть сообщение',
   'Je suis Stefaniia, masseuse certifiée avec plus de 10 ans d’expérience.':
     'Я — Стефания, сертифицированный массажист с опытом более 10 лет.',
-  'J’ai travaillé à l’Institut de Vertébrologie et je suis spécialisée dans différents types de massages : thérapeutique, drainage lymphatique, anti-cellulite, relaxant et bien d’autres.':
-    'Я работала в Институте вертебрологии и специализируюсь на разных видах массажа: лечебном, лимфодренажном, антицеллюлитном, расслабляющем и многих других.',
+  'J’ai travaillé à l’Institut de Vertébrologie et je suis spécialisée dans différents types de massages : bien-être, drainage lymphatique, anti-cellulite, relaxant et bien d’autres.':
+    'Я работала в Институте вертебрологии и специализируюсь на разных видах массажа: для хорошего самочувствия, лимфодренажном, антицеллюлитном, расслабляющем и многих других.',
   'Mon objectif n’est pas seulement de réaliser une séance, mais d’obtenir des résultats concrets et d’améliorer votre bien-être.':
     'Моя цель — не просто провести сеанс, а добиться ощутимых результатов и улучшить ваше самочувствие.',
   clients: 'клиентов',
@@ -362,15 +362,15 @@ const messages = {
   'Ce que vous recevez': 'Что вы получаете',
   'Spécialiste certifiée, formée à l’Institut de Vertébrologie':
     'Сертифицированный специалист, обучавшийся в Институте вертебрологии',
-  'Un traitement personnalisé selon votre morphologie.':
-    'Индивидуальная процедура с учётом особенностей вашего тела.',
+  'Une séance personnalisée selon votre morphologie.':
+    'Индивидуальный сеанс с учётом особенностей вашего тела.',
   'Des techniques professionnelles éprouvées':
     'Проверенные профессиональные техники',
   Résultats: 'Результаты',
-  'Dès la 1ère séance — soulagement immédiat':
-    'С первого сеанса — ощутимое облегчение',
-  'Après 3 séances — mobilité restaurée':
-    'После 3 сеансов — восстановленная подвижность',
+  'Dès la 1ère séance — une détente profonde':
+    'С первого сеанса — глубокое расслабление',
+  'Après 3 séances — plus de légèreté dans le corps':
+    'После 3 сеансов — больше лёгкости в теле',
   'Suivi régulier — bien-être durable, dans un cadre confortable et confidentiel':
     'Регулярные сеансы — долгое хорошее самочувствие в комфортной и конфиденциальной обстановке',
   'Pourquoi me choisir': 'Почему стоит выбрать меня',
@@ -420,14 +420,6 @@ const messages = {
   min: 'мин',
   'Nos soins <accent>populaires</accent>':
     'Наши <accent>популярные</accent> процедуры',
-  '{n} soin le plus demandé.|{n} soins les plus demandés.': {
-    one: '{n} самая популярная процедура.',
-    few: '{n} самые популярные процедуры.',
-    many: '{n} самых популярных процедур.',
-    other: '{n} самых популярных процедур.',
-  },
-  'Les soins les plus demandés.': 'Самые популярные процедуры.',
-  'Un doute ? Consultation gratuite.': 'Сомневаетесь? Консультация бесплатно.',
   'Retrouvez tous nos soins, leurs durées et leurs tarifs sur la page de réservation.':
     'Все процедуры, их длительность и цены — на странице записи.',
   'Découvrir les services': 'Посмотреть услуги',
@@ -723,8 +715,8 @@ const messages = {
   'Trop de demandes. Réessayez dans quelques minutes.':
     'Слишком много запросов. Попробуйте ещё раз через несколько минут.',
   'Massages et soins': 'Массажи и процедуры',
-  'Cabinet de massage à Bordeaux : massages thérapeutiques et bien-être dans un cadre calme et confidentiel. Réservation en ligne.':
-    'Массажный кабинет в Бордо: лечебные и оздоровительные массажи в спокойной, конфиденциальной обстановке. Онлайн-запись.',
+  'Cabinet de massage à Bordeaux : massages bien-être dans un cadre calme et confidentiel. Réservation en ligne.':
+    'Массажный кабинет в Бордо: массажи для хорошего самочувствия в спокойной, конфиденциальной обстановке. Онлайн-запись.',
   'Mar – Dim, 10h – 19h': 'Вт – Вс, 10:00 – 19:00',
   'En vous inscrivant, vous acceptez de recevoir par e-mail les offres et actualités du cabinet. Un lien de confirmation vous sera envoyé ; désinscription possible à tout moment.':
     'Подписываясь, вы соглашаетесь получать предложения и новости кабинета по электронной почте. Вам отправят ссылку для подтверждения; отписаться можно в любой момент.',

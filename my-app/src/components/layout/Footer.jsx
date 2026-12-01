@@ -71,7 +71,7 @@ export default function Footer() {
             <Image src="/massage.svg" alt={SITE.name} width={170} height={38} />
             <p className="font-montserrat text-[16px] tracking-[0.16px] text-gray-100">
               {t(
-                'Massage thérapeutique et bien-être, dans un cadre calme et confidentiel à Bordeaux.'
+                'Massage bien-être, sans visée médicale ni thérapeutique, dans un cadre calme et confidentiel à Bordeaux.'
               )}
             </p>
           </div>

@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
     title: t('Massage à Bordeaux | Massage by Stefania Ben'),
     absoluteTitle: true,
     description: t(
-      'Cabinet de massage à Bordeaux, rue Castéja : massage thérapeutique et relaxant, Tuina, drainage lymphatique, anti-cellulite et Endosphères. Réservez en ligne.'
+      'Cabinet de massage à Bordeaux, rue Castéja : massage bien-être et relaxant, Tuina, drainage lymphatique, anti-cellulite et Endosphères. Réservez en ligne.'
     ),
     path: '/',
     locale: lang,

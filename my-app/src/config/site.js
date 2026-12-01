@@ -63,7 +63,7 @@ export const SITE = {
   language: 'fr',
   ogLocale: 'fr_FR',
   description:
-    'Cabinet de massage à Bordeaux : massages thérapeutiques et bien-être dans un cadre calme et confidentiel. Réservation en ligne.',
+    'Cabinet de massage à Bordeaux : massages bien-être dans un cadre calme et confidentiel. Réservation en ligne.',
   ogImage: {
     url: '/images/hero-br.jpg',
     width: 1440,
