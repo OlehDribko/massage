@@ -399,9 +399,6 @@ const messages = {
   'Offres de saison': 'Сезонні акції',
   'Offres de <accent>saison</accent>': 'Сезонні <accent>акції</accent>',
   'Chargement des offres…': 'Завантаження акцій…',
-  'Offres en cours et programmées': 'Діючі й заплановані акції',
-  'Aucune offre en cours ni programmée.': 'Діючих і запланованих акцій немає.',
-  'Offres terminées ({n})': 'Завершені акції ({n})',
   Active: 'Діє',
   Programmée: 'Запланована',
   Terminée: 'Завершена',
@@ -415,14 +412,7 @@ const messages = {
     'Акція на «{service}» завершиться зараз: нові записи будуть за звичайною ціною ({price}). Уже зроблені записи зберігають свою ціну.',
   'L’offre du {start} au {end} sur « {service} » sera supprimée. Elle n’a pas encore commencé : aucun rendez-vous n’est concerné.':
     'Акцію з {start} по {end} на «{service}» буде видалено. Вона ще не почалася, тож жодного запису це не стосується.',
-  'L’offre est annulée.': 'Акцію скасовано.',
-  'L’offre est supprimée.': 'Акцію видалено.',
-  'Offre lancée pour {n} prestation.|Offre lancée pour {n} prestations.': {
-    one: 'Акцію запущено для {n} послуги.',
-    few: 'Акцію запущено для {n} послуг.',
-    many: 'Акцію запущено для {n} послуг.',
-    other: 'Акцію запущено для {n} послуг.',
-  },
+
   'Nouvelle offre de saison': 'Нова сезонна акція',
   'Choisissez les dates, puis les prestations et leur prix. Sur le site, les clients voient « Offre de saison » et le prix habituel barré. Le prix est fixé au moment de la réservation : les rendez-vous déjà pris gardent leur prix.':
     'Оберіть дати, потім послуги та їхні ціни. На сайті клієнти бачать «Offre de saison» і перекреслену звичайну ціну. Ціна фіксується в момент запису: уже зроблені записи зберігають свою ціну.',
@@ -473,17 +463,49 @@ const messages = {
   'Cette demande a déjà servi. Vérifiez la liste des offres, puis lancez à nouveau.':
     'Цей запит уже використано. Перевірте список акцій і запустіть знову.',
   'Prix de l’offre': 'Акційна ціна',
-  'Remise sur toute la catégorie': 'Знижка на всю категорію',
-  Remise: 'Знижка',
   'Entre 1 et 99 %.': 'Від 1 до 99 %.',
-  'Appliquer à la catégorie': 'Застосувати до категорії',
-  'Toutes les prestations libres de la catégorie sont sélectionnées, prix arrondi à l’euro. Chaque prix reste modifiable ci-dessous.':
-    'Буде обрано всі вільні послуги категорії, ціну округлено до євро. Кожну ціну можна змінити нижче.',
-  'Ou un prix par prestation': 'Або ціна для окремої послуги',
   '1. Période de l’offre': '1. Період акції',
   'Dates du cabinet (heure de Paris), du premier jour 00:00 au dernier jour 24:00.':
     'Дати кабінету (час Парижа): з 00:00 першого дня до 24:00 останнього.',
   '2. Prestations et prix': '2. Послуги й ціни',
+  'Offre : {list}': 'Акція: {list}',
+  '{n} durée a déjà une offre sur ces dates.|{n} durées ont déjà une offre sur ces dates.':
+    {
+      one: '{n} тривалість уже має акцію на ці дати.',
+      few: '{n} тривалості вже мають акцію на ці дати.',
+      many: '{n} тривалостей уже мають акцію на ці дати.',
+      other: '{n} тривалості вже мають акцію на ці дати.',
+    },
+  'Vérifiez les prix de cette prestation.': 'Перевірте ціни цієї послуги.',
+  'dès {price}': 'від {price}',
+  'Prix par durée': 'Ціна за тривалістю',
+  'Remise sur la catégorie': 'Знижка на категорію',
+  Appliquer: 'Застосувати',
+  'Appliquez une remise à toute la catégorie (prix arrondi à l’euro), ou ouvrez « Prix par durée » pour fixer le prix d’une durée précise.':
+    'Застосуйте знижку до всієї категорії (ціну округлено до євро) або відкрийте «Ціна за тривалістю», щоб задати ціну окремої тривалості.',
+  'Nouvelle offre ajoutée': 'Нову пропозицію успішно додано',
+  'Offre annulée': 'Акцію скасовано',
+  'Offre supprimée': 'Акцію видалено',
+  Parfait: 'Чудово',
+  'L’offre de saison est enregistrée pour {n} prestation, du {start} au {end}.|L’offre de saison est enregistrée pour {n} prestations, du {start} au {end}.':
+    {
+      one: 'Сезонну акцію збережено для {n} послуги, з {start} по {end}.',
+      few: 'Сезонну акцію збережено для {n} послуг, з {start} по {end}.',
+      many: 'Сезонну акцію збережено для {n} послуг, з {start} по {end}.',
+      other: 'Сезонну акцію збережено для {n} послуг, з {start} по {end}.',
+    },
+  'Les nouvelles réservations sont au prix habituel. Les rendez-vous déjà pris gardent leur prix.':
+    'Нові записи будуть за звичайною ціною. Уже зроблені записи зберігають свою ціну.',
+  'L’offre programmée a été retirée.': 'Заплановану акцію прибрано.',
+  Actives: 'Діючі',
+  Programmées: 'Заплановані',
+  Terminées: 'Завершені',
+  Offres: 'Акції',
+  'Filtrer les offres': 'Фільтр акцій',
+  'Aucune offre en cours.': 'Діючих акцій немає.',
+  'Aucune offre programmée.': 'Запланованих акцій немає.',
+  'Aucune offre terminée.': 'Завершених акцій немає.',
+  '{shown} sur {total} offres affichées.': 'Показано {shown} з {total} акцій.',
 };
 
 export default messages;
