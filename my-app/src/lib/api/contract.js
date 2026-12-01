@@ -50,6 +50,10 @@ const service = object(
     salePriceCents: nullable(integer),
     saleEndsAt: nullable(string),
     currency: string,
+    // Offers by date: optional, an older API has only the fields above.
+    sales: array(
+      object({ salePriceCents: integer, startsAt: string, endsAt: string })
+    ),
   },
   [
     'id',
@@ -109,6 +113,9 @@ const booking = object(
         name: string,
         durationMinutes: integer,
         priceCents: integer,
+        // Offers: optional, bookings of an older API have none.
+        regularPriceCents: integer,
+        salePriceCents: nullable(integer),
       },
       ['id', 'name', 'durationMinutes', 'priceCents']
     ),

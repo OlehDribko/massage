@@ -5,6 +5,7 @@ import { useSyncExternalStore } from 'react';
 import { BUSINESS, SITE } from '@/config/site';
 import { useFormat, useServiceName, useT } from '@/i18n/client';
 import { addressLine, googleCalendarUrl } from '@/lib/booking/calendar';
+import { bookingRegularPrice } from '@/lib/booking/catalog';
 import { lastEvent, mapsUrl, rescheduleUntil } from '@/lib/booking/myBookings';
 
 const STUDIO = { name: SITE.name, address: BUSINESS.address };
@@ -54,8 +55,21 @@ export function useBookingTexts() {
         duration: formatDuration(booking.service.durationMinutes),
         time: formatTime(booking.endsAt),
       }),
-    price: (booking) =>
-      formatPrice(booking.service.priceCents, booking.service.currency),
+    // A booking made during an offer keeps its price: the regular one
+    // is named next to it (« au lieu de »).
+    price: (booking) => {
+      const price = formatPrice(
+        booking.service.priceCents,
+        booking.service.currency
+      );
+      const regular = bookingRegularPrice(booking.service);
+      return regular === null
+        ? price
+        : t('{price} (offre de saison, au lieu de {regular})', {
+            price,
+            regular: formatPrice(regular, booking.service.currency),
+          });
+    },
     summary: (booking) =>
       [
         serviceName(booking.service),

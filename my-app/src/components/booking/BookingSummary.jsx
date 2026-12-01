@@ -2,6 +2,7 @@
 
 import { useFormat, useServiceName, useT } from '@/i18n/client';
 import BookingStatus from '@/components/booking/BookingStatus';
+import { bookingRegularPrice } from '@/lib/booking/catalog';
 import { cancelledByLabel } from '@/lib/booking/labels';
 
 function Row({ label, children }) {
@@ -34,6 +35,8 @@ export default function BookingSummary({ booking, admin = false }) {
         : t('par le client')
       : cancelledByLabel(who, t);
 
+  const regular = bookingRegularPrice(booking.service);
+
   return (
     <div className="flex flex-col gap-6">
       <BookingStatus phase={booking.phase} />
@@ -49,6 +52,17 @@ export default function BookingSummary({ booking, admin = false }) {
         </Row>
         <Row label={t('Tarif')}>
           {formatPrice(booking.service.priceCents, booking.service.currency)}{' '}
+          {regular !== null ? (
+            <>
+              <s className="text-gray-800">
+                <span className="sr-only">{t('au lieu de ')} </span>
+                {formatPrice(regular, booking.service.currency)}
+              </s>{' '}
+              <span className="text-third-900">
+                {t('· offre de saison')}
+              </span>{' '}
+            </>
+          ) : null}
           <span className="text-gray-800">{t('· règlement sur place')}</span>
         </Row>
         {booking.cancellation ? (

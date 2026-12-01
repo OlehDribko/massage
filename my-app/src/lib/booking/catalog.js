@@ -118,6 +118,83 @@ export function hasActiveSale(service) {
   );
 }
 
+/*
+ * Seasonal offers by visit date (Massage-backend docs/frontend-handoff.md
+ * «Сезонні акції»): `service.sales` lists the running and coming offers
+ * (`{ salePriceCents, startsAt, endsAt }`, end exclusive, within the
+ * booking horizon). The price of a slot is the offer covering its start,
+ * otherwise the regular price; the booking answer gives the final price.
+ */
+
+const at = (instant) => Date.parse(instant ?? '');
+
+/**
+ * The offer covering `instant` (`{ salePriceCents, startsAt, endsAt }`),
+ * or null. An API without `sales` knows only the offer running now: it is
+ * used up to its end.
+ */
+export function saleAt(service, instant) {
+  const time = at(instant);
+  if (!service || !Number.isFinite(time)) return null;
+  if (Array.isArray(service.sales)) {
+    return (
+      service.sales.find(
+        (sale) =>
+          at(sale.startsAt) <= time &&
+          time < at(sale.endsAt) &&
+          sale.salePriceCents < service.priceCents
+      ) ?? null
+    );
+  }
+  return hasActiveSale(service) && time < at(service.saleEndsAt)
+    ? {
+        salePriceCents: service.salePriceCents,
+        startsAt: null,
+        endsAt: service.saleEndsAt,
+      }
+    : null;
+}
+
+/** Price of a visit starting at `instant`, in cents. */
+export const priceAt = (service, instant) =>
+  saleAt(service, instant)?.salePriceCents ?? service.priceCents;
+
+/** Offers not over at `now` (running and coming), by start. */
+export function salesAhead(service, now = Date.now()) {
+  const list = Array.isArray(service?.sales)
+    ? service.sales
+    : hasActiveSale(service)
+      ? [
+          {
+            salePriceCents: service.salePriceCents,
+            startsAt: null,
+            endsAt: service.saleEndsAt,
+          },
+        ]
+      : [];
+  return list
+    .filter(
+      (sale) =>
+        at(sale.endsAt) > now && sale.salePriceCents < service.priceCents
+    )
+    .sort((a, b) => (at(a.startsAt) || 0) - (at(b.startsAt) || 0));
+}
+
+/**
+ * Regular price struck through on a booking made during an offer
+ * (`booking.service`: `priceCents` = price of the visit, fixed when it was
+ * made; `regularPriceCents`, `salePriceCents`). Null for a booking at the
+ * regular price, or made before the offers existed.
+ */
+export function bookingRegularPrice(service) {
+  return service?.salePriceCents !== null &&
+    service?.salePriceCents !== undefined &&
+    Number.isInteger(service.regularPriceCents) &&
+    service.regularPriceCents > service.priceCents
+    ? service.regularPriceCents
+    : null;
+}
+
 /** Lowest current price of a prestation, for "à partir de". */
 export function lowestPrice(group) {
   return Math.min(
