@@ -905,6 +905,23 @@ const messages = {
   'Nous vous contacterons pour convenir du paiement et de la remise de la carte.':
     'Ми зв’яжемося з вами, щоб домовитися про оплату й передачу сертифіката.',
   'Envoyer une autre demande': 'Надіслати ще одну заявку',
+  'Vos données servent uniquement à gérer votre compte et vos rendez-vous.':
+    'Ваші дані використовуються лише для облікового запису та ваших записів.',
+  Cookies: 'Cookies',
+  'Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre accord, nous activons aussi : {services}. Vous pouvez changer d’avis à tout moment avec « Gérer les cookies » en bas de page.':
+    'Ми використовуємо cookies, необхідні для роботи сайту. З вашої згоди ми також вмикаємо: {services}. Змінити рішення можна будь-коли через «Налаштування cookies» внизу сторінки.',
+  'Ce site n’utilise que des cookies nécessaires à son fonctionnement : la langue choisie et votre connexion. Aucun cookie publicitaire ni de statistiques.':
+    'Сайт використовує лише cookies, необхідні для його роботи: обрана мова та вхід до облікового запису. Жодних рекламних cookies чи cookies для статистики.',
+  'En savoir plus': 'Детальніше',
+  Refuser: 'Відмовитися',
+  Accepter: 'Прийняти',
+  'J’ai compris': 'Зрозуміло',
+  'Informations légales': 'Правова інформація',
+  'Mentions légales': 'Правова інформація',
+  'Politique de confidentialité': 'Політика конфіденційності',
+  'Gérer les cookies': 'Налаштування cookies',
+  'Vos données servent uniquement à traiter votre demande de carte cadeau.':
+    'Ваші дані використовуються лише для обробки заявки на сертифікат.',
 };
 
 export default messages;

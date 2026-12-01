@@ -1,9 +1,15 @@
 import Image from 'next/image';
 
+import ConsentButton from '@/components/legal/ConsentButton';
 import NavLink from '@/components/ui/NavLink';
+import { LEGAL_PATHS } from '@/content/legal/paths';
+import { Link } from '@/i18n/client';
 import { BUSINESS, SITE } from '@/config/site';
 import { getT } from '@/i18n/server';
 import { msg } from '@/i18n/translate';
+
+const LEGAL_LINK =
+  'hover:text-primary-200 focus-visible:outline-primary-200 inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-2';
 
 const NAVIGATION = [
   { href: '/#services', label: msg('Ce que nous faisons') },
@@ -152,7 +158,28 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Legal links (LCEN, RGPD): no mock-up — a quiet row above the
+            copyright, wrapping on phones. */}
         <div className="flex flex-col gap-4 border-t border-white/10 pt-4 pb-2">
+          <nav aria-label={t('Informations légales')}>
+            <ul className="font-montserrat flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] tracking-[0.14px] text-gray-100">
+              <li>
+                <Link href={LEGAL_PATHS.notice} className={LEGAL_LINK}>
+                  {t('Mentions légales')}
+                </Link>
+              </li>
+              <li>
+                <Link href={LEGAL_PATHS.privacy} className={LEGAL_LINK}>
+                  {t('Politique de confidentialité')}
+                </Link>
+              </li>
+              <li>
+                <ConsentButton className={LEGAL_LINK}>
+                  {t('Gérer les cookies')}
+                </ConsentButton>
+              </li>
+            </ul>
+          </nav>
           <p className="font-montserrat text-center text-[14px] tracking-[0.14px] text-gray-800">
             {t('© 2026 {name}. Tous droits réservés.', { name: SITE.name })}
           </p>

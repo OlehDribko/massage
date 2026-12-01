@@ -10,6 +10,7 @@ import { msg } from '@/i18n/translate';
 import { rich } from '@/i18n/rich';
 import Notice from '@/components/ui/Notice';
 import GoogleLogo from '@/components/ui/GoogleLogo';
+import PrivacyNote from '@/components/legal/PrivacyNote';
 import PillButton from '@/components/ui/PillButton';
 import TextField from '@/components/ui/TextField';
 import { AUTH_ROUTES } from '@/config/auth';
@@ -424,6 +425,14 @@ export default function SignInPanel({
               ? t('Un instant…')
               : t(modeCopy.submit)}
           </PillButton>
+
+          {mode === 'signup' ? (
+            <PrivacyNote>
+              {t(
+                'Vos données servent uniquement à gérer votre compte et vos rendez-vous.'
+              )}
+            </PrivacyNote>
+          ) : null}
 
           {mode === 'signin' ? (
             <PillButton

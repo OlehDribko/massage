@@ -892,6 +892,23 @@ const messages = {
   'Nous vous contacterons pour convenir du paiement et de la remise de la carte.':
     'We will contact you to arrange payment and delivery of the card.',
   'Envoyer une autre demande': 'Send another request',
+  'Vos données servent uniquement à gérer votre compte et vos rendez-vous.':
+    'Your data is used only to manage your account and your appointments.',
+  Cookies: 'Cookies',
+  'Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre accord, nous activons aussi : {services}. Vous pouvez changer d’avis à tout moment avec « Gérer les cookies » en bas de page.':
+    'We use cookies needed for the website to work. With your consent we also enable: {services}. You can change your mind at any time with “Cookie settings” at the bottom of the page.',
+  'Ce site n’utilise que des cookies nécessaires à son fonctionnement : la langue choisie et votre connexion. Aucun cookie publicitaire ni de statistiques.':
+    'This website only uses cookies needed for it to work: your chosen language and your sign-in. No advertising or statistics cookies.',
+  'En savoir plus': 'Learn more',
+  Refuser: 'Decline',
+  Accepter: 'Accept',
+  'J’ai compris': 'Got it',
+  'Informations légales': 'Legal information',
+  'Mentions légales': 'Legal notice',
+  'Politique de confidentialité': 'Privacy policy',
+  'Gérer les cookies': 'Cookie settings',
+  'Vos données servent uniquement à traiter votre demande de carte cadeau.':
+    'Your data is used only to handle your gift card request.',
 };
 
 export default messages;
