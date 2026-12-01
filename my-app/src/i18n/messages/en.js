@@ -24,8 +24,8 @@ const messages = {
   'Prendre rendez-vous': 'Book an appointment',
   'Massage à Bordeaux | Massage by Stefania Ben':
     'Massage in Bordeaux | Massage by Stefania Ben',
-  'Cabinet de massage à Bordeaux, rue Castéja : massage thérapeutique et relaxant, Tuina, drainage lymphatique, anti-cellulite et Endosphères. Réservez en ligne.':
-    'Massage practice in Bordeaux, rue Castéja: therapeutic and relaxing massage, Tuina, lymphatic drainage, anti-cellulite and Endospheres. Book online.',
+  'Cabinet de massage à Bordeaux, rue Castéja : massage bien-être et relaxant, Tuina, drainage lymphatique, anti-cellulite et Endosphères. Réservez en ligne.':
+    'Massage practice in Bordeaux, rue Castéja: well-being and relaxing massage, Tuina, lymphatic drainage, anti-cellulite and Endospheres. Book online.',
   '← Toutes les prestations': '← All treatments',
   'Cette prestation ne peut pas être affichée pour le moment. Réessayez dans quelques instants.':
     'This treatment can’t be shown right now. Please try again in a moment.',
@@ -269,8 +269,8 @@ const messages = {
   'À propos': 'About',
   'Nos réalisations': 'Our work',
   Avis: 'Reviews',
-  'Massage thérapeutique et bien-être, dans un cadre calme et confidentiel à Bordeaux.':
-    'Therapeutic and well-being massage in a calm, confidential setting in Bordeaux.',
+  'Massage bien-être, sans visée médicale ni thérapeutique, dans un cadre calme et confidentiel à Bordeaux.':
+    'Well-being massage, with no medical or therapeutic purpose, in a calm, confidential setting in Bordeaux.',
   'Navigation du pied de page': 'Footer navigation',
   NAVIGATION: 'NAVIGATION',
   CONTACT: 'CONTACT',
@@ -340,8 +340,8 @@ const messages = {
   'Fermer le message': 'Close the message',
   'Je suis Stefaniia, masseuse certifiée avec plus de 10 ans d’expérience.':
     'I’m Stefaniia, a certified massage therapist with more than 10 years of experience.',
-  'J’ai travaillé à l’Institut de Vertébrologie et je suis spécialisée dans différents types de massages : thérapeutique, drainage lymphatique, anti-cellulite, relaxant et bien d’autres.':
-    'I worked at the Institute of Vertebrology and I specialise in different types of massage: therapeutic, lymphatic drainage, anti-cellulite, relaxing and many more.',
+  'J’ai travaillé à l’Institut de Vertébrologie et je suis spécialisée dans différents types de massages : bien-être, drainage lymphatique, anti-cellulite, relaxant et bien d’autres.':
+    'I worked at the Institute of Vertebrology and I specialise in different types of massage: well-being, lymphatic drainage, anti-cellulite, relaxing and many more.',
   'Mon objectif n’est pas seulement de réaliser une séance, mais d’obtenir des résultats concrets et d’améliorer votre bien-être.':
     'My goal is not just to give a session, but to achieve real results and improve your well-being.',
   clients: 'clients',
@@ -364,14 +364,14 @@ const messages = {
   'Ce que vous recevez': 'What you get',
   'Spécialiste certifiée, formée à l’Institut de Vertébrologie':
     'A certified specialist, trained at the Institute of Vertebrology',
-  'Un traitement personnalisé selon votre morphologie.':
-    'A personalised treatment based on your body type.',
+  'Une séance personnalisée selon votre morphologie.':
+    'A personalised session based on your body type.',
   'Des techniques professionnelles éprouvées': 'Proven professional techniques',
   Résultats: 'Results',
-  'Dès la 1ère séance — soulagement immédiat':
-    'From the 1st session — immediate relief',
-  'Après 3 séances — mobilité restaurée':
-    'After 3 sessions — restored mobility',
+  'Dès la 1ère séance — une détente profonde':
+    'From the 1st session — deep relaxation',
+  'Après 3 séances — plus de légèreté dans le corps':
+    'After 3 sessions — a lighter feeling in the body',
   'Suivi régulier — bien-être durable, dans un cadre confortable et confidentiel':
     'Regular follow-up — lasting well-being, in a comfortable and confidential setting',
   'Pourquoi me choisir': 'Why choose me',
@@ -421,12 +421,6 @@ const messages = {
   min: 'min',
   'Nos soins <accent>populaires</accent>':
     'Our <accent>popular</accent> treatments',
-  '{n} soin le plus demandé.|{n} soins les plus demandés.': {
-    one: '{n} most requested treatment.',
-    other: '{n} most requested treatments.',
-  },
-  'Les soins les plus demandés.': 'The most requested treatments.',
-  'Un doute ? Consultation gratuite.': 'Not sure? Free consultation.',
   'Retrouvez tous nos soins, leurs durées et leurs tarifs sur la page de réservation.':
     'Find all our treatments, their lengths and prices on the booking page.',
   'Découvrir les services': 'Discover the services',
@@ -715,8 +709,8 @@ const messages = {
   'Trop de demandes. Réessayez dans quelques minutes.':
     'Too many requests. Try again in a few minutes.',
   'Massages et soins': 'Massages and treatments',
-  'Cabinet de massage à Bordeaux : massages thérapeutiques et bien-être dans un cadre calme et confidentiel. Réservation en ligne.':
-    'Massage practice in Bordeaux: therapeutic and well-being massages in a calm, confidential setting. Book online.',
+  'Cabinet de massage à Bordeaux : massages bien-être dans un cadre calme et confidentiel. Réservation en ligne.':
+    'Massage practice in Bordeaux: well-being massages in a calm, confidential setting. Book online.',
   'Mar – Dim, 10h – 19h': 'Tue – Sun, 10am – 7pm',
   'En vous inscrivant, vous acceptez de recevoir par e-mail les offres et actualités du cabinet. Un lien de confirmation vous sera envoyé ; désinscription possible à tout moment.':
     'By subscribing, you agree to receive the practice’s offers and news by email. A confirmation link will be sent to you; you can unsubscribe at any time.',
@@ -898,6 +892,23 @@ const messages = {
   'Nous vous contacterons pour convenir du paiement et de la remise de la carte.':
     'We will contact you to arrange payment and delivery of the card.',
   'Envoyer une autre demande': 'Send another request',
+  'Vos données servent uniquement à gérer votre compte et vos rendez-vous.':
+    'Your data is used only to manage your account and your appointments.',
+  Cookies: 'Cookies',
+  'Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre accord, nous activons aussi : {services}. Vous pouvez changer d’avis à tout moment avec « Gérer les cookies » en bas de page.':
+    'We use cookies needed for the website to work. With your consent we also enable: {services}. You can change your mind at any time with “Cookie settings” at the bottom of the page.',
+  'Ce site n’utilise que des cookies nécessaires à son fonctionnement : la langue choisie et votre connexion. Aucun cookie publicitaire ni de statistiques.':
+    'This website only uses cookies needed for it to work: your chosen language and your sign-in. No advertising or statistics cookies.',
+  'En savoir plus': 'Learn more',
+  Refuser: 'Decline',
+  Accepter: 'Accept',
+  'J’ai compris': 'Got it',
+  'Informations légales': 'Legal information',
+  'Mentions légales': 'Legal notice',
+  'Politique de confidentialité': 'Privacy policy',
+  'Gérer les cookies': 'Cookie settings',
+  'Vos données servent uniquement à traiter votre demande de carte cadeau.':
+    'Your data is used only to handle your gift card request.',
 };
 
 export default messages;

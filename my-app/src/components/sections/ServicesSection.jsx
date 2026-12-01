@@ -27,15 +27,6 @@ export default function ServicesSection({ id, prestations }) {
               ),
             })}
           </h2>
-          <p className="font-montserrat text-body-lg font-medium text-gray-800">
-            {prestations?.length
-              ? t('{n} soin le plus demandé.|{n} soins les plus demandés.', {
-                  n: prestations.length,
-                })
-              : t('Les soins les plus demandés.')}
-            <br />
-            {t('Un doute ? Consultation gratuite.')}
-          </p>
         </div>
       </div>
 

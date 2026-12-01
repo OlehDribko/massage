@@ -23,8 +23,8 @@ const messages = {
   'Prendre rendez-vous': 'Записатися',
   'Massage à Bordeaux | Massage by Stefania Ben':
     'Масаж у Бордо | Massage by Stefania Ben',
-  'Cabinet de massage à Bordeaux, rue Castéja : massage thérapeutique et relaxant, Tuina, drainage lymphatique, anti-cellulite et Endosphères. Réservez en ligne.':
-    'Масажний кабінет у Бордо, вулиця Кастежа: лікувальний і розслаблювальний масаж, Туйна, лімфодренаж, антицелюлітний масаж та Endospheres. Онлайн-запис.',
+  'Cabinet de massage à Bordeaux, rue Castéja : massage bien-être et relaxant, Tuina, drainage lymphatique, anti-cellulite et Endosphères. Réservez en ligne.':
+    'Масажний кабінет у Бордо, вулиця Кастежа: масаж для гарного самопочуття й розслаблення, Туйна, лімфодренаж, антицелюлітний масаж та Endospheres. Онлайн-запис.',
   '← Toutes les prestations': '← Усі послуги',
   'Cette prestation ne peut pas être affichée pour le moment. Réessayez dans quelques instants.':
     'Цю послугу зараз не вдається показати. Спробуйте ще раз за мить.',
@@ -268,8 +268,8 @@ const messages = {
   'À propos': 'Про мене',
   'Nos réalisations': 'Наші роботи',
   Avis: 'Відгуки',
-  'Massage thérapeutique et bien-être, dans un cadre calme et confidentiel à Bordeaux.':
-    'Лікувальний і оздоровчий масаж у спокійній, конфіденційній атмосфері в Бордо.',
+  'Massage bien-être, sans visée médicale ni thérapeutique, dans un cadre calme et confidentiel à Bordeaux.':
+    'Масаж для гарного самопочуття, без медичної чи лікувальної мети, у спокійній, конфіденційній атмосфері в Бордо.',
   'Navigation du pied de page': 'Навігація в підвалі сайту',
   NAVIGATION: 'НАВІГАЦІЯ',
   CONTACT: 'КОНТАКТИ',
@@ -338,8 +338,8 @@ const messages = {
   'Fermer le message': 'Закрити повідомлення',
   'Je suis Stefaniia, masseuse certifiée avec plus de 10 ans d’expérience.':
     'Я — Стефанія, сертифікована масажистка з досвідом понад 10 років.',
-  'J’ai travaillé à l’Institut de Vertébrologie et je suis spécialisée dans différents types de massages : thérapeutique, drainage lymphatique, anti-cellulite, relaxant et bien d’autres.':
-    'Я працювала в Інституті вертебрології та спеціалізуюся на різних видах масажу: лікувальному, лімфодренажному, антицелюлітному, розслаблювальному та багатьох інших.',
+  'J’ai travaillé à l’Institut de Vertébrologie et je suis spécialisée dans différents types de massages : bien-être, drainage lymphatique, anti-cellulite, relaxant et bien d’autres.':
+    'Я працювала в Інституті вертебрології та спеціалізуюся на різних видах масажу: для гарного самопочуття, лімфодренажному, антицелюлітному, розслаблювальному та багатьох інших.',
   'Mon objectif n’est pas seulement de réaliser une séance, mais d’obtenir des résultats concrets et d’améliorer votre bien-être.':
     'Моя мета — не просто провести сеанс, а досягти відчутних результатів і покращити ваше самопочуття.',
   clients: 'клієнтів',
@@ -363,14 +363,14 @@ const messages = {
   'Ce que vous recevez': 'Що ви отримуєте',
   'Spécialiste certifiée, formée à l’Institut de Vertébrologie':
     'Сертифікована фахівчиня, яка навчалася в Інституті вертебрології',
-  'Un traitement personnalisé selon votre morphologie.':
-    'Індивідуальна процедура з урахуванням особливостей вашого тіла.',
+  'Une séance personnalisée selon votre morphologie.':
+    'Індивідуальний сеанс з урахуванням особливостей вашого тіла.',
   'Des techniques professionnelles éprouvées': 'Перевірені професійні техніки',
   Résultats: 'Результати',
-  'Dès la 1ère séance — soulagement immédiat':
-    'З першого сеансу — відчутне полегшення',
-  'Après 3 séances — mobilité restaurée':
-    'Після 3 сеансів — відновлена рухливість',
+  'Dès la 1ère séance — une détente profonde':
+    'З першого сеансу — глибоке розслаблення',
+  'Après 3 séances — plus de légèreté dans le corps':
+    'Після 3 сеансів — більше легкості в тілі',
   'Suivi régulier — bien-être durable, dans un cadre confortable et confidentiel':
     'Регулярні сеанси — тривале гарне самопочуття в комфортній і конфіденційній атмосфері',
   'Pourquoi me choisir': 'Чому варто обрати мене',
@@ -421,15 +421,6 @@ const messages = {
   min: 'хв',
   'Nos soins <accent>populaires</accent>':
     'Наші <accent>популярні</accent> процедури',
-  '{n} soin le plus demandé.|{n} soins les plus demandés.': {
-    one: '{n} найпопулярніша процедура.',
-    few: '{n} найпопулярніші процедури.',
-    many: '{n} найпопулярніших процедур.',
-    other: '{n} найпопулярніших процедур.',
-  },
-  'Les soins les plus demandés.': 'Найпопулярніші процедури.',
-  'Un doute ? Consultation gratuite.':
-    'Сумніваєтеся? Консультація безкоштовна.',
   'Retrouvez tous nos soins, leurs durées et leurs tarifs sur la page de réservation.':
     'Усі процедури, їхня тривалість і ціни — на сторінці запису.',
   'Découvrir les services': 'Переглянути послуги',
@@ -727,8 +718,8 @@ const messages = {
   'Trop de demandes. Réessayez dans quelques minutes.':
     'Забагато запитів. Спробуйте ще раз за кілька хвилин.',
   'Massages et soins': 'Масажі та процедури',
-  'Cabinet de massage à Bordeaux : massages thérapeutiques et bien-être dans un cadre calme et confidentiel. Réservation en ligne.':
-    'Масажний кабінет у Бордо: лікувальні й оздоровчі масажі в спокійній, конфіденційній атмосфері. Онлайн-запис.',
+  'Cabinet de massage à Bordeaux : massages bien-être dans un cadre calme et confidentiel. Réservation en ligne.':
+    'Масажний кабінет у Бордо: масажі для гарного самопочуття в спокійній, конфіденційній атмосфері. Онлайн-запис.',
   'Mar – Dim, 10h – 19h': 'Вт – Нд, 10:00 – 19:00',
   'En vous inscrivant, vous acceptez de recevoir par e-mail les offres et actualités du cabinet. Un lien de confirmation vous sera envoyé ; désinscription possible à tout moment.':
     'Підписуючись, ви погоджуєтеся отримувати пропозиції та новини кабінету електронною поштою. Вам надішлють посилання для підтвердження; відписатися можна будь-коли.',
@@ -914,6 +905,23 @@ const messages = {
   'Nous vous contacterons pour convenir du paiement et de la remise de la carte.':
     'Ми зв’яжемося з вами, щоб домовитися про оплату й передачу сертифіката.',
   'Envoyer une autre demande': 'Надіслати ще одну заявку',
+  'Vos données servent uniquement à gérer votre compte et vos rendez-vous.':
+    'Ваші дані використовуються лише для облікового запису та ваших записів.',
+  Cookies: 'Cookies',
+  'Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre accord, nous activons aussi : {services}. Vous pouvez changer d’avis à tout moment avec « Gérer les cookies » en bas de page.':
+    'Ми використовуємо cookies, необхідні для роботи сайту. З вашої згоди ми також вмикаємо: {services}. Змінити рішення можна будь-коли через «Налаштування cookies» внизу сторінки.',
+  'Ce site n’utilise que des cookies nécessaires à son fonctionnement : la langue choisie et votre connexion. Aucun cookie publicitaire ni de statistiques.':
+    'Сайт використовує лише cookies, необхідні для його роботи: обрана мова та вхід до облікового запису. Жодних рекламних cookies чи cookies для статистики.',
+  'En savoir plus': 'Детальніше',
+  Refuser: 'Відмовитися',
+  Accepter: 'Прийняти',
+  'J’ai compris': 'Зрозуміло',
+  'Informations légales': 'Правова інформація',
+  'Mentions légales': 'Правова інформація',
+  'Politique de confidentialité': 'Політика конфіденційності',
+  'Gérer les cookies': 'Налаштування cookies',
+  'Vos données servent uniquement à traiter votre demande de carte cadeau.':
+    'Ваші дані використовуються лише для обробки заявки на сертифікат.',
 };
 
 export default messages;

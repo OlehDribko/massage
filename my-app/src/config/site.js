@@ -63,7 +63,7 @@ export const SITE = {
   language: 'fr',
   ogLocale: 'fr_FR',
   description:
-    'Cabinet de massage à Bordeaux : massages thérapeutiques et bien-être dans un cadre calme et confidentiel. Réservation en ligne.',
+    'Cabinet de massage à Bordeaux : massages bien-être dans un cadre calme et confidentiel. Réservation en ligne.',
   ogImage: {
     url: '/images/hero-br.jpg',
     width: 1440,
@@ -77,6 +77,20 @@ export const SITE = {
  * be indexed and has its own canonical URL.
  */
 export const INDEXABLE_ROUTES = ['/', '/reserver'];
+
+/**
+ * Owner details for the legal notice (Mentions légales, LCEN art. 6).
+ * null = not given yet: the page shows « à compléter ».
+ * TODO before release: fill them in with the owner.
+ */
+export const LEGAL = {
+  owner: null, // legal name of the operator (e.g. « Stefaniia Ben, EI »)
+  status: null, // e.g. « Entrepreneur individuel (micro-entreprise) »
+  siret: null,
+  vat: null, // e.g. « TVA non applicable, art. 293 B du CGI »
+  publisher: null, // directeur·rice de la publication
+  updated: '2026-12-01',
+};
 
 // Practice details as shown in the footer.
 // TODO: confirm spelling of the name (Stefania / Stefaniia / Stefaniya) and the

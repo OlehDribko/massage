@@ -5,6 +5,7 @@ import { Link, useFormat, useServiceName, useT } from '@/i18n/client';
 import { usePathname } from 'next/navigation';
 
 import { useAuth } from '@/components/auth/AuthProvider';
+import PrivacyNote from '@/components/legal/PrivacyNote';
 import SuccessCheck from '@/components/booking/SuccessCheck';
 import MaskIcon from '@/components/ui/MaskIcon';
 import { BUSINESS } from '@/config/site';
@@ -453,6 +454,11 @@ export function RequestForm({
             </p>
           ) : null}
         </div>
+        <PrivacyNote onDark onLeave={onLeave}>
+          {t(
+            'Vos données servent uniquement à traiter votre demande de carte cadeau.'
+          )}
+        </PrivacyNote>
         <button
           type="submit"
           disabled={pending}
