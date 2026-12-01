@@ -4,6 +4,7 @@ import { Faustina, Montserrat, Piazzolla } from 'next/font/google';
 
 import '../globals.css';
 import AuthProvider from '@/components/auth/AuthProvider';
+import CookieBanner from '@/components/consent/CookieBanner';
 import GiftCardDrawer from '@/components/marketing/GiftCardDrawer';
 import OptInNotice from '@/components/marketing/OptInNotice';
 import Footer from '@/components/layout/Footer';
@@ -94,6 +95,7 @@ export default async function RootLayout({ children, params }) {
             <Footer />
             <OptInNotice />
             <GiftCardDrawer />
+            <CookieBanner />
           </AuthProvider>
         </I18nProvider>
       </body>

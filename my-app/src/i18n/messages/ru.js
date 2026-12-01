@@ -910,6 +910,23 @@ const messages = {
   'Nous vous contacterons pour convenir du paiement et de la remise de la carte.':
     'Мы свяжемся с вами, чтобы договориться об оплате и передаче сертификата.',
   'Envoyer une autre demande': 'Отправить ещё одну заявку',
+  'Vos données servent uniquement à gérer votre compte et vos rendez-vous.':
+    'Ваши данные используются только для учётной записи и ваших записей.',
+  Cookies: 'Cookies',
+  'Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre accord, nous activons aussi : {services}. Vous pouvez changer d’avis à tout moment avec « Gérer les cookies » en bas de page.':
+    'Мы используем cookies, необходимые для работы сайта. С вашего согласия мы также включаем: {services}. Изменить решение можно в любой момент через «Настройки cookies» внизу страницы.',
+  'Ce site n’utilise que des cookies nécessaires à son fonctionnement : la langue choisie et votre connexion. Aucun cookie publicitaire ni de statistiques.':
+    'Сайт использует только cookies, необходимые для его работы: выбранный язык и вход в учётную запись. Никаких рекламных cookies и cookies для статистики.',
+  'En savoir plus': 'Подробнее',
+  Refuser: 'Отказаться',
+  Accepter: 'Принять',
+  'J’ai compris': 'Понятно',
+  'Informations légales': 'Правовая информация',
+  'Mentions légales': 'Правовая информация',
+  'Politique de confidentialité': 'Политика конфиденциальности',
+  'Gérer les cookies': 'Настройки cookies',
+  'Vos données servent uniquement à traiter votre demande de carte cadeau.':
+    'Ваши данные используются только для обработки заявки на сертификат.',
 };
 
 export default messages;
