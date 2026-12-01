@@ -33,7 +33,7 @@ export const salePath = (id) => `${SALES_PATH}/${encodeURIComponent(id)}`;
 export const SALE_END_ROUTE = `${SALE_ROUTE}/end`;
 export const saleEndPath = (id) => `${salePath(id)}/end`;
 
-/** Default discount of « −15 % for the category » (owner, 2026-12-01). */
+/** Default of the category discount field (owner, 2026-12-01). */
 export const DEFAULT_PERCENT = 15;
 
 export const SALE_STATUSES = {
@@ -127,16 +127,12 @@ export function finishedSales(services, limit = 20) {
 /* --- New sale form ---------------------------------------------------------- */
 
 /**
- * `{ startsOn, endsOn, percent, rows }`; `rows[serviceId] = { on, price }`
- * (price: the text of the field, in euros).
+ * `{ startsOn, endsOn, percents, rows }`; `rows[serviceId] = { on, price }`
+ * (price: the text of the field, in euros); `percents[categoryKey]`: the
+ * text of the category's discount field.
  */
 export function newSaleForm(today) {
-  return {
-    startsOn: today,
-    endsOn: '',
-    percent: String(DEFAULT_PERCENT),
-    rows: {},
-  };
+  return { startsOn: today, endsOn: '', percents: {}, rows: {} };
 }
 
 /** Selected rows, in the order of `services`. */
@@ -145,14 +141,18 @@ export function selectedServices(form, services) {
 }
 
 /**
- * « −N % for the category »: every service of the list that is free on
- * these dates is selected with its discounted price; the others are left.
+ * « Discount on the whole category »: every service of the list that is
+ * free on these dates is selected with its price minus `percent`; the
+ * others are left as they are.
  */
-export function applyPercent(form, services) {
+export function applyPercent(form, services, percent) {
   const rows = { ...form.rows };
   for (const service of services) {
     if (blockingSale(service, form.startsOn, form.endsOn)) continue;
-    const cents = discountedCents(service.priceCents, form.percent);
+    const cents = discountedCents(
+      service.priceCents,
+      String(percent).replace(',', '.')
+    );
     if (cents === null) continue;
     rows[service.id] = { on: true, price: centsToInput(cents) };
   }
@@ -160,7 +160,7 @@ export function applyPercent(form, services) {
 }
 
 /**
- * Hints before sending: `{ startsOn?, endsOn?, percent?, rows: {id: text},
+ * Hints before sending: `{ startsOn?, endsOn?, rows: {id: text},
  * form? }` (French keys through `t`). `services`: the admin list.
  */
 export function validateSaleForm(form, services, today, t = frenchT) {
