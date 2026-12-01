@@ -10,7 +10,6 @@ import Notice from '@/components/ui/Notice';
 import PillButton from '@/components/ui/PillButton';
 import StatusBadge from '@/components/ui/StatusBadge';
 import SuccessDialog from '@/components/ui/SuccessDialog';
-import TextField from '@/components/ui/TextField';
 import { CATEGORIES, SERVICE_GROUPS } from '@/content/services';
 import { useFormat, useServiceName, useT } from '@/i18n/client';
 import { rich } from '@/i18n/rich';
@@ -25,6 +24,7 @@ import {
   SALE_STATUSES,
   applyPercent,
   blockingSale,
+  centsToInput,
   createSalesBody,
   eurosToCents,
   currentSales,
@@ -368,11 +368,69 @@ function SaleActionDialog({ action, controller, onClose, onDone }) {
 /* --- New offer -------------------------------------------------------------- */
 
 /**
- * One duration inside an opened prestation: tick, duration and regular
- * price on the left, the offer price (€) on the right. A duration that
- * already has an offer on these dates is locked, with the reason.
+ * Rounded field of the site (UI kit « INPUTS extra », as the newsletter
+ * e-mail): white pill, soft border, the unit (€ / %) inside on the right;
+ * a small caps label above, the error below.
  */
-function DurationRow({ service, form, errors, onRow }) {
+function PillField({
+  id,
+  label,
+  unit,
+  error,
+  hint,
+  center = false,
+  className = '',
+  ...inputProps
+}) {
+  const messageId = `${id}-message`;
+  const message = error ?? hint;
+  return (
+    <div className={`flex flex-col gap-1.5 ${className}`.trim()}>
+      <label
+        htmlFor={id}
+        className="font-montserrat text-label-sm font-medium tracking-[0.08em] text-gray-800 uppercase"
+      >
+        {label}
+      </label>
+      <div
+        className={`focus-within:outline-third-200 flex h-12 items-center gap-2 rounded-full border bg-white px-5 focus-within:outline-2 focus-within:outline-offset-1 ${
+          error ? 'border-error' : 'border-black/15'
+        } ${inputProps.disabled ? 'bg-black/[0.03]' : ''}`}
+      >
+        <input
+          id={id}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={message ? messageId : undefined}
+          className={`font-montserrat min-w-0 flex-1 bg-transparent text-base font-medium tracking-[0.01em] placeholder:text-gray-100 focus:outline-none disabled:opacity-60 ${
+            center ? 'text-center' : ''
+          } ${error ? 'text-error' : 'text-gray-900'}`}
+          {...inputProps}
+        />
+        {unit ? (
+          <span aria-hidden className="font-montserrat text-base text-gray-800">
+            {unit}
+          </span>
+        ) : null}
+      </div>
+      {message ? (
+        <p
+          id={messageId}
+          className={`font-montserrat text-body-sm ${error ? 'text-error' : 'text-gray-800'}`}
+        >
+          {message}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * One duration of an opened prestation as a small card (like a duration
+ * of the client's service page): tick + duration, the regular price, the
+ * offer price field. A duration that already has an offer on these dates
+ * is locked; the reason is at the bottom of the card.
+ */
+function DurationCard({ service, form, errors, onRow }) {
   const t = useT();
   const { formatDuration, formatLocalDate, formatPrice } = useFormat();
   const checkId = useId();
@@ -380,64 +438,70 @@ function DurationRow({ service, form, errors, onRow }) {
   const blocking = blockingSale(service, form.startsOn, form.endsOn);
   const row = form.rows[service.id] ?? { on: false, price: '' };
   const error = errors.rows?.[service.id];
-  const note = blocking
-    ? t('Offre déjà prévue du {start} au {end} : annulez-la d’abord.', {
-        start: formatLocalDate(blocking.startsOn),
-        end: formatLocalDate(blocking.endsOn),
-      })
-    : null;
+  const selected = Boolean(row.on) && !blocking;
 
   return (
-    <li className="grid gap-x-6 gap-y-2 py-4 sm:grid-cols-[minmax(0,1fr)_10rem] sm:items-end">
-      <div className="flex items-center gap-3">
-        <input
-          id={checkId}
-          type="checkbox"
-          checked={Boolean(row.on) && !blocking}
-          disabled={Boolean(blocking)}
-          onChange={(event) =>
-            onRow(service.id, { ...row, on: event.target.checked })
-          }
-          className="accent-third-900 size-5 shrink-0 disabled:opacity-40"
-        />
+    <li
+      className={`flex flex-col gap-4 rounded-2xl border bg-white p-4 transition-colors motion-reduce:transition-none sm:p-5 ${
+        selected ? 'border-third-200' : 'border-black/7'
+      }`}
+    >
+      <div className="flex items-center justify-between gap-3">
         <label
           htmlFor={checkId}
-          className={`flex min-w-0 flex-wrap items-baseline gap-x-2 ${blocking ? 'text-gray-800' : 'text-gray-900'}`}
+          className={`flex min-w-0 items-center gap-3 ${blocking ? 'text-gray-800' : 'text-gray-900'}`}
         >
-          <span className="text-body font-medium whitespace-nowrap after:ml-2 after:content-['·']">
+          <input
+            id={checkId}
+            type="checkbox"
+            checked={selected}
+            disabled={Boolean(blocking)}
+            onChange={(event) =>
+              onRow(service.id, { ...row, on: event.target.checked })
+            }
+            className="accent-third-900 size-5 shrink-0 disabled:opacity-40"
+          />
+          <span className="text-base font-semibold">
             {formatDuration(service.durationMinutes)}
           </span>
-          <span className="text-body-sm whitespace-nowrap text-gray-800">
-            {t('prix habituel {price}', {
-              price: formatPrice(service.priceCents),
-            })}
-          </span>
         </label>
+        <span className="text-body-sm whitespace-nowrap text-gray-800">
+          {t('prix habituel {price}', {
+            price: formatPrice(service.priceCents),
+          })}
+        </span>
       </div>
-      <TextField
+      <PillField
         id={priceId}
         label={t('Prix de l’offre')}
+        unit="€"
         inputMode="decimal"
         autoComplete="off"
-        placeholder={blocking ? '—' : '0'}
+        placeholder={blocking ? '—' : '0.00'}
         disabled={Boolean(blocking)}
         value={row.price}
         error={error}
-        hint={note}
         onChange={(event) =>
           onRow(service.id, {
             on: event.target.value.trim() !== '',
             price: event.target.value,
           })
         }
-        action={
-          <span aria-hidden className="text-body text-gray-800">
-            €
-          </span>
-        }
-        className="pl-8 sm:pl-0"
-        inputClassName="text-right"
+        onBlur={() => {
+          const cents = eurosToCents(row.price);
+          if (cents !== null) {
+            onRow(service.id, { ...row, price: centsToInput(cents) });
+          }
+        }}
       />
+      {blocking ? (
+        <p className="text-body-sm border-t border-black/7 pt-3 text-gray-800">
+          {t('Offre déjà prévue du {start} au {end} : annulez-la d’abord.', {
+            start: formatLocalDate(blocking.startsOn),
+            end: formatLocalDate(blocking.endsOn),
+          })}
+        </p>
+      ) : null}
     </li>
   );
 }
@@ -541,11 +605,11 @@ function PrestationRow({ prestation, form, errors, open, onToggle, onRow }) {
       {open ? (
         <div
           id={panelId}
-          className="border-secondary-200 bg-secondary-100 mb-5 rounded-[20px] border px-5 sm:rounded-3xl sm:px-8"
+          className="border-secondary-200 bg-secondary-100 mb-5 rounded-[20px] border p-3 sm:rounded-3xl sm:p-4"
         >
-          <ul className="flex flex-col divide-y divide-black/7">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {variants.map((service) => (
-              <DurationRow
+              <DurationCard
                 key={service.id}
                 service={service}
                 form={form}
@@ -598,9 +662,11 @@ function CategoryBlock({
           </span>
         </div>
         <div className="flex items-end gap-4">
-          <TextField
+          <PillField
             id={percentId}
             label={t('Remise sur la catégorie')}
+            unit="%"
+            center
             inputMode="numeric"
             autoComplete="off"
             value={value}
@@ -608,13 +674,7 @@ function CategoryBlock({
               value.trim() !== '' && !valid ? t('Entre 1 et 99 %.') : undefined
             }
             onChange={(event) => onPercent(null, event.target.value)}
-            action={
-              <span aria-hidden className="text-body text-gray-800">
-                %
-              </span>
-            }
             className="w-40"
-            inputClassName="pl-5 text-center text-[1.25rem] font-medium"
           />
           <PillButton
             variant="outline"
