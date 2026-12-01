@@ -50,9 +50,9 @@ test('eurosToCents / centsToInput', () => {
   assert.equal(eurosToCents('45,555'), null);
   assert.equal(eurosToCents(''), null);
   assert.equal(eurosToCents('-3'), null);
-  assert.equal(centsToInput(4500), '45');
-  assert.equal(centsToInput(4550), '45,50');
-  assert.equal(centsToInput(4505), '45,05');
+  assert.equal(centsToInput(4500), '45.00');
+  assert.equal(centsToInput(4550), '45.50');
+  assert.equal(centsToInput(4505), '45.05');
 });
 
 test('blockingSale: only an unfinished sale sharing a day', () => {
@@ -75,7 +75,7 @@ test('applyPercent: free services get the discounted price', () => {
     endsOn: '2026-12-31',
   };
   const next = applyPercent(form, [services[0], busy], '15');
-  assert.deepEqual(next.rows, { a: { on: true, price: '51' } });
+  assert.deepEqual(next.rows, { a: { on: true, price: '51.00' } });
 });
 
 test('validateSaleForm and createSalesBody', () => {

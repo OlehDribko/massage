@@ -62,12 +62,11 @@ export function eurosToCents(text) {
   return Math.round(Number(clean) * 100);
 }
 
-/** 4500 → "45"; 4550 → "45,50" (the value of the price field). */
+/** 4500 → "45.00"; 4550 → "45.50" (the value of a price field). */
 export function centsToInput(cents) {
   if (!Number.isInteger(cents)) return '';
   const euros = Math.floor(cents / 100);
-  const rest = cents % 100;
-  return rest ? `${euros},${String(rest).padStart(2, '0')}` : String(euros);
+  return `${euros}.${String(cents % 100).padStart(2, '0')}`;
 }
 
 /** Two periods of studio dates (both bounds included) share a day. */
