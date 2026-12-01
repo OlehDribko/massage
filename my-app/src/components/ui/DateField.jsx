@@ -24,6 +24,8 @@ function CalendarIcon() {
 /**
  * A date shown as a pill button; a click opens the month calendar below
  * it. Escape or a click outside closes it; picking a date closes it too.
+ * `wide`: the button fills its column, taller, its content centred (a
+ * period « Du / Au » side by side); the calendar opens centred under it.
  */
 export default function DateField({
   value,
@@ -36,6 +38,7 @@ export default function DateField({
   invalid = false,
   describedBy,
   buttonId,
+  wide = false,
 }) {
   const t = useT();
   const { formatLocalDate } = useFormat();
@@ -62,7 +65,7 @@ export default function DateField({
   return (
     <div
       ref={rootRef}
-      className={`relative ${variant === 'title' ? '' : 'w-full sm:w-auto'}`}
+      className={`relative ${variant === 'title' ? '' : wide ? 'w-full' : 'w-full sm:w-auto'}`}
     >
       {variant === 'title' ? (
         <button
@@ -98,14 +101,18 @@ export default function DateField({
           aria-controls={panelId}
           aria-describedby={describedBy}
           onClick={() => setOpen((current) => !current)}
-          className={`rounded-pill font-montserrat text-body hover:border-third-200 focus-visible:outline-third-200 flex min-h-12 w-full items-center gap-3 border bg-white px-5 text-left text-gray-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto ${invalid ? 'border-error' : 'border-black/15'}`}
+          className={`rounded-pill font-montserrat text-body hover:border-third-200 focus-visible:outline-third-200 flex w-full items-center border bg-white text-gray-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${wide ? 'min-h-16 justify-center gap-4 px-6 py-3 text-center' : 'min-h-12 gap-3 px-5 text-left sm:w-auto'} ${invalid ? 'border-error' : 'border-black/15'}`}
         >
           <CalendarIcon />
-          <span className="flex flex-col leading-tight">
+          <span
+            className={`flex flex-col leading-tight ${wide ? 'items-center gap-1' : ''}`}
+          >
             <span className="text-label-sm font-medium text-gray-800 uppercase">
               {label}
             </span>
-            <span className="font-medium first-letter:uppercase">
+            <span
+              className={`font-medium first-letter:uppercase ${wide ? 'text-[1.125rem]' : ''}`}
+            >
               {value ? formatLocalDate(value, { year: true }) : t('Choisir')}
             </span>
           </span>
@@ -114,7 +121,7 @@ export default function DateField({
       {open ? (
         <div
           id={panelId}
-          className="absolute top-full left-0 z-30 mt-2 w-[min(24rem,calc(100vw-2rem))] shadow-xl [&>div]:max-w-none"
+          className={`absolute top-full z-30 mt-2 w-[min(24rem,calc(100vw-2rem))] shadow-xl [&>div]:max-w-none ${wide ? 'left-1/2 -translate-x-1/2' : 'left-0'}`}
         >
           <DatePicker
             value={value}
