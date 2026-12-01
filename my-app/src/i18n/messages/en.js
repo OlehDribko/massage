@@ -909,6 +909,17 @@ const messages = {
   'Gérer les cookies': 'Cookie settings',
   'Vos données servent uniquement à traiter votre demande de carte cadeau.':
     'Your data is used only to handle your gift card request.',
+  /* Seasonal offers. */
+  '{price} (offre de saison, au lieu de {regular})':
+    '{price} (seasonal offer, instead of {regular})',
+  '· offre de saison': '· seasonal offer',
+  'Offre de saison': 'Seasonal offer',
+  'Du {start} au {end} : {price} au lieu de {regular}.':
+    'From {start} to {end}: {price} instead of {regular}.',
+  'Jusqu’au {end} : {price} au lieu de {regular}.':
+    'Until {end}: {price} instead of {regular}.',
+  'Le prix affiché est celui du jour choisi.':
+    'The price shown is the one of the chosen day.',
 };
 
 export default messages;
