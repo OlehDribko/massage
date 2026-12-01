@@ -376,6 +376,19 @@ html.lenis body {
 }
 
 /*
+ * Text reveal masks (GSAP SplitText, HomeMotion). Each mask clips its
+ * word / line; with tight leading (hero 1.05) the clip cut off
+ * descenders (the « g » of « massage »). Extra room below, taken back
+ * by the margin, so the layout does not move. HomeMotion starts the
+ * words low enough to stay hidden behind this room.
+ */
+.split-word-mask,
+.split-line-mask {
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+/*
  * Booking success check (Figma « Booking / Success check » 976:4753):
  * plays once, ≈2.9 s. Without motion (reduced motion or no support) only
  * the final frame shows: the circle and the tick, no wave or confetti.

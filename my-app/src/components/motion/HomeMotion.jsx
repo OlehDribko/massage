@@ -11,6 +11,9 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
 const EASE = 'power3.out';
 const MOTION_OK = '(prefers-reduced-motion: no-preference)';
+/* Start of the text reveal: below the mask, its extra room included
+ * (.split-*-mask in globals.css: 0.2em ≈ 20 % of a line). */
+const HIDDEN = 125;
 
 /** "500+" → { value: 500, prefix: '', suffix: '+' }; null if no number. */
 function parseStat(text) {
@@ -59,6 +62,7 @@ export default function HomeMotion() {
           SplitText.create(title, {
             type: 'words',
             mask: 'words',
+            wordsClass: 'split-word',
             autoSplit: true,
             // No aria-label on <p>/<h2> (prohibited ARIA, Lighthouse): the
             // split spans are read as plain text, in order.
@@ -66,7 +70,7 @@ export default function HomeMotion() {
             onSplit: (split) =>
               intro.from(
                 split.words,
-                { yPercent: 110, duration: 1, stagger: 0.07 },
+                { yPercent: HIDDEN, duration: 1, stagger: 0.07 },
                 0.25
               ),
           });
@@ -110,13 +114,14 @@ export default function HomeMotion() {
           SplitText.create(heading, {
             type: 'lines',
             mask: 'lines',
+            linesClass: 'split-line',
             autoSplit: true,
             // No aria-label on <p>/<h2> (prohibited ARIA, Lighthouse): the
             // split spans are read as plain text, in order.
             aria: 'none',
             onSplit: (split) =>
               gsap.from(split.lines, {
-                yPercent: 105,
+                yPercent: HIDDEN,
                 duration: 1.1,
                 stagger: 0.1,
                 ease: EASE,
@@ -136,13 +141,14 @@ export default function HomeMotion() {
           SplitText.create(paragraph, {
             type: 'lines',
             mask: 'lines',
+            linesClass: 'split-line',
             autoSplit: true,
             // No aria-label on <p>/<h2> (prohibited ARIA, Lighthouse): the
             // split spans are read as plain text, in order.
             aria: 'none',
             onSplit: (split) =>
               gsap.from(split.lines, {
-                yPercent: 105,
+                yPercent: HIDDEN,
                 duration: 0.9,
                 stagger: 0.06,
                 ease: EASE,
