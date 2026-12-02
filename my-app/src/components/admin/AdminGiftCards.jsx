@@ -4,6 +4,7 @@ import { useId } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 import AdminShell, { AdminError } from '@/components/admin/AdminShell';
+import GiftCardTabs from '@/components/admin/GiftCardTabs';
 import { Link, useFormat, useRouter, useT } from '@/i18n/client';
 import { rich } from '@/i18n/rich';
 import { useAccountData } from '@/components/auth/useAccountData';
@@ -279,7 +280,12 @@ export default function AdminGiftCards() {
       current="cartes-cadeaux"
       returnTo="/admin/cartes-cadeaux"
     >
-      {({ status }) => <List enabled={status === 'admin'} />}
+      {({ status }) => (
+        <div className="flex flex-col gap-10">
+          <GiftCardTabs current="demandes" />
+          <List enabled={status === 'admin'} />
+        </div>
+      )}
     </AdminShell>
   );
 }
