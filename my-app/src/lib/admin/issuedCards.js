@@ -1,0 +1,289 @@
+/*
+ * Gift cards issued by the administration (« Envoyer une carte cadeau »).
+ * Massage-backend PR #66, docs/gift-card-requests.md:
+ *
+ * - the card is sold outside the site; the admin types who gives it
+ *   (sender) and who receives it (recipient): first name, last name and
+ *   e-mail of each. Both get the card by e-mail (one e-mail when the
+ *   addresses are the same: the recipient's version);
+ * - `kind` « service »: one massage of one duration (`serviceId`, a row of
+ *   the catalogue); « amount »: a value in whole cents;
+ * - `serialNumber` is typed by the admin, unique regardless of case
+ *   (409 GIFT_CARD_SERIAL_TAKEN);
+ * - `issuedOn` / `validUntil` are studio dates; validity by default
+ *   6 calendar months (the last day of the month when that day does not
+ *   exist: 31 August → 28/29 February). The admin may change it.
+ *
+ * The checks below are hints; the server decides.
+ * Pure, relative imports only — tested with `node --test`.
+ */
+
+import { frenchT, msg } from '../../i18n/translate.js';
+
+import { bookingErrorMessage } from '../booking/labels.js';
+import { eurosToCents } from './sales.js';
+
+export const ISSUED_PATH = '/api/admin/gift-cards';
+export const ISSUED_ROUTE = `${ISSUED_PATH}/{giftCardId}`;
+export const issuedPath = (id) => `${ISSUED_PATH}/${encodeURIComponent(id)}`;
+export const RESEND_ROUTE = `${ISSUED_ROUTE}/resend`;
+export const resendPath = (id) => `${issuedPath(id)}/resend`;
+export const ISSUED_PAGE_SIZE = 10;
+export const issuedListPath = (page) =>
+  `${ISSUED_PATH}?page=${page}&pageSize=${ISSUED_PAGE_SIZE}`;
+
+/** Default validity (owner, 2026-12-02). */
+export const DEFAULT_VALIDITY_MONTHS = 6;
+export const SERIAL_MAX = 40;
+export const NAME_MAX = 80;
+export const MAX_AMOUNT_CENTS = 10_000_000;
+
+const SERIAL_PATTERN = /^[\p{L}\p{N}/ -]+$/u;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** "2026-08-31" + 6 → "2027-02-28": same day, or the month's last day. */
+export function addMonthsClamped(date, months) {
+  const [y, m, d] = String(date).split('-').map(Number);
+  if (!y || !m || !d) return '';
+  const index = y * 12 + (m - 1) + months;
+  const year = Math.floor(index / 12);
+  const month = index - year * 12 + 1;
+  const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const pad = (value, size = 2) => String(value).padStart(size, '0');
+  return `${pad(year, 4)}-${pad(month)}-${pad(Math.min(d, lastDay))}`;
+}
+
+const person = () => ({ firstName: '', lastName: '', email: '' });
+
+/**
+ * Empty form: today, valid 6 months. `validUntilEdited` keeps the admin's
+ * own end date when the issue date changes.
+ */
+export function newIssueForm(today) {
+  return {
+    sender: person(),
+    recipient: person(),
+    kind: 'service',
+    prestationKey: '',
+    serviceId: '',
+    amount: '',
+    serialNumber: '',
+    issuedOn: today,
+    validUntil: addMonthsClamped(today, DEFAULT_VALIDITY_MONTHS),
+    validUntilEdited: false,
+  };
+}
+
+/** New issue date; the end date follows it unless the admin changed it. */
+export function withIssuedOn(form, issuedOn) {
+  return {
+    ...form,
+    issuedOn,
+    validUntil: form.validUntilEdited
+      ? form.validUntil
+      : addMonthsClamped(issuedOn, DEFAULT_VALIDITY_MONTHS),
+  };
+}
+
+/**
+ * Another massage: its single duration is chosen at once, otherwise the
+ * admin picks one (the previous one is kept only if it belongs to it).
+ */
+export function withPrestation(form, prestation) {
+  const variants = prestation?.variants ?? [];
+  const keep = variants.some((service) => service.id === form.serviceId);
+  return {
+    ...form,
+    prestationKey: prestation?.key ?? '',
+    serviceId: keep
+      ? form.serviceId
+      : variants.length === 1
+        ? variants[0].id
+        : '',
+  };
+}
+
+const clean = (value) => String(value ?? '').trim();
+
+const NAME_FIELDS = ['firstName', 'lastName', 'email'];
+
+/**
+ * Errors by field path ("sender.email", "serviceId", …) — the form's own
+ * checks, in the admin language. `services`: the catalogue rows.
+ */
+export function validateIssueForm(form, services, t = frenchT) {
+  const errors = {};
+  for (const who of ['sender', 'recipient']) {
+    for (const field of NAME_FIELDS) {
+      const value = clean(form[who][field]);
+      const key = `${who}.${field}`;
+      if (!value) {
+        errors[key] =
+          field === 'email'
+            ? t('Indiquez l’e-mail.')
+            : field === 'firstName'
+              ? t('Indiquez le prénom.')
+              : t('Indiquez le nom.');
+      } else if (field === 'email' && !EMAIL_PATTERN.test(value)) {
+        errors[key] = t('Cette adresse e-mail n’est pas valide.');
+      } else if (field !== 'email' && value.length > NAME_MAX) {
+        errors[key] = t('{max} caractères au maximum.', { max: NAME_MAX });
+      }
+    }
+  }
+  if (form.kind === 'service') {
+    if (!form.prestationKey) errors.prestationKey = t('Choisissez le massage.');
+    else if (!services?.some((service) => service.id === form.serviceId))
+      errors.serviceId = t('Choisissez la durée.');
+  } else {
+    const cents = eurosToCents(form.amount);
+    if (!clean(form.amount)) errors.amount = t('Indiquez le montant.');
+    else if (cents === null || cents <= 0 || cents > MAX_AMOUNT_CENTS)
+      errors.amount = t('Montant refusé : un nombre supérieur à 0, en euros.');
+  }
+  const serial = clean(form.serialNumber);
+  if (!serial) errors.serialNumber = t('Indiquez le numéro de la carte.');
+  else if (serial.length > SERIAL_MAX)
+    errors.serialNumber = t('{max} caractères au maximum.', {
+      max: SERIAL_MAX,
+    });
+  else if (!SERIAL_PATTERN.test(serial))
+    errors.serialNumber = t(
+      'Lettres, chiffres, « - », « / » et espaces uniquement.'
+    );
+  if (!form.issuedOn) errors.issuedOn = t('Choisissez la date d’émission.');
+  if (!form.validUntil) errors.validUntil = t('Choisissez la date de fin.');
+  else if (form.issuedOn && form.validUntil < form.issuedOn)
+    errors.validUntil = t('La fin ne peut pas précéder la date d’émission.');
+  return errors;
+}
+
+export const hasIssueErrors = (errors) => Object.keys(errors).length > 0;
+
+const personBody = (value) => ({
+  firstName: clean(value.firstName),
+  lastName: clean(value.lastName),
+  email: clean(value.email).toLowerCase(),
+});
+
+/** POST /api/admin/gift-cards body. */
+export function issueBody(form) {
+  return {
+    kind: form.kind,
+    ...(form.kind === 'service'
+      ? { serviceId: form.serviceId }
+      : { amountCents: eurosToCents(form.amount) }),
+    serialNumber: clean(form.serialNumber),
+    sender: personBody(form.sender),
+    recipient: personBody(form.recipient),
+    issuedOn: form.issuedOn,
+    validUntil: form.validUntil,
+  };
+}
+
+/** Both e-mails are the same: one e-mail only (the recipient's). */
+export const sameAddress = (form) =>
+  clean(form.sender.email).toLowerCase() !== '' &&
+  clean(form.sender.email).toLowerCase() ===
+    clean(form.recipient.email).toLowerCase();
+
+/* --- Server errors ---------------------------------------------------------- */
+
+const FIELD_MESSAGES = {
+  serialNumber: msg(
+    'Numéro refusé : lettres, chiffres, « - », « / » et espaces.'
+  ),
+  serviceId: msg('Cette prestation n’est plus proposée.'),
+  amountCents: msg('Montant refusé : un nombre supérieur à 0, en euros.'),
+  issuedOn: msg('Date d’émission refusée.'),
+  validUntil: msg('Date de fin refusée : pas avant la date d’émission.'),
+  firstName: msg('Prénom refusé : une ligne, 80 caractères au maximum.'),
+  lastName: msg('Nom refusé : une ligne, 80 caractères au maximum.'),
+  email: msg('Cette adresse e-mail n’est pas valide.'),
+};
+
+/** Field errors of a refused POST, by the same paths as the form's. */
+export function issueErrorsFrom(error, t = frenchT) {
+  const errors = {};
+  if (error?.code === 'VALIDATION_FAILED') {
+    for (const entry of error.details?.errors ?? []) {
+      const field = [].concat(entry?.field ?? []).map(String);
+      const last = field[field.length - 1];
+      const key =
+        field[0] === 'sender' || field[0] === 'recipient'
+          ? `${field[0]}.${last}`
+          : field[0] === 'amountCents'
+            ? 'amount'
+            : field[0];
+      if (FIELD_MESSAGES[last]) errors[key] = t(FIELD_MESSAGES[last]);
+    }
+  }
+  if (error?.code === 'GIFT_CARD_SERIAL_TAKEN')
+    errors.serialNumber = t('Ce numéro est déjà utilisé par une autre carte.');
+  if (error?.code === 'SERVICE_NOT_FOUND')
+    errors.serviceId = t(FIELD_MESSAGES.serviceId);
+  return errors;
+}
+
+/** Message of a failed gift card request (admin language). */
+export function issueErrorMessage(error, t = frenchT) {
+  switch (error?.code) {
+    case 'GIFT_CARD_SERIAL_TAKEN':
+      return t(
+        'Ce numéro de carte existe déjà. Rien n’a été envoyé : choisissez un autre numéro.'
+      );
+    case 'SERVICE_NOT_FOUND':
+      return t(
+        'Cette prestation n’est plus proposée. Rien n’a été envoyé : choisissez-en une autre.'
+      );
+    case 'GIFT_CARD_NOT_FOUND':
+      return t('Cette carte n’existe plus. La liste est mise à jour.');
+    case 'IDEMPOTENCY_KEY_REUSED':
+      return t(
+        'Cette demande a déjà servi. Vérifiez la liste des cartes envoyées, puis recommencez.'
+      );
+    case 'VALIDATION_FAILED':
+      return t(
+        'Certaines informations sont refusées. Vérifiez les champs signalés.'
+      );
+    default:
+      return bookingErrorMessage(error, t);
+  }
+}
+
+/* --- List ------------------------------------------------------------------- */
+
+export const EMAIL_STATUSES = {
+  sent: { label: msg('Envoyé'), tone: 'accent' },
+  pending: { label: msg('En cours d’envoi'), tone: 'muted' },
+  failed: { label: msg('Échec de l’envoi'), tone: 'error' },
+};
+
+/** "Paul Martin"; null when the data was erased (retention). */
+export const fullName = (who) =>
+  who && (who.firstName || who.lastName)
+    ? [who.firstName, who.lastName].filter(Boolean).join(' ')
+    : null;
+
+/**
+ * The e-mails of a card as rows: `{ who, name, email, status }`. A card to
+ * one address has only the recipient's row (`emails.sender` is null).
+ */
+export function emailRows(card) {
+  const rows = [];
+  for (const who of ['sender', 'recipient']) {
+    const email = card?.emails?.[who] ?? null;
+    if (!email && who === 'sender') continue;
+    rows.push({
+      who,
+      name: fullName(card?.[who]),
+      email: card?.[who]?.email ?? null,
+      status: email?.status ?? null,
+    });
+  }
+  return rows;
+}
+
+/** A card whose e-mail failed: shown first in its row. */
+export const hasFailedEmail = (card) =>
+  emailRows(card).some((row) => row.status === 'failed');

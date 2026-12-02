@@ -1,0 +1,175 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+import {
+  addMonthsClamped,
+  emailRows,
+  hasIssueErrors,
+  issueBody,
+  issueErrorsFrom,
+  newIssueForm,
+  sameAddress,
+  validateIssueForm,
+  withIssuedOn,
+  withPrestation,
+} from '../../src/lib/admin/issuedCards.js';
+
+const services = [
+  { id: 'tuina-60', name: 'Massage Tuina', durationMinutes: 60 },
+  { id: 'tuina-90', name: 'Massage Tuina', durationMinutes: 90 },
+  { id: 'endo-45', name: 'Endosphères', durationMinutes: 45 },
+];
+const tuina = { key: 'tuina', variants: services.slice(0, 2) };
+const endo = { key: 'endo', variants: [services[2]] };
+
+const filled = (fields = {}) => ({
+  ...newIssueForm('2026-12-02'),
+  sender: {
+    firstName: ' Marie ',
+    lastName: 'Dupont',
+    email: 'Marie@Example.fr ',
+  },
+  recipient: {
+    firstName: 'Paul',
+    lastName: 'Martin',
+    email: 'paul@example.fr',
+  },
+  prestationKey: 'tuina',
+  serviceId: 'tuina-60',
+  serialNumber: ' CC-2026-0004 ',
+  ...fields,
+});
+
+test('validity: 6 calendar months, clamped to the end of the month', () => {
+  assert.equal(addMonthsClamped('2026-12-02', 6), '2027-06-02');
+  assert.equal(addMonthsClamped('2026-08-31', 6), '2027-02-28');
+  assert.equal(addMonthsClamped('2027-08-31', 6), '2028-02-29');
+  assert.equal(addMonthsClamped('2026-10-15', 6), '2027-04-15');
+  assert.equal(newIssueForm('2026-12-02').validUntil, '2027-06-02');
+});
+
+test('the end date follows the issue date until the admin changes it', () => {
+  const form = withIssuedOn(newIssueForm('2026-12-02'), '2026-12-10');
+  assert.equal(form.validUntil, '2027-06-10');
+  const edited = { ...form, validUntil: '2027-01-31', validUntilEdited: true };
+  assert.equal(withIssuedOn(edited, '2026-12-20').validUntil, '2027-01-31');
+});
+
+test('a massage with one duration is chosen at once', () => {
+  const form = newIssueForm('2026-12-02');
+  assert.equal(withPrestation(form, endo).serviceId, 'endo-45');
+  assert.equal(withPrestation(form, tuina).serviceId, '');
+  const chosen = { ...form, serviceId: 'tuina-90' };
+  assert.equal(withPrestation(chosen, tuina).serviceId, 'tuina-90');
+  assert.equal(withPrestation(chosen, endo).serviceId, 'endo-45');
+});
+
+test('a filled form is valid; the body is trimmed, e-mails in lower case', () => {
+  const form = filled();
+  assert.equal(hasIssueErrors(validateIssueForm(form, services)), false);
+  assert.deepEqual(issueBody(form), {
+    kind: 'service',
+    serviceId: 'tuina-60',
+    serialNumber: 'CC-2026-0004',
+    sender: {
+      firstName: 'Marie',
+      lastName: 'Dupont',
+      email: 'marie@example.fr',
+    },
+    recipient: {
+      firstName: 'Paul',
+      lastName: 'Martin',
+      email: 'paul@example.fr',
+    },
+    issuedOn: '2026-12-02',
+    validUntil: '2027-06-02',
+  });
+});
+
+test('amount card: euros with a comma or a dot', () => {
+  const form = filled({ kind: 'amount', amount: '120,50' });
+  assert.equal(hasIssueErrors(validateIssueForm(form, services)), false);
+  const body = issueBody(form);
+  assert.equal(body.amountCents, 12050);
+  assert.equal('serviceId' in body, false);
+  assert.ok(validateIssueForm({ ...form, amount: '0' }, services).amount);
+  assert.ok(validateIssueForm({ ...form, amount: 'abc' }, services).amount);
+});
+
+test('missing and wrong fields are reported by path', () => {
+  const form = filled({
+    sender: { firstName: '', lastName: 'Dupont', email: 'nope' },
+    serviceId: '',
+    serialNumber: 'CC#1',
+    validUntil: '2026-11-30',
+  });
+  const errors = validateIssueForm(form, services);
+  assert.deepEqual(Object.keys(errors).sort(), [
+    'sender.email',
+    'sender.firstName',
+    'serialNumber',
+    'serviceId',
+    'validUntil',
+  ]);
+  assert.ok(
+    validateIssueForm(filled({ prestationKey: '', serviceId: '' }), services)
+      .prestationKey
+  );
+});
+
+test('server errors land on their fields', () => {
+  const errors = issueErrorsFrom({
+    code: 'VALIDATION_FAILED',
+    details: {
+      errors: [
+        { field: ['recipient', 'email'], message: 'must be an email address' },
+        { field: ['amountCents'], message: 'is too large' },
+      ],
+    },
+  });
+  assert.deepEqual(Object.keys(errors).sort(), ['amount', 'recipient.email']);
+  assert.ok(issueErrorsFrom({ code: 'GIFT_CARD_SERIAL_TAKEN' }).serialNumber);
+  assert.ok(issueErrorsFrom({ code: 'SERVICE_NOT_FOUND' }).serviceId);
+});
+
+test('same address for both: one e-mail', () => {
+  assert.equal(sameAddress(filled()), false);
+  assert.equal(
+    sameAddress(
+      filled({
+        recipient: {
+          firstName: 'P',
+          lastName: 'M',
+          email: ' MARIE@example.fr',
+        },
+      })
+    ),
+    true
+  );
+});
+
+test('e-mail rows of a card: the sender row only when it was sent', () => {
+  const card = {
+    sender: { firstName: 'Marie', lastName: 'Dupont', email: 'm@x.fr' },
+    recipient: { firstName: 'Paul', lastName: 'Martin', email: 'p@x.fr' },
+    emails: {
+      sender: { status: 'sent', reason: null, requestedAt: 'x' },
+      recipient: { status: 'failed', reason: 'bounced', requestedAt: 'x' },
+    },
+  };
+  assert.deepEqual(
+    emailRows(card).map((row) => [row.who, row.name, row.status]),
+    [
+      ['sender', 'Marie Dupont', 'sent'],
+      ['recipient', 'Paul Martin', 'failed'],
+    ]
+  );
+  const one = {
+    ...card,
+    emails: { sender: null, recipient: card.emails.recipient },
+  };
+  assert.deepEqual(
+    emailRows(one).map((row) => row.who),
+    ['recipient']
+  );
+});

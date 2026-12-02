@@ -506,6 +506,117 @@ const messages = {
   'Aucune offre programmée.': 'Запланованих акцій немає.',
   'Aucune offre terminée.': 'Завершених акцій немає.',
   '{shown} sur {total} offres affichées.': 'Показано {shown} з {total} акцій.',
+  'Envoyer une carte cadeau — administration':
+    'Надіслати подарункову карту — адміністрування',
+  Prénom: "Ім'я",
+  Nom: 'Прізвище',
+  'Un massage': 'Масаж',
+  'Une prestation précise, avec sa durée.': 'Конкретна послуга з тривалістю.',
+  'Un montant': 'Сума',
+  'Une valeur en euros, pour le soin de son choix.':
+    'Сума в євро на будь-яку послугу на вибір.',
+  'Type de carte': 'Тип карти',
+  Massage: 'Масаж',
+  'Choisir un massage…': 'Оберіть масаж…',
+  'Nouvelle carte cadeau': 'Нова подарункова карта',
+  'La carte est vendue au cabinet. Indiquez qui l’offre et à qui : chacun la reçoit par e-mail, avec son numéro et sa date de validité.':
+    'Карту продають у кабінеті. Вкажіть, хто дарує і кому: кожен отримає її на e-mail з номером і строком дії.',
+  '1. De la part de': '1. Від кого',
+  'La personne qui offre la carte.': 'Людина, яка дарує карту.',
+  '2. Pour': '2. Кому',
+  'La personne qui profitera du soin.': 'Людина, яка прийде на масаж.',
+  'Les deux adresses sont identiques : un seul e-mail sera envoyé, celui du bénéficiaire.':
+    'Обидві адреси однакові: надійде один лист — той, що для отримувача.',
+  '3. Contenu de la carte': '3. Що на карті',
+  '4. Numéro et validité': '4. Номер і строк дії',
+  'N° de la carte': '№ карти',
+  'Le numéro inscrit sur la carte. Il ne peut servir qu’une fois.':
+    'Номер, указаний на карті. Його можна використати лише один раз.',
+  'Date d’émission': 'Дата видачі',
+  'Valable jusqu’au (inclus)': 'Дійсна до (включно)',
+  'Par défaut, la carte est valable {n} mois.':
+    'За замовчуванням карта дійсна {n} місяців.',
+  'Vous pourrez relire la carte avant l’envoi.':
+    'Перед надсиланням ви зможете перевірити карту.',
+  'Vérifier et envoyer': 'Перевірити й надіслати',
+  'Envoyer la carte cadeau ?': 'Надіслати подарункову карту?',
+  'Oui, envoyer': 'Так, надіслати',
+  'N°': '№',
+  De: 'Від',
+  Pour: 'Кому',
+  Validité: 'Строк дії',
+  'du {start} au {end}': 'з {start} до {end}',
+  'Un e-mail sera envoyé au bénéficiaire.': 'Лист буде надіслано отримувачу.',
+  'Deux e-mails seront envoyés : à {sender} et à {recipient}.':
+    'Буде надіслано два листи: {sender} і {recipient}.',
+  'données effacées': 'дані видалено',
+  'N° {serial}': '№ {serial}',
+  'E-mail non envoyé': 'Лист не надіслано',
+  '{sender} → {recipient} · émise le {date}':
+    '{sender} → {recipient} · видано {date}',
+  'Valable jusqu’au {date} inclus.': 'Дійсна до {date} включно.',
+  'À l’acheteur': 'Покупцю',
+  'Au bénéficiaire': 'Отримувачу',
+  'Aux deux': 'Обом',
+  'À l’acheteur : {name}': 'Покупцю: {name}',
+  'Au bénéficiaire : {name}': 'Отримувачу: {name}',
+  'Renvoyer la carte n° {serial} ?': 'Надіслати карту № {serial} ще раз?',
+  'Oui, renvoyer': 'Так, надіслати ще раз',
+  'À qui renvoyer l’e-mail ?': 'Кому надіслати лист ще раз?',
+  'L’e-mail de la carte sera renvoyé à {email}.':
+    'Лист з картою буде надіслано ще раз на {email}.',
+  'Chargement des cartes…': 'Завантаження карт…',
+  'Aucune carte envoyée pour le moment.': 'Надісланих карт поки немає.',
+  'Cartes envoyées ({n})': 'Надіслані карти ({n})',
+  'Cartes envoyées': 'Надіслані карти',
+  'E-mail renvoyé': 'Лист надіслано ще раз',
+  'Carte cadeau envoyée': 'Подарункову карту надіслано',
+  'L’e-mail de la carte part dans quelques instants.':
+    'Лист з картою буде надіслано за кілька хвилин.',
+  'La carte n° {serial} ({gift}) part par e-mail à {sender} et à {recipient}.':
+    'Карту № {serial} ({gift}) надсилаємо листом: {sender} і {recipient}.',
+  'La carte n° {serial} ({gift}) part par e-mail à {recipient}.':
+    'Карту № {serial} ({gift}) надсилаємо листом: {recipient}.',
+  'Envoyer une carte': 'Надіслати карту',
+  'Demandes du site': 'Заявки з сайту',
+  'Indiquez l’e-mail.': 'Вкажіть e-mail.',
+  'Indiquez le prénom.': "Вкажіть ім'я.",
+  'Indiquez le nom.': 'Вкажіть прізвище.',
+  'Cette adresse e-mail n’est pas valide.': 'Неправильна адреса e-mail.',
+  '{max} caractères au maximum.': 'Не більше {max} символів.',
+  'Choisissez le massage.': 'Оберіть масаж.',
+  'Choisissez la durée.': 'Оберіть тривалість.',
+  'Indiquez le montant.': 'Вкажіть суму.',
+  'Montant refusé : un nombre supérieur à 0, en euros.':
+    'Сума не підходить: число більше 0, у євро.',
+  'Indiquez le numéro de la carte.': 'Вкажіть номер карти.',
+  'Lettres, chiffres, « - », « / » et espaces uniquement.':
+    'Лише літери, цифри, «-», «/» і пробіли.',
+  'Choisissez la date d’émission.': 'Оберіть дату видачі.',
+  'La fin ne peut pas précéder la date d’émission.':
+    'Кінець не може бути раніше за дату видачі.',
+  'Numéro refusé : lettres, chiffres, « - », « / » et espaces.':
+    'Номер не підходить: лише літери, цифри, «-», «/» і пробіли.',
+  'Date d’émission refusée.': 'Дата видачі не підходить.',
+  'Date de fin refusée : pas avant la date d’émission.':
+    'Дата кінця не підходить: не раніше за дату видачі.',
+  'Prénom refusé : une ligne, 80 caractères au maximum.':
+    "Ім'я не підходить: один рядок, не більше 80 символів.",
+  'Nom refusé : une ligne, 80 caractères au maximum.':
+    'Прізвище не підходить: один рядок, не більше 80 символів.',
+  'Ce numéro est déjà utilisé par une autre carte.':
+    'Цей номер уже має інша карта.',
+  'Ce numéro de carte existe déjà. Rien n’a été envoyé : choisissez un autre numéro.':
+    'Карта з таким номером уже є. Нічого не надіслано: вкажіть інший номер.',
+  'Cette prestation n’est plus proposée. Rien n’a été envoyé : choisissez-en une autre.':
+    'Цієї послуги більше немає. Нічого не надіслано: оберіть іншу.',
+  'Cette carte n’existe plus. La liste est mise à jour.':
+    'Цієї карти більше немає. Список оновлено.',
+  'Cette demande a déjà servi. Vérifiez la liste des cartes envoyées, puis recommencez.':
+    'Цей запит уже використано. Перевірте список надісланих карт і спробуйте ще раз.',
+  Envoyé: 'Надіслано',
+  'En cours d’envoi': 'Надсилається',
+  'Échec de l’envoi': 'Не вдалося надіслати',
 };
 
 export default messages;
