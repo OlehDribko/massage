@@ -13,7 +13,7 @@ const POINTS = [
     'Au choix : un montant libre, utilisable sur l’ensemble des soins, ou un soin précis à offrir.'
   ),
   msg(
-    'Valable 1 an à compter de la date d’achat, envoyée par email prête à offrir.'
+    'Valable 6 mois à compter de la date d’achat, envoyée par email prête à offrir.'
   ),
 ];
 

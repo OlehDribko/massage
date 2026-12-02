@@ -380,8 +380,8 @@ const messages = {
     'Идеальный подарок для тех, кто ищет расслабление, восстановление или время только для себя.',
   'Au choix : un montant libre, utilisable sur l’ensemble des soins, ou un soin précis à offrir.':
     'На выбор: произвольная сумма на любые процедуры или конкретная процедура в подарок.',
-  'Valable 1 an à compter de la date d’achat, envoyée par email prête à offrir.':
-    'Действует 1 год с даты покупки, отправляется на e-mail готовым к вручению.',
+  'Valable 6 mois à compter de la date d’achat, envoyée par email prête à offrir.':
+    'Действует 6 месяцев с даты покупки, отправляется на e-mail готовым к вручению.',
   'Carte cadeau : massage dans une ambiance aux bougies':
     'Подарочный сертификат: массаж при свечах',
   'Offrez un moment de bien-être': 'Подарите момент заботы',

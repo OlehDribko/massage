@@ -380,8 +380,8 @@ const messages = {
     'Ideal for anyone looking for relaxation, recovery or a moment just for themselves.',
   'Au choix : un montant libre, utilisable sur l’ensemble des soins, ou un soin précis à offrir.':
     'Your choice: an amount that can be used for any treatment, or a specific treatment.',
-  'Valable 1 an à compter de la date d’achat, envoyée par email prête à offrir.':
-    'Valid for 1 year from the date of purchase, sent by email ready to give.',
+  'Valable 6 mois à compter de la date d’achat, envoyée par email prête à offrir.':
+    'Valid for 6 months from the date of purchase, sent by email ready to give.',
   'Carte cadeau : massage dans une ambiance aux bougies':
     'Gift card: massage by candlelight',
   'Offrez un moment de bien-être': 'Give a moment of well-being',
