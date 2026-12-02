@@ -165,6 +165,43 @@ const adminService = object({
   sales: array(adminSale),
 });
 
+const giftCardPerson = object({
+  firstName: string,
+  lastName: string,
+  email: string,
+});
+const giftCardEmail = nullable(
+  object({
+    status: { type: 'string', enum: ['pending', 'sent', 'failed'] },
+    reason: nullable(string),
+    requestedAt: string,
+  })
+);
+
+/**
+ * components/schemas/GiftCard — a card issued by the admin: a massage of
+ * one duration (`service`, a snapshot) or an amount; the latest e-mail to
+ * each person (`emails.sender` is null when both addresses are the same).
+ * 12 months after `validUntil` the names and e-mails are erased: `sender`
+ * and `recipient` become null, `personalDataErasedAt` is set.
+ */
+const giftCard = object({
+  id: string,
+  serialNumber: string,
+  kind: { type: 'string', enum: ['service', 'amount'] },
+  service: nullable(
+    object({ id: string, name: string, durationMinutes: integer })
+  ),
+  amountCents: nullable(integer),
+  sender: nullable(giftCardPerson),
+  recipient: nullable(giftCardPerson),
+  issuedOn: string,
+  validUntil: string,
+  createdAt: string,
+  personalDataErasedAt: nullable(string),
+  emails: object({ sender: giftCardEmail, recipient: giftCardEmail }),
+});
+
 /**
  * components/schemas/ScheduleDays — the calendar layers of each date.
  * `blocks` is optional here: an API without blocks (staging before the
@@ -238,6 +275,23 @@ export const CONTRACT = {
   adminSaleDeleted: {
     component: 'AdminSaleDeleted',
     schema: object({ id: string, deleted: boolean }),
+  },
+  giftCard: {
+    component: 'GiftCardResult',
+    schema: object({ giftCard }),
+  },
+  giftCardResend: {
+    component: 'GiftCardResendResult',
+    schema: object({ giftCard, changed: boolean }),
+  },
+  giftCards: {
+    component: 'GiftCardList',
+    schema: object({
+      page: integer,
+      pageSize: integer,
+      total: integer,
+      giftCards: array(giftCard),
+    }),
   },
   scheduleBlockDeleted: {
     // Inline in the operation (no named component).

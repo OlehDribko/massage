@@ -37,6 +37,9 @@ export const COMPONENTS = [
   'AdminSaleBatchResult',
   'AdminSaleResult',
   'AdminSaleDeleted',
+  'GiftCardResult',
+  'GiftCardResendResult',
+  'GiftCardList',
   'Error',
 ];
 /** "METHOD path status" of answers whose schema is inline in the path. */
