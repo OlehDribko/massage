@@ -381,8 +381,8 @@ const messages = {
     'Ідеальний подарунок для тих, хто шукає розслаблення, відновлення чи час лише для себе.',
   'Au choix : un montant libre, utilisable sur l’ensemble des soins, ou un soin précis à offrir.':
     'На вибір: довільна сума на будь-які процедури або конкретна процедура в подарунок.',
-  'Valable 1 an à compter de la date d’achat, envoyée par email prête à offrir.':
-    'Дійсний 1 рік з дати покупки, надсилається на e-mail готовим до вручення.',
+  'Valable 6 mois à compter de la date d’achat, envoyée par email prête à offrir.':
+    'Дійсний 6 місяців з дати покупки, надсилається на e-mail готовим до вручення.',
   'Carte cadeau : massage dans une ambiance aux bougies':
     'Подарунковий сертифікат: масаж при свічках',
   'Offrez un moment de bien-être': 'Подаруйте момент турботи',
