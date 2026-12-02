@@ -15,7 +15,7 @@ const BUTTON =
   'rounded-pill font-montserrat inline-flex h-11 flex-1 items-center justify-center border px-5 text-[14px] leading-normal font-medium tracking-[0.05em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 sm:flex-none sm:min-w-[150px]';
 
 /**
- * Cookie banner (no mock-up: in the style of the site). Bottom left on
+ * Cookie banner (no mock-up: in the style of the site). Bottom right on
  * desktop, full width at the bottom on phones; it never covers the whole
  * page and does not block it. Shown until a choice is made, and again from
  * « Gérer les cookies ». With no optional service it only informs (« OK »);
@@ -45,7 +45,7 @@ export default function CookieBanner() {
     <section
       role="region"
       aria-label={t('Cookies')}
-      className="bg-base-white font-montserrat fixed inset-x-0 bottom-0 z-40 border-t border-black/10 p-4 shadow-[0_-8px_32px_rgba(28,25,20,0.12)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-[440px] sm:rounded-2xl sm:border sm:p-6"
+      className="bg-base-white font-montserrat fixed inset-x-0 bottom-0 z-40 border-t border-black/10 p-4 shadow-[0_-8px_32px_rgba(28,25,20,0.12)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-[440px] sm:rounded-2xl sm:border sm:p-6"
     >
       <p className="font-faustina text-secondary-900 text-[22px] leading-[1.2]">
         {t('Cookies')}
