@@ -24,6 +24,7 @@ import {
   emailRows,
   fullName,
   hasFailedEmail,
+  isErased,
   hasIssueErrors,
   issueBody,
   issueErrorMessage,
@@ -619,6 +620,13 @@ function CardRow({ card, open, onToggle, onResend }) {
                 date: formatLocalDate(card.validUntil, { year: true }),
               })}
             </p>
+            {isErased(card) ? (
+              <p className="text-body-sm text-gray-800">
+                {t(
+                  'Noms et e-mails effacés : la durée de conservation est terminée.'
+                )}
+              </p>
+            ) : null}
             <ul className="flex flex-col gap-2">
               {emailRows(card).map((row) => {
                 const status = EMAIL_STATUSES[row.status];

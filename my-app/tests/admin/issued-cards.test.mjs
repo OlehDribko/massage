@@ -4,9 +4,11 @@ import { test } from 'node:test';
 import {
   addMonthsClamped,
   emailRows,
+  hasFailedEmail,
   hasIssueErrors,
   issueBody,
   issueErrorsFrom,
+  isErased,
   newIssueForm,
   sameAddress,
   validateIssueForm,
@@ -171,5 +173,26 @@ test('e-mail rows of a card: the sender row only when it was sent', () => {
   assert.deepEqual(
     emailRows(one).map((row) => row.who),
     ['recipient']
+  );
+});
+
+test('a card with erased names and e-mails', () => {
+  const card = {
+    sender: null,
+    recipient: null,
+    personalDataErasedAt: '2028-06-03T08:00:00.000Z',
+    emails: {
+      sender: { status: 'failed', reason: 'x', requestedAt: 'x' },
+      recipient: { status: 'sent', reason: null, requestedAt: 'x' },
+    },
+  };
+  assert.equal(isErased(card), true);
+  assert.equal(hasFailedEmail(card), false);
+  assert.deepEqual(
+    emailRows(card).map((row) => [row.who, row.name, row.email]),
+    [
+      ['sender', null, null],
+      ['recipient', null, null],
+    ]
   );
 });

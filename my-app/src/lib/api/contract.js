@@ -182,6 +182,8 @@ const giftCardEmail = nullable(
  * components/schemas/GiftCard — a card issued by the admin: a massage of
  * one duration (`service`, a snapshot) or an amount; the latest e-mail to
  * each person (`emails.sender` is null when both addresses are the same).
+ * 12 months after `validUntil` the names and e-mails are erased: `sender`
+ * and `recipient` become null, `personalDataErasedAt` is set.
  */
 const giftCard = object({
   id: string,
@@ -191,11 +193,12 @@ const giftCard = object({
     object({ id: string, name: string, durationMinutes: integer })
   ),
   amountCents: nullable(integer),
-  sender: giftCardPerson,
-  recipient: giftCardPerson,
+  sender: nullable(giftCardPerson),
+  recipient: nullable(giftCardPerson),
   issuedOn: string,
   validUntil: string,
   createdAt: string,
+  personalDataErasedAt: nullable(string),
   emails: object({ sender: giftCardEmail, recipient: giftCardEmail }),
 });
 

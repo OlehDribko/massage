@@ -2,7 +2,7 @@
   "source": {
     "repository": "OlehDribko/Massage-backend",
     "file": "docs/openapi.json",
-    "commit": "1bbaa2435d985b087ba86ee6f1263131cad56f41",
+    "commit": "f09971953af47e8c6585491f09607723606fcc27",
     "apiVersion": "1.0.0"
   },
   "components": {
@@ -1913,38 +1913,52 @@
               "description": "amount cards: integer euro cents; null for service cards"
             },
             "sender": {
-              "type": "object",
-              "properties": {
-                "firstName": {
-                  "type": "string"
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "firstName": {
+                      "type": "string"
+                    },
+                    "lastName": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["firstName", "lastName", "email"],
+                  "additionalProperties": false
                 },
-                "lastName": {
-                  "type": "string"
-                },
-                "email": {
-                  "type": "string"
+                {
+                  "type": "null"
                 }
-              },
-              "required": ["firstName", "lastName", "email"],
-              "additionalProperties": false,
-              "description": "Who gives the card"
+              ],
+              "description": "Who gives the card; null once erased (retention: 12 months after validUntil)"
             },
             "recipient": {
-              "type": "object",
-              "properties": {
-                "firstName": {
-                  "type": "string"
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "firstName": {
+                      "type": "string"
+                    },
+                    "lastName": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["firstName", "lastName", "email"],
+                  "additionalProperties": false
                 },
-                "lastName": {
-                  "type": "string"
-                },
-                "email": {
-                  "type": "string"
+                {
+                  "type": "null"
                 }
-              },
-              "required": ["firstName", "lastName", "email"],
-              "additionalProperties": false,
-              "description": "Who receives it"
+              ],
+              "description": "Who receives it; null once erased (retention)"
             },
             "issuedOn": {
               "type": "string",
@@ -1979,6 +1993,20 @@
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
               "examples": ["2027-03-02T08:00:00.000Z"]
+            },
+            "personalDataErasedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Moment in UTC, ISO 8601 with Z",
+                  "examples": ["2027-03-02T08:00:00.000Z"]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When the names and emails were erased (12 months after validUntil); null while kept. Show as \"données supprimées\""
             },
             "emails": {
               "type": "object",
@@ -2062,6 +2090,7 @@
             "giftCardRequestId",
             "createdByProfileId",
             "createdAt",
+            "personalDataErasedAt",
             "emails"
           ],
           "additionalProperties": false
@@ -2127,38 +2156,52 @@
               "description": "amount cards: integer euro cents; null for service cards"
             },
             "sender": {
-              "type": "object",
-              "properties": {
-                "firstName": {
-                  "type": "string"
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "firstName": {
+                      "type": "string"
+                    },
+                    "lastName": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["firstName", "lastName", "email"],
+                  "additionalProperties": false
                 },
-                "lastName": {
-                  "type": "string"
-                },
-                "email": {
-                  "type": "string"
+                {
+                  "type": "null"
                 }
-              },
-              "required": ["firstName", "lastName", "email"],
-              "additionalProperties": false,
-              "description": "Who gives the card"
+              ],
+              "description": "Who gives the card; null once erased (retention: 12 months after validUntil)"
             },
             "recipient": {
-              "type": "object",
-              "properties": {
-                "firstName": {
-                  "type": "string"
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "firstName": {
+                      "type": "string"
+                    },
+                    "lastName": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["firstName", "lastName", "email"],
+                  "additionalProperties": false
                 },
-                "lastName": {
-                  "type": "string"
-                },
-                "email": {
-                  "type": "string"
+                {
+                  "type": "null"
                 }
-              },
-              "required": ["firstName", "lastName", "email"],
-              "additionalProperties": false,
-              "description": "Who receives it"
+              ],
+              "description": "Who receives it; null once erased (retention)"
             },
             "issuedOn": {
               "type": "string",
@@ -2193,6 +2236,20 @@
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
               "examples": ["2027-03-02T08:00:00.000Z"]
+            },
+            "personalDataErasedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Moment in UTC, ISO 8601 with Z",
+                  "examples": ["2027-03-02T08:00:00.000Z"]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "When the names and emails were erased (12 months after validUntil); null while kept. Show as \"données supprimées\""
             },
             "emails": {
               "type": "object",
@@ -2276,6 +2333,7 @@
             "giftCardRequestId",
             "createdByProfileId",
             "createdAt",
+            "personalDataErasedAt",
             "emails"
           ],
           "additionalProperties": false
@@ -2356,38 +2414,52 @@
                 "description": "amount cards: integer euro cents; null for service cards"
               },
               "sender": {
-                "type": "object",
-                "properties": {
-                  "firstName": {
-                    "type": "string"
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "firstName": {
+                        "type": "string"
+                      },
+                      "lastName": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": ["firstName", "lastName", "email"],
+                    "additionalProperties": false
                   },
-                  "lastName": {
-                    "type": "string"
-                  },
-                  "email": {
-                    "type": "string"
+                  {
+                    "type": "null"
                   }
-                },
-                "required": ["firstName", "lastName", "email"],
-                "additionalProperties": false,
-                "description": "Who gives the card"
+                ],
+                "description": "Who gives the card; null once erased (retention: 12 months after validUntil)"
               },
               "recipient": {
-                "type": "object",
-                "properties": {
-                  "firstName": {
-                    "type": "string"
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "firstName": {
+                        "type": "string"
+                      },
+                      "lastName": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "required": ["firstName", "lastName", "email"],
+                    "additionalProperties": false
                   },
-                  "lastName": {
-                    "type": "string"
-                  },
-                  "email": {
-                    "type": "string"
+                  {
+                    "type": "null"
                   }
-                },
-                "required": ["firstName", "lastName", "email"],
-                "additionalProperties": false,
-                "description": "Who receives it"
+                ],
+                "description": "Who receives it; null once erased (retention)"
               },
               "issuedOn": {
                 "type": "string",
@@ -2422,6 +2494,20 @@
                 "format": "date-time",
                 "description": "Moment in UTC, ISO 8601 with Z",
                 "examples": ["2027-03-02T08:00:00.000Z"]
+              },
+              "personalDataErasedAt": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Moment in UTC, ISO 8601 with Z",
+                    "examples": ["2027-03-02T08:00:00.000Z"]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "When the names and emails were erased (12 months after validUntil); null while kept. Show as \"données supprimées\""
               },
               "emails": {
                 "type": "object",
@@ -2505,6 +2591,7 @@
               "giftCardRequestId",
               "createdByProfileId",
               "createdAt",
+              "personalDataErasedAt",
               "emails"
             ],
             "additionalProperties": false

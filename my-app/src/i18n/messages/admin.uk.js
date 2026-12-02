@@ -617,6 +617,10 @@ const messages = {
   Envoyé: 'Надіслано',
   'En cours d’envoi': 'Надсилається',
   'Échec de l’envoi': 'Не вдалося надіслати',
+  'Noms et e-mails effacés : la durée de conservation est terminée.':
+    'Імена й e-mail видалено: строк зберігання минув.',
+  'Les noms et e-mails de cette carte ont été effacés (fin de la durée de conservation) : elle ne peut plus être renvoyée.':
+    'Імена й e-mail цієї карти видалено (строк зберігання минув): надіслати її ще раз уже не можна.',
 };
 
 export default messages;

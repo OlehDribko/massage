@@ -236,6 +236,10 @@ export function issueErrorMessage(error, t = frenchT) {
       return t(
         'Cette prestation n’est plus proposée. Rien n’a été envoyé : choisissez-en une autre.'
       );
+    case 'GIFT_CARD_DATA_ERASED':
+      return t(
+        'Les noms et e-mails de cette carte ont été effacés (fin de la durée de conservation) : elle ne peut plus être renvoyée.'
+      );
     case 'GIFT_CARD_NOT_FOUND':
       return t('Cette carte n’existe plus. La liste est mise à jour.');
     case 'IDEMPOTENCY_KEY_REUSED':
@@ -284,6 +288,10 @@ export function emailRows(card) {
   return rows;
 }
 
+/** Names and e-mails erased (12 months after the end of validity). */
+export const isErased = (card) =>
+  Boolean(card?.personalDataErasedAt) || (!card?.sender && !card?.recipient);
+
 /** A card whose e-mail failed: shown first in its row. */
 export const hasFailedEmail = (card) =>
-  emailRows(card).some((row) => row.status === 'failed');
+  !isErased(card) && emailRows(card).some((row) => row.status === 'failed');
