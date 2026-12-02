@@ -2,10 +2,12 @@
  * Gift cards issued by the administration (« Envoyer une carte cadeau »).
  * Massage-backend PR #66, docs/gift-card-requests.md:
  *
- * - the card is sold outside the site; the admin types who gives it
- *   (sender) and who receives it (recipient): first name, last name and
- *   e-mail of each. Both get the card by e-mail (one e-mail when the
- *   addresses are the same: the recipient's version);
+ * - the card is sold outside the site; the admin types who receives it
+ *   (recipient: first name, last name and e-mail, all required) and, if
+ *   wanted, who gives it (sender, PR #69: every field optional). The
+ *   recipient gets the card by e-mail; the sender a copy only with an
+ *   e-mail (one e-mail when the addresses are the same). Without the
+ *   sender's name the recipient's e-mail does not mention a giver;
  * - `kind` « service »: one massage of one duration (`serviceId`, a row of
  *   the catalogue); « amount »: a value in whole cents;
  * - `serialNumber` is typed by the admin, unique regardless of case
@@ -117,6 +119,7 @@ export function validateIssueForm(form, services, t = frenchT) {
     for (const field of NAME_FIELDS) {
       const value = clean(form[who][field]);
       const key = `${who}.${field}`;
+      if (!value && who === 'sender') continue;
       if (!value) {
         errors[key] =
           field === 'email'
@@ -166,15 +169,24 @@ const personBody = (value) => ({
   email: clean(value.email).toLowerCase(),
 });
 
-/** POST /api/admin/gift-cards body. */
+/** The sender's filled fields only; null when nothing is typed. */
+function senderBody(value) {
+  const body = Object.fromEntries(
+    Object.entries(personBody(value)).filter(([, text]) => text !== '')
+  );
+  return Object.keys(body).length ? body : null;
+}
+
+/** POST /api/admin/gift-cards body (no `sender` when it is empty). */
 export function issueBody(form) {
+  const sender = senderBody(form.sender);
   return {
     kind: form.kind,
     ...(form.kind === 'service'
       ? { serviceId: form.serviceId }
       : { amountCents: eurosToCents(form.amount) }),
     serialNumber: clean(form.serialNumber),
-    sender: personBody(form.sender),
+    ...(sender ? { sender } : {}),
     recipient: personBody(form.recipient),
     issuedOn: form.issuedOn,
     validUntil: form.validUntil,
@@ -242,6 +254,10 @@ export function issueErrorMessage(error, t = frenchT) {
       );
     case 'GIFT_CARD_NOT_FOUND':
       return t('Cette carte n’existe plus. La liste est mise à jour.');
+    case 'GIFT_CARD_SENDER_EMAIL_MISSING':
+      return t(
+        'Aucun e-mail n’a été indiqué pour l’acheteur : seul le bénéficiaire peut recevoir la carte.'
+      );
     case 'IDEMPOTENCY_KEY_REUSED':
       return t(
         'Cette demande a déjà servi. Vérifiez la liste des cartes envoyées, puis recommencez.'
@@ -263,7 +279,10 @@ export const EMAIL_STATUSES = {
   failed: { label: msg('Échec de l’envoi'), tone: 'error' },
 };
 
-/** "Paul Martin"; null when the data was erased (retention). */
+/**
+ * "Paul Martin" (or the part that was given); null when no name was given
+ * or the data was erased (retention).
+ */
 export const fullName = (who) =>
   who && (who.firstName || who.lastName)
     ? [who.firstName, who.lastName].filter(Boolean).join(' ')
@@ -288,9 +307,26 @@ export function emailRows(card) {
   return rows;
 }
 
-/** Names and e-mails erased (12 months after the end of validity). */
+/**
+ * Names and e-mails erased (12 months after the end of validity). A card
+ * without a sender is not erased: `personalDataErasedAt` tells.
+ */
 export const isErased = (card) =>
-  Boolean(card?.personalDataErasedAt) || (!card?.sender && !card?.recipient);
+  Boolean(card?.personalDataErasedAt) || !card?.recipient;
+
+/**
+ * Who gives the card, for the list: the name, else the e-mail, else null
+ * (no giver given, or erased — see isErased).
+ */
+export const senderLabel = (who) => fullName(who) ?? (who?.email || null);
+
+/** The form's sender as typed: name, else e-mail, else null. */
+export const formSender = (form) =>
+  senderLabel({
+    firstName: clean(form.sender.firstName),
+    lastName: clean(form.sender.lastName),
+    email: clean(form.sender.email),
+  });
 
 /** A card whose e-mail failed: shown first in its row. */
 export const hasFailedEmail = (card) =>

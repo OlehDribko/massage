@@ -170,6 +170,12 @@ const giftCardPerson = object({
   lastName: string,
   email: string,
 });
+/** The giver (PR #69): every field may be null. */
+const giftCardSender = object({
+  firstName: nullable(string),
+  lastName: nullable(string),
+  email: nullable(string),
+});
 const giftCardEmail = nullable(
   object({
     status: { type: 'string', enum: ['pending', 'sent', 'failed'] },
@@ -181,9 +187,10 @@ const giftCardEmail = nullable(
 /**
  * components/schemas/GiftCard — a card issued by the admin: a massage of
  * one duration (`service`, a snapshot) or an amount; the latest e-mail to
- * each person (`emails.sender` is null when both addresses are the same).
- * 12 months after `validUntil` the names and e-mails are erased: `sender`
- * and `recipient` become null, `personalDataErasedAt` is set.
+ * each person (`emails.sender` is null when the sender has no e-mail or the
+ * same one). `sender` is null when no giver was given. 12 months after
+ * `validUntil` the names and e-mails are erased: `sender` and `recipient`
+ * become null, `personalDataErasedAt` is set.
  */
 const giftCard = object({
   id: string,
@@ -193,7 +200,7 @@ const giftCard = object({
     object({ id: string, name: string, durationMinutes: integer })
   ),
   amountCents: nullable(integer),
-  sender: nullable(giftCardPerson),
+  sender: nullable(giftCardSender),
   recipient: nullable(giftCardPerson),
   issuedOn: string,
   validUntil: string,
