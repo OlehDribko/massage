@@ -14,6 +14,8 @@ const messages = {
   'Confirmer votre <accent>inscription</accent>':
     'Подтвердите <accent>подписку</accent>',
   'Page introuvable': 'Страница не найдена',
+  'Une erreur est survenue': 'Произошла ошибка',
+  'La page n’a pas pu s’afficher.': 'Не удалось показать страницу.',
   'Erreur 404': 'Ошибка 404',
   'Cette page est <accent>introuvable</accent>':
     'Эта страница <accent>не найдена</accent>',
@@ -348,6 +350,8 @@ const messages = {
     'Хроническое напряжение в спине и шее',
   'Stress accumulé et sommeil perturbé': 'Накопившийся стресс и нарушенный сон',
   'Manque d’énergie au quotidien': 'Нехватка энергии в повседневной жизни',
+  'Épaule détendue après un massage, à la lumière douce':
+    'Расслабленное плечо после массажа в мягком свете',
   'Pose de ventouses sur le dos pendant une séance':
     'Баночный массаж спины во время сеанса',
   'Ce que vous recevez': 'Что вы получаете',

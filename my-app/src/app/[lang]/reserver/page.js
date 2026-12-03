@@ -8,14 +8,18 @@ import Notice from '@/components/ui/Notice';
 import PillButton from '@/components/ui/PillButton';
 import { catalogSections } from '@/lib/booking/catalog';
 import { CATEGORIES } from '@/content/services';
-import { loadCatalog } from '@/lib/booking/loadCatalog';
+import { keepLastGoodPage, loadCatalog } from '@/lib/booking/loadCatalog';
 import { rich } from '@/i18n/rich';
 import { getT, setRequestLocale } from '@/i18n/server';
 import { pageMetadata } from '@/lib/seo';
 
 // The single booking entry of the site: choose a prestation here, then its
-// duration and a time on /reserver/[serviceId]. Prices come from the
-// API at request time (sales start and end on their own).
+// duration and a time on /reserver/[serviceId]. Static page refreshed in
+// the background every 2 minutes (ISR): prices follow the API (sales start
+// and end on their own); slots and the final price are read live on
+// /reserver/[serviceId] and checked again by the backend at booking.
+export const revalidate = 120;
+
 export async function generateMetadata({ params }) {
   const { lang } = await params;
   const t = getT(lang);
@@ -33,7 +37,9 @@ export default async function ReserverPage({ params }) {
   const { lang } = await params;
   setRequestLocale(lang);
   const t = getT();
-  const { catalog, error } = await loadCatalog({ locale: lang });
+  const result = await loadCatalog({ locale: lang, revalidate });
+  keepLastGoodPage(result);
+  const { catalog, error } = result;
 
   return (
     <>
@@ -111,7 +117,8 @@ export default async function ReserverPage({ params }) {
             </Notice>
           ) : (
             // The chosen category is read from the URL: every section is the
-            // fallback while the search params are not known (static render).
+            // fallback while the search params are not known (static render:
+            // the HTML holds this full list once, the browser then filters).
             <Suspense
               fallback={
                 <CatalogSections

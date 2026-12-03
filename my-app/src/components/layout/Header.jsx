@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Link, useT } from '@/i18n/client';
+import { SITE } from '@/config/site';
 import { isAdminPath, splitLocale } from '@/i18n/config';
 import { msg } from '@/i18n/translate';
 
@@ -87,7 +88,7 @@ export default function Header({ variant = 'overlay', account: sample }) {
         >
           <MaskIcon
             src="/massage.svg"
-            label="Massage by Stefania Ben"
+            label={SITE.name}
             className="aspect-[207/45] h-7 sm:h-[38px] xl:h-[44px]"
           />
         </Link>

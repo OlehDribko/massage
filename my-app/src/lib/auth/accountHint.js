@@ -13,6 +13,17 @@ export const ACCOUNT_HINT_KEY = 'account-hint';
 /** Inline script for <head>: runs before the page is painted. */
 export const ACCOUNT_HINT_SCRIPT = `try{var h=localStorage.getItem('${ACCOUNT_HINT_KEY}');if(h==='member'||h==='guest')document.documentElement.dataset.account=h}catch(e){}`;
 
+/** Last known state ('member' | 'guest' | null), browser only. */
+export function readAccountHint() {
+  if (typeof window === 'undefined') return null;
+  try {
+    const hint = localStorage.getItem(ACCOUNT_HINT_KEY);
+    return hint === 'member' || hint === 'guest' ? hint : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Remember the real state once it is known (browser only). */
 export function rememberAccountHint(status) {
   const hint =

@@ -106,6 +106,8 @@ export function errorKind(error) {
   }
 }
 
+const NO_STORE = { cache: 'no-store' };
+
 /** Default limit for one API call (a slow API must not hang the UI). */
 export const DEFAULT_TIMEOUT_MS = 15_000;
 
@@ -123,7 +125,10 @@ const withoutQuery = (path) => path.split(/[?#]/, 1)[0];
  *   is usable, or `{ path }` of the first bad field (→ INVALID_RESPONSE);
  * - `route` is the path template for diagnostics ("/api/services/{serviceId}");
  * - `timeoutMs` bounds the whole call; the caller's `signal` still cancels
- *   it (that AbortError is passed through, not turned into an ApiError).
+ *   it (that AbortError is passed through, not turned into an ApiError);
+ * - `fetchCache`: cache options of the server fetch. Default `no-store`
+ *   (sessions, slots, bookings are never cached); only the public catalogue
+ *   of the cached pages passes `{ next: { revalidate, tags } }`.
  */
 export async function apiRequest({
   baseUrl,
@@ -137,6 +142,7 @@ export async function apiRequest({
   validate,
   route = withoutQuery(path),
   timeoutMs = DEFAULT_TIMEOUT_MS,
+  fetchCache = NO_STORE,
 }) {
   const meta = { method, route };
 
@@ -162,7 +168,7 @@ export async function apiRequest({
           ...headers,
         },
         body: body === undefined ? undefined : JSON.stringify(body),
-        cache: 'no-store',
+        ...fetchCache,
         signal: combined,
       });
     } catch (error) {

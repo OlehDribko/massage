@@ -15,6 +15,8 @@ const messages = {
   'Confirmer votre <accent>inscription</accent>':
     'Confirm your <accent>subscription</accent>',
   'Page introuvable': 'Page not found',
+  'Une erreur est survenue': 'An error occurred',
+  'La page n’a pas pu s’afficher.': 'The page could not be displayed.',
   'Erreur 404': 'Error 404',
   'Cette page est <accent>introuvable</accent>':
     'This page <accent>can’t be found</accent>',
@@ -349,6 +351,8 @@ const messages = {
   'Tensions chroniques du dos et de la nuque': 'Chronic back and neck tension',
   'Stress accumulé et sommeil perturbé': 'Built-up stress and disturbed sleep',
   'Manque d’énergie au quotidien': 'Lack of energy day to day',
+  'Épaule détendue après un massage, à la lumière douce':
+    'Relaxed shoulder after a massage, in soft light',
   'Pose de ventouses sur le dos pendant une séance':
     'Cupping on the back during a session',
   'Ce que vous recevez': 'What you get',

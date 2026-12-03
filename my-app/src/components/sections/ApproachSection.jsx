@@ -31,7 +31,7 @@ const COLUMNS = [
   },
   {
     image: '/images/approach-shoulder.jpg',
-    imageAlt: '',
+    imageAlt: msg('Épaule détendue après un massage, à la lumière douce'),
     imageFirst: true,
     heading: msg('Résultats'),
     items: [
@@ -96,7 +96,7 @@ export default function ApproachSection({ id }) {
               </div>
               <div className="flex flex-col justify-center gap-5 p-7 text-gray-900 sm:p-10 xl:h-[345px] xl:px-9 xl:py-8">
                 <h3 className="font-faustina text-third-900 text-[1.625rem] leading-tight font-normal">
-                  {column.heading}
+                  {t(column.heading)}
                 </h3>
                 <ul className="font-montserrat text-body flex flex-col gap-3">
                   {column.items.map((item) => (
