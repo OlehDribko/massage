@@ -2,7 +2,7 @@
   "source": {
     "repository": "OlehDribko/Massage-backend",
     "file": "docs/openapi.json",
-    "commit": "f09971953af47e8c6585491f09607723606fcc27",
+    "commit": "4573657bf3d7512098674d86a154574c2665fe0f",
     "apiVersion": "1.0.0"
   },
   "components": {
@@ -19,7 +19,10 @@
         },
         "description": {
           "description": "Client-facing text (French, plain text); null when the service has none",
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "features": {
           "type": "array",
@@ -61,7 +64,9 @@
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             },
             {
               "type": "null"
@@ -87,16 +92,24 @@
                 "type": "string",
                 "format": "date-time",
                 "description": "Start of the period (00:00 Paris of its first date), inclusive",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               },
               "endsAt": {
                 "type": "string",
                 "format": "date-time",
                 "description": "End of the period (24:00 Paris of its last date, or the moment it was ended early), exclusive",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               }
             },
-            "required": ["salePriceCents", "startsAt", "endsAt"],
+            "required": [
+              "salePriceCents",
+              "startsAt",
+              "endsAt"
+            ],
             "additionalProperties": false
           },
           "description": "Active and upcoming seasonal sales (\"Offre de saison\") overlapping the booking horizon, by start. A booking created now for a visit whose start lies in [startsAt, endsAt) gets salePriceCents; use it to show the price of the chosen day"
@@ -121,7 +134,10 @@
           "id": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
           "name": "Massage example",
           "description": "Un massage d’exemple pour illustrer la réponse.",
-          "features": ["Première particularité.", "Seconde particularité."],
+          "features": [
+            "Première particularité.",
+            "Seconde particularité."
+          ],
           "durationMinutes": 60,
           "priceCents": 8500,
           "effectivePriceCents": 6900,
@@ -161,13 +177,17 @@
           "type": "string",
           "format": "date",
           "description": "Local date of the studio (Europe/Paris), YYYY-MM-DD",
-          "examples": ["2027-03-02"]
+          "examples": [
+            "2027-03-02"
+          ]
         },
         "to": {
           "type": "string",
           "format": "date",
           "description": "Local date of the studio (Europe/Paris), YYYY-MM-DD",
-          "examples": ["2027-03-02"]
+          "examples": [
+            "2027-03-02"
+          ]
         },
         "days": {
           "type": "array",
@@ -178,7 +198,9 @@
                 "type": "string",
                 "format": "date",
                 "description": "Local date of the studio (Europe/Paris), YYYY-MM-DD",
-                "examples": ["2027-03-02"]
+                "examples": [
+                  "2027-03-02"
+                ]
               },
               "slots": {
                 "type": "array",
@@ -189,22 +211,32 @@
                       "type": "string",
                       "format": "date-time",
                       "description": "Moment in UTC, ISO 8601 with Z",
-                      "examples": ["2027-03-02T08:00:00.000Z"]
+                      "examples": [
+                        "2027-03-02T08:00:00.000Z"
+                      ]
                     },
                     "endsAt": {
                       "type": "string",
                       "format": "date-time",
                       "description": "Moment in UTC, ISO 8601 with Z",
-                      "examples": ["2027-03-02T08:00:00.000Z"]
+                      "examples": [
+                        "2027-03-02T08:00:00.000Z"
+                      ]
                     }
                   },
-                  "required": ["startsAt", "endsAt"],
+                  "required": [
+                    "startsAt",
+                    "endsAt"
+                  ],
                   "additionalProperties": false
                 },
                 "description": "Free starts of that day, in order"
               }
             },
-            "required": ["date", "slots"],
+            "required": [
+              "date",
+              "slots"
+            ],
             "additionalProperties": false
           }
         }
@@ -231,42 +263,67 @@
             },
             "role": {
               "type": "string",
-              "enum": ["client", "admin"]
+              "enum": [
+                "client",
+                "admin"
+              ]
             },
             "authState": {
               "type": "string",
-              "enum": ["anonymous", "registered"],
+              "enum": [
+                "anonymous",
+                "registered"
+              ],
               "description": "anonymous = Firebase anonymous sign-in (guest)"
             },
             "name": {
-              "type": ["string", "null"]
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "email": {
-              "type": ["string", "null"]
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "emailVerified": {
               "type": "boolean"
             },
             "phone": {
               "description": "E.164",
-              "examples": ["+33612345678"],
-              "type": ["string", "null"]
+              "examples": [
+                "+33612345678"
+              ],
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "signInProvider": {
               "type": "string",
-              "examples": ["password", "google.com", "anonymous"]
+              "examples": [
+                "password",
+                "google.com",
+                "anonymous"
+              ]
             },
             "createdAt": {
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             },
             "updatedAt": {
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             }
           },
           "required": [
@@ -303,7 +360,10 @@
               }
             }
           },
-          "required": ["ready", "blockers"],
+          "required": [
+            "ready",
+            "blockers"
+          ],
           "additionalProperties": false,
           "description": "Informational; booking routes re-check on the server"
         },
@@ -325,7 +385,9 @@
                       "type": "string",
                       "format": "date-time",
                       "description": "Moment in UTC, ISO 8601 with Z",
-                      "examples": ["2027-03-02T08:00:00.000Z"]
+                      "examples": [
+                        "2027-03-02T08:00:00.000Z"
+                      ]
                     },
                     {
                       "type": "null"
@@ -348,7 +410,10 @@
                   ]
                 },
                 "consentTextVersion": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "unsubscribedAt": {
                   "anyOf": [
@@ -356,7 +421,9 @@
                       "type": "string",
                       "format": "date-time",
                       "description": "Moment in UTC, ISO 8601 with Z",
-                      "examples": ["2027-03-02T08:00:00.000Z"]
+                      "examples": [
+                        "2027-03-02T08:00:00.000Z"
+                      ]
                     },
                     {
                       "type": "null"
@@ -405,42 +472,67 @@
             },
             "role": {
               "type": "string",
-              "enum": ["client", "admin"]
+              "enum": [
+                "client",
+                "admin"
+              ]
             },
             "authState": {
               "type": "string",
-              "enum": ["anonymous", "registered"],
+              "enum": [
+                "anonymous",
+                "registered"
+              ],
               "description": "anonymous = Firebase anonymous sign-in (guest)"
             },
             "name": {
-              "type": ["string", "null"]
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "email": {
-              "type": ["string", "null"]
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "emailVerified": {
               "type": "boolean"
             },
             "phone": {
               "description": "E.164",
-              "examples": ["+33612345678"],
-              "type": ["string", "null"]
+              "examples": [
+                "+33612345678"
+              ],
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "signInProvider": {
               "type": "string",
-              "examples": ["password", "google.com", "anonymous"]
+              "examples": [
+                "password",
+                "google.com",
+                "anonymous"
+              ]
             },
             "createdAt": {
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             },
             "updatedAt": {
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             }
           },
           "required": [
@@ -477,7 +569,10 @@
               }
             }
           },
-          "required": ["ready", "blockers"],
+          "required": [
+            "ready",
+            "blockers"
+          ],
           "additionalProperties": false,
           "description": "Informational; booking routes re-check on the server"
         },
@@ -499,7 +594,9 @@
                       "type": "string",
                       "format": "date-time",
                       "description": "Moment in UTC, ISO 8601 with Z",
-                      "examples": ["2027-03-02T08:00:00.000Z"]
+                      "examples": [
+                        "2027-03-02T08:00:00.000Z"
+                      ]
                     },
                     {
                       "type": "null"
@@ -522,7 +619,10 @@
                   ]
                 },
                 "consentTextVersion": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "unsubscribedAt": {
                   "anyOf": [
@@ -530,7 +630,9 @@
                       "type": "string",
                       "format": "date-time",
                       "description": "Moment in UTC, ISO 8601 with Z",
-                      "examples": ["2027-03-02T08:00:00.000Z"]
+                      "examples": [
+                        "2027-03-02T08:00:00.000Z"
+                      ]
                     },
                     {
                       "type": "null"
@@ -579,13 +681,20 @@
             "welcomeEmail": {
               "description": "Only with outcome subscribed: whether the 'you are subscribed' email was accepted by the provider; the subscription is active either way",
               "type": "string",
-              "enum": ["sent", "not_sent", "unknown"]
+              "enum": [
+                "sent",
+                "not_sent",
+                "unknown"
+              ]
             },
             "currentConsentTextVersion": {
               "type": "string"
             }
           },
-          "required": ["outcome", "currentConsentTextVersion"],
+          "required": [
+            "outcome",
+            "currentConsentTextVersion"
+          ],
           "additionalProperties": false
         }
       },
@@ -606,28 +715,42 @@
         },
         "status": {
           "type": "string",
-          "enum": ["confirmed", "cancelled"]
+          "enum": [
+            "confirmed",
+            "cancelled"
+          ]
         },
         "phase": {
           "type": "string",
-          "enum": ["upcoming", "in_progress", "finished", "cancelled"],
+          "enum": [
+            "upcoming",
+            "in_progress",
+            "finished",
+            "cancelled"
+          ],
           "description": "Derived from the server clock"
         },
         "timeZone": {
           "type": "string",
-          "examples": ["Europe/Paris"]
+          "examples": [
+            "Europe/Paris"
+          ]
         },
         "startsAt": {
           "type": "string",
           "format": "date-time",
           "description": "Moment in UTC, ISO 8601 with Z",
-          "examples": ["2027-03-02T08:00:00.000Z"]
+          "examples": [
+            "2027-03-02T08:00:00.000Z"
+          ]
         },
         "endsAt": {
           "type": "string",
           "format": "date-time",
           "description": "Moment in UTC, ISO 8601 with Z",
-          "examples": ["2027-03-02T08:00:00.000Z"]
+          "examples": [
+            "2027-03-02T08:00:00.000Z"
+          ]
         },
         "service": {
           "type": "object",
@@ -693,19 +816,31 @@
               "properties": {
                 "by": {
                   "type": "string",
-                  "enum": ["client", "admin"]
+                  "enum": [
+                    "client",
+                    "admin"
+                  ]
                 },
                 "at": {
                   "type": "string",
                   "format": "date-time",
                   "description": "Moment in UTC, ISO 8601 with Z",
-                  "examples": ["2027-03-02T08:00:00.000Z"]
+                  "examples": [
+                    "2027-03-02T08:00:00.000Z"
+                  ]
                 },
                 "reason": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
-              "required": ["by", "at", "reason"],
+              "required": [
+                "by",
+                "at",
+                "reason"
+              ],
               "additionalProperties": false
             },
             {
@@ -723,7 +858,10 @@
               "type": "boolean"
             }
           },
-          "required": ["reschedule", "cancel"],
+          "required": [
+            "reschedule",
+            "cancel"
+          ],
           "additionalProperties": false,
           "description": "UI hints only; the server re-checks every request"
         },
@@ -742,10 +880,15 @@
                     "type": "string",
                     "format": "date-time",
                     "description": "Moment in UTC, ISO 8601 with Z",
-                    "examples": ["2027-03-02T08:00:00.000Z"]
+                    "examples": [
+                      "2027-03-02T08:00:00.000Z"
+                    ]
                   }
                 },
-                "required": ["type", "at"],
+                "required": [
+                  "type",
+                  "at"
+                ],
                 "additionalProperties": false
               },
               {
@@ -759,7 +902,9 @@
                     "type": "string",
                     "format": "date-time",
                     "description": "Moment in UTC, ISO 8601 with Z",
-                    "examples": ["2027-03-02T08:00:00.000Z"]
+                    "examples": [
+                      "2027-03-02T08:00:00.000Z"
+                    ]
                   },
                   "from": {
                     "type": "object",
@@ -768,16 +913,23 @@
                         "type": "string",
                         "format": "date-time",
                         "description": "Moment in UTC, ISO 8601 with Z",
-                        "examples": ["2027-03-02T08:00:00.000Z"]
+                        "examples": [
+                          "2027-03-02T08:00:00.000Z"
+                        ]
                       },
                       "endsAt": {
                         "type": "string",
                         "format": "date-time",
                         "description": "Moment in UTC, ISO 8601 with Z",
-                        "examples": ["2027-03-02T08:00:00.000Z"]
+                        "examples": [
+                          "2027-03-02T08:00:00.000Z"
+                        ]
                       }
                     },
-                    "required": ["startsAt", "endsAt"],
+                    "required": [
+                      "startsAt",
+                      "endsAt"
+                    ],
                     "additionalProperties": false
                   },
                   "to": {
@@ -787,20 +939,32 @@
                         "type": "string",
                         "format": "date-time",
                         "description": "Moment in UTC, ISO 8601 with Z",
-                        "examples": ["2027-03-02T08:00:00.000Z"]
+                        "examples": [
+                          "2027-03-02T08:00:00.000Z"
+                        ]
                       },
                       "endsAt": {
                         "type": "string",
                         "format": "date-time",
                         "description": "Moment in UTC, ISO 8601 with Z",
-                        "examples": ["2027-03-02T08:00:00.000Z"]
+                        "examples": [
+                          "2027-03-02T08:00:00.000Z"
+                        ]
                       }
                     },
-                    "required": ["startsAt", "endsAt"],
+                    "required": [
+                      "startsAt",
+                      "endsAt"
+                    ],
                     "additionalProperties": false
                   }
                 },
-                "required": ["type", "at", "from", "to"],
+                "required": [
+                  "type",
+                  "at",
+                  "from",
+                  "to"
+                ],
                 "additionalProperties": false
               },
               {
@@ -814,14 +978,23 @@
                     "type": "string",
                     "format": "date-time",
                     "description": "Moment in UTC, ISO 8601 with Z",
-                    "examples": ["2027-03-02T08:00:00.000Z"]
+                    "examples": [
+                      "2027-03-02T08:00:00.000Z"
+                    ]
                   },
                   "by": {
                     "type": "string",
-                    "enum": ["client", "admin"]
+                    "enum": [
+                      "client",
+                      "admin"
+                    ]
                   }
                 },
-                "required": ["type", "at", "by"],
+                "required": [
+                  "type",
+                  "at",
+                  "by"
+                ],
                 "additionalProperties": false
               }
             ]
@@ -831,7 +1004,9 @@
           "type": "string",
           "format": "date-time",
           "description": "Moment in UTC, ISO 8601 with Z",
-          "examples": ["2027-03-02T08:00:00.000Z"]
+          "examples": [
+            "2027-03-02T08:00:00.000Z"
+          ]
         },
         "deadlines": {
           "type": "object",
@@ -842,7 +1017,9 @@
                   "type": "string",
                   "format": "date-time",
                   "description": "Moment in UTC, ISO 8601 with Z",
-                  "examples": ["2027-03-02T08:00:00.000Z"]
+                  "examples": [
+                    "2027-03-02T08:00:00.000Z"
+                  ]
                 },
                 {
                   "type": "null"
@@ -856,7 +1033,9 @@
                   "type": "string",
                   "format": "date-time",
                   "description": "Moment in UTC, ISO 8601 with Z",
-                  "examples": ["2027-03-02T08:00:00.000Z"]
+                  "examples": [
+                    "2027-03-02T08:00:00.000Z"
+                  ]
                 },
                 {
                   "type": "null"
@@ -865,7 +1044,10 @@
               "description": "Cancelling is possible while now is strictly before this moment (= startsAt); null when cancelled"
             }
           },
-          "required": ["rescheduleUntil", "cancelUntil"],
+          "required": [
+            "rescheduleUntil",
+            "cancelUntil"
+          ],
           "additionalProperties": false,
           "description": "Time limits of the client's own actions, for display. May lie in the past; allowedActions and the server decide"
         },
@@ -876,7 +1058,11 @@
               "properties": {
                 "event": {
                   "type": "string",
-                  "enum": ["created", "rescheduled", "cancelled"]
+                  "enum": [
+                    "created",
+                    "rescheduled",
+                    "cancelled"
+                  ]
                 },
                 "status": {
                   "type": "string",
@@ -909,7 +1095,11 @@
                   ]
                 }
               },
-              "required": ["event", "status", "reason"],
+              "required": [
+                "event",
+                "status",
+                "reason"
+              ],
               "additionalProperties": false,
               "description": "The client's own email about the latest change of the booking"
             },
@@ -954,7 +1144,9 @@
                 "type": "string",
                 "format": "date",
                 "description": "Local date of the studio (Europe/Paris), YYYY-MM-DD",
-                "examples": ["2027-03-02"]
+                "examples": [
+                  "2027-03-02"
+                ]
               },
               "weekday": {
                 "type": "integer",
@@ -968,7 +1160,10 @@
               },
               "source": {
                 "type": "string",
-                "enum": ["weekly", "exception"],
+                "enum": [
+                  "weekly",
+                  "exception"
+                ],
                 "description": "`weekly`: the weekly rule applies; `exception`: hours set for this date"
               },
               "intervals": {
@@ -979,15 +1174,22 @@
                     "start": {
                       "type": "string",
                       "description": "Local time of the studio, HH:MM (00:00–24:00)",
-                      "examples": ["09:00"]
+                      "examples": [
+                        "09:00"
+                      ]
                     },
                     "end": {
                       "type": "string",
                       "description": "Local time of the studio, HH:MM (00:00–24:00)",
-                      "examples": ["09:00"]
+                      "examples": [
+                        "09:00"
+                      ]
                     }
                   },
-                  "required": ["start", "end"],
+                  "required": [
+                    "start",
+                    "end"
+                  ],
                   "additionalProperties": false
                 },
                 "description": "The date's schedule — also what the date returns to when its closure is removed"
@@ -1001,10 +1203,14 @@
                         "type": "string",
                         "format": "date-time",
                         "description": "Moment in UTC, ISO 8601 with Z",
-                        "examples": ["2027-03-02T08:00:00.000Z"]
+                        "examples": [
+                          "2027-03-02T08:00:00.000Z"
+                        ]
                       }
                     },
-                    "required": ["closedAt"],
+                    "required": [
+                      "closedAt"
+                    ],
                     "additionalProperties": false
                   },
                   {
@@ -1028,21 +1234,31 @@
                         "start": {
                           "type": "string",
                           "description": "Local time of the studio, HH:MM (00:00–24:00)",
-                          "examples": ["09:00"]
+                          "examples": [
+                            "09:00"
+                          ]
                         },
                         "end": {
                           "type": "string",
                           "description": "Local time of the studio, HH:MM (00:00–24:00)",
-                          "examples": ["09:00"]
+                          "examples": [
+                            "09:00"
+                          ]
                         }
                       },
-                      "required": ["start", "end"],
+                      "required": [
+                        "start",
+                        "end"
+                      ],
                       "additionalProperties": false
                     },
                     "description": "Hours open for booking: none while closed, else the schedule"
                   }
                 },
-                "required": ["open", "intervals"],
+                "required": [
+                  "open",
+                  "intervals"
+                ],
                 "additionalProperties": false,
                 "description": "What can be booked now: the working hours. Blocks are not cut out of them: see `blocks`"
               },
@@ -1061,41 +1277,56 @@
                     },
                     "note": {
                       "description": "Optional, admin only (up to 500 characters); null: none",
-                      "type": ["string", "null"]
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "start": {
                       "type": "string",
                       "description": "Local date and time of the studio (Europe/Paris), YYYY-MM-DDTHH:MM, no offset",
-                      "examples": ["2027-03-02T14:00"]
+                      "examples": [
+                        "2027-03-02T14:00"
+                      ]
                     },
                     "end": {
                       "type": "string",
                       "description": "Local end; a block ending at midnight shows the next date at 00:00",
-                      "examples": ["2027-03-02T14:00"]
+                      "examples": [
+                        "2027-03-02T14:00"
+                      ]
                     },
                     "startsAt": {
                       "type": "string",
                       "format": "date-time",
                       "description": "Moment in UTC, ISO 8601 with Z",
-                      "examples": ["2027-03-02T08:00:00.000Z"]
+                      "examples": [
+                        "2027-03-02T08:00:00.000Z"
+                      ]
                     },
                     "endsAt": {
                       "type": "string",
                       "format": "date-time",
                       "description": "Moment in UTC, ISO 8601 with Z",
-                      "examples": ["2027-03-02T08:00:00.000Z"]
+                      "examples": [
+                        "2027-03-02T08:00:00.000Z"
+                      ]
                     },
                     "createdAt": {
                       "type": "string",
                       "format": "date-time",
                       "description": "Moment in UTC, ISO 8601 with Z",
-                      "examples": ["2027-03-02T08:00:00.000Z"]
+                      "examples": [
+                        "2027-03-02T08:00:00.000Z"
+                      ]
                     },
                     "updatedAt": {
                       "type": "string",
                       "format": "date-time",
                       "description": "Moment in UTC, ISO 8601 with Z",
-                      "examples": ["2027-03-02T08:00:00.000Z"]
+                      "examples": [
+                        "2027-03-02T08:00:00.000Z"
+                      ]
                     }
                   },
                   "required": [
@@ -1128,7 +1359,10 @@
           }
         }
       },
-      "required": ["timeZone", "days"],
+      "required": [
+        "timeZone",
+        "days"
+      ],
       "additionalProperties": false
     },
     "ScheduleBlock": {
@@ -1144,41 +1378,56 @@
         },
         "note": {
           "description": "Optional, admin only (up to 500 characters); null: none",
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "start": {
           "type": "string",
           "description": "Local date and time of the studio (Europe/Paris), YYYY-MM-DDTHH:MM, no offset",
-          "examples": ["2027-03-02T14:00"]
+          "examples": [
+            "2027-03-02T14:00"
+          ]
         },
         "end": {
           "type": "string",
           "description": "Local end; a block ending at midnight shows the next date at 00:00",
-          "examples": ["2027-03-02T14:00"]
+          "examples": [
+            "2027-03-02T14:00"
+          ]
         },
         "startsAt": {
           "type": "string",
           "format": "date-time",
           "description": "Moment in UTC, ISO 8601 with Z",
-          "examples": ["2027-03-02T08:00:00.000Z"]
+          "examples": [
+            "2027-03-02T08:00:00.000Z"
+          ]
         },
         "endsAt": {
           "type": "string",
           "format": "date-time",
           "description": "Moment in UTC, ISO 8601 with Z",
-          "examples": ["2027-03-02T08:00:00.000Z"]
+          "examples": [
+            "2027-03-02T08:00:00.000Z"
+          ]
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
           "description": "Moment in UTC, ISO 8601 with Z",
-          "examples": ["2027-03-02T08:00:00.000Z"]
+          "examples": [
+            "2027-03-02T08:00:00.000Z"
+          ]
         },
         "updatedAt": {
           "type": "string",
           "format": "date-time",
           "description": "Moment in UTC, ISO 8601 with Z",
-          "examples": ["2027-03-02T08:00:00.000Z"]
+          "examples": [
+            "2027-03-02T08:00:00.000Z"
+          ]
         }
       },
       "required": [
@@ -1214,41 +1463,56 @@
             },
             "note": {
               "description": "Optional, admin only (up to 500 characters); null: none",
-              "type": ["string", "null"]
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "start": {
               "type": "string",
               "description": "Local date and time of the studio (Europe/Paris), YYYY-MM-DDTHH:MM, no offset",
-              "examples": ["2027-03-02T14:00"]
+              "examples": [
+                "2027-03-02T14:00"
+              ]
             },
             "end": {
               "type": "string",
               "description": "Local end; a block ending at midnight shows the next date at 00:00",
-              "examples": ["2027-03-02T14:00"]
+              "examples": [
+                "2027-03-02T14:00"
+              ]
             },
             "startsAt": {
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             },
             "endsAt": {
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             },
             "createdAt": {
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             },
             "updatedAt": {
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             }
           },
           "required": [
@@ -1265,7 +1529,10 @@
           "additionalProperties": false
         }
       },
-      "required": ["timeZone", "block"],
+      "required": [
+        "timeZone",
+        "block"
+      ],
       "additionalProperties": false
     },
     "ScheduleBlockUpdateResult": {
@@ -1288,41 +1555,56 @@
             },
             "note": {
               "description": "Optional, admin only (up to 500 characters); null: none",
-              "type": ["string", "null"]
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "start": {
               "type": "string",
               "description": "Local date and time of the studio (Europe/Paris), YYYY-MM-DDTHH:MM, no offset",
-              "examples": ["2027-03-02T14:00"]
+              "examples": [
+                "2027-03-02T14:00"
+              ]
             },
             "end": {
               "type": "string",
               "description": "Local end; a block ending at midnight shows the next date at 00:00",
-              "examples": ["2027-03-02T14:00"]
+              "examples": [
+                "2027-03-02T14:00"
+              ]
             },
             "startsAt": {
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             },
             "endsAt": {
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             },
             "createdAt": {
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             },
             "updatedAt": {
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             }
           },
           "required": [
@@ -1343,7 +1625,11 @@
           "description": "false: the block already had these values, nothing was written"
         }
       },
-      "required": ["timeZone", "block", "changed"],
+      "required": [
+        "timeZone",
+        "block",
+        "changed"
+      ],
       "additionalProperties": false
     },
     "ScheduleBlockList": {
@@ -1368,41 +1654,56 @@
               },
               "note": {
                 "description": "Optional, admin only (up to 500 characters); null: none",
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "start": {
                 "type": "string",
                 "description": "Local date and time of the studio (Europe/Paris), YYYY-MM-DDTHH:MM, no offset",
-                "examples": ["2027-03-02T14:00"]
+                "examples": [
+                  "2027-03-02T14:00"
+                ]
               },
               "end": {
                 "type": "string",
                 "description": "Local end; a block ending at midnight shows the next date at 00:00",
-                "examples": ["2027-03-02T14:00"]
+                "examples": [
+                  "2027-03-02T14:00"
+                ]
               },
               "startsAt": {
                 "type": "string",
                 "format": "date-time",
                 "description": "Moment in UTC, ISO 8601 with Z",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               },
               "endsAt": {
                 "type": "string",
                 "format": "date-time",
                 "description": "Moment in UTC, ISO 8601 with Z",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               },
               "createdAt": {
                 "type": "string",
                 "format": "date-time",
                 "description": "Moment in UTC, ISO 8601 with Z",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               },
               "updatedAt": {
                 "type": "string",
                 "format": "date-time",
                 "description": "Moment in UTC, ISO 8601 with Z",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               }
             },
             "required": [
@@ -1421,7 +1722,10 @@
           "description": "By start"
         }
       },
-      "required": ["timeZone", "blocks"],
+      "required": [
+        "timeZone",
+        "blocks"
+      ],
       "additionalProperties": false
     },
     "AdminServiceList": {
@@ -1477,29 +1781,41 @@
                       "type": "string",
                       "format": "date",
                       "description": "First date (Europe/Paris), inclusive: from 00:00; today or later when set",
-                      "examples": ["2027-03-02"]
+                      "examples": [
+                        "2027-03-02"
+                      ]
                     },
                     "endsOn": {
                       "type": "string",
                       "format": "date",
                       "description": "Last date (Europe/Paris), inclusive: until 24:00 (the date of the early end when ended early)",
-                      "examples": ["2027-03-02"]
+                      "examples": [
+                        "2027-03-02"
+                      ]
                     },
                     "startsAt": {
                       "type": "string",
                       "format": "date-time",
                       "description": "Start of the period, inclusive",
-                      "examples": ["2027-03-02T08:00:00.000Z"]
+                      "examples": [
+                        "2027-03-02T08:00:00.000Z"
+                      ]
                     },
                     "endsAt": {
                       "type": "string",
                       "format": "date-time",
                       "description": "End of the period, exclusive (the moment of the early end when ended early)",
-                      "examples": ["2027-03-02T08:00:00.000Z"]
+                      "examples": [
+                        "2027-03-02T08:00:00.000Z"
+                      ]
                     },
                     "status": {
                       "type": "string",
-                      "enum": ["scheduled", "active", "finished"],
+                      "enum": [
+                        "scheduled",
+                        "active",
+                        "finished"
+                      ],
                       "description": "By the server clock: not started, running, over"
                     },
                     "endedEarlyAt": {
@@ -1508,7 +1824,9 @@
                           "type": "string",
                           "format": "date-time",
                           "description": "Moment in UTC, ISO 8601 with Z",
-                          "examples": ["2027-03-02T08:00:00.000Z"]
+                          "examples": [
+                            "2027-03-02T08:00:00.000Z"
+                          ]
                         },
                         {
                           "type": "null"
@@ -1544,13 +1862,17 @@
                       "type": "string",
                       "format": "date-time",
                       "description": "Moment in UTC, ISO 8601 with Z",
-                      "examples": ["2027-03-02T08:00:00.000Z"]
+                      "examples": [
+                        "2027-03-02T08:00:00.000Z"
+                      ]
                     },
                     "updatedAt": {
                       "type": "string",
                       "format": "date-time",
                       "description": "Moment in UTC, ISO 8601 with Z",
-                      "examples": ["2027-03-02T08:00:00.000Z"]
+                      "examples": [
+                        "2027-03-02T08:00:00.000Z"
+                      ]
                     }
                   },
                   "required": [
@@ -1586,7 +1908,10 @@
           "description": "Bookable (not archived) services by name"
         }
       },
-      "required": ["timeZone", "services"],
+      "required": [
+        "timeZone",
+        "services"
+      ],
       "additionalProperties": false
     },
     "AdminSaleBatchResult": {
@@ -1618,29 +1943,41 @@
                 "type": "string",
                 "format": "date",
                 "description": "First date (Europe/Paris), inclusive: from 00:00; today or later when set",
-                "examples": ["2027-03-02"]
+                "examples": [
+                  "2027-03-02"
+                ]
               },
               "endsOn": {
                 "type": "string",
                 "format": "date",
                 "description": "Last date (Europe/Paris), inclusive: until 24:00 (the date of the early end when ended early)",
-                "examples": ["2027-03-02"]
+                "examples": [
+                  "2027-03-02"
+                ]
               },
               "startsAt": {
                 "type": "string",
                 "format": "date-time",
                 "description": "Start of the period, inclusive",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               },
               "endsAt": {
                 "type": "string",
                 "format": "date-time",
                 "description": "End of the period, exclusive (the moment of the early end when ended early)",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               },
               "status": {
                 "type": "string",
-                "enum": ["scheduled", "active", "finished"],
+                "enum": [
+                  "scheduled",
+                  "active",
+                  "finished"
+                ],
                 "description": "By the server clock: not started, running, over"
               },
               "endedEarlyAt": {
@@ -1649,7 +1986,9 @@
                     "type": "string",
                     "format": "date-time",
                     "description": "Moment in UTC, ISO 8601 with Z",
-                    "examples": ["2027-03-02T08:00:00.000Z"]
+                    "examples": [
+                      "2027-03-02T08:00:00.000Z"
+                    ]
                   },
                   {
                     "type": "null"
@@ -1685,13 +2024,17 @@
                 "type": "string",
                 "format": "date-time",
                 "description": "Moment in UTC, ISO 8601 with Z",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               },
               "updatedAt": {
                 "type": "string",
                 "format": "date-time",
                 "description": "Moment in UTC, ISO 8601 with Z",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               }
             },
             "required": [
@@ -1714,7 +2057,10 @@
           "description": "In the order of the items"
         }
       },
-      "required": ["timeZone", "sales"],
+      "required": [
+        "timeZone",
+        "sales"
+      ],
       "additionalProperties": false
     },
     "AdminSaleResult": {
@@ -1744,29 +2090,41 @@
               "type": "string",
               "format": "date",
               "description": "First date (Europe/Paris), inclusive: from 00:00; today or later when set",
-              "examples": ["2027-03-02"]
+              "examples": [
+                "2027-03-02"
+              ]
             },
             "endsOn": {
               "type": "string",
               "format": "date",
               "description": "Last date (Europe/Paris), inclusive: until 24:00 (the date of the early end when ended early)",
-              "examples": ["2027-03-02"]
+              "examples": [
+                "2027-03-02"
+              ]
             },
             "startsAt": {
               "type": "string",
               "format": "date-time",
               "description": "Start of the period, inclusive",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             },
             "endsAt": {
               "type": "string",
               "format": "date-time",
               "description": "End of the period, exclusive (the moment of the early end when ended early)",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             },
             "status": {
               "type": "string",
-              "enum": ["scheduled", "active", "finished"],
+              "enum": [
+                "scheduled",
+                "active",
+                "finished"
+              ],
               "description": "By the server clock: not started, running, over"
             },
             "endedEarlyAt": {
@@ -1775,7 +2133,9 @@
                   "type": "string",
                   "format": "date-time",
                   "description": "Moment in UTC, ISO 8601 with Z",
-                  "examples": ["2027-03-02T08:00:00.000Z"]
+                  "examples": [
+                    "2027-03-02T08:00:00.000Z"
+                  ]
                 },
                 {
                   "type": "null"
@@ -1811,13 +2171,17 @@
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             },
             "updatedAt": {
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             }
           },
           "required": [
@@ -1838,7 +2202,10 @@
           "additionalProperties": false
         }
       },
-      "required": ["timeZone", "sale"],
+      "required": [
+        "timeZone",
+        "sale"
+      ],
       "additionalProperties": false
     },
     "AdminSaleDeleted": {
@@ -1853,7 +2220,10 @@
           "const": true
         }
       },
-      "required": ["id", "deleted"],
+      "required": [
+        "id",
+        "deleted"
+      ],
       "additionalProperties": false
     },
     "GiftCardResult": {
@@ -1872,7 +2242,10 @@
             },
             "kind": {
               "type": "string",
-              "enum": ["service", "amount"]
+              "enum": [
+                "service",
+                "amount"
+              ]
             },
             "service": {
               "anyOf": [
@@ -1890,7 +2263,11 @@
                       "type": "integer"
                     }
                   },
-                  "required": ["id", "name", "durationMinutes"],
+                  "required": [
+                    "id",
+                    "name",
+                    "durationMinutes"
+                  ],
                   "additionalProperties": false
                 },
                 {
@@ -1918,23 +2295,36 @@
                   "type": "object",
                   "properties": {
                     "firstName": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "lastName": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "email": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     }
                   },
-                  "required": ["firstName", "lastName", "email"],
+                  "required": [
+                    "firstName",
+                    "lastName",
+                    "email"
+                  ],
                   "additionalProperties": false
                 },
                 {
                   "type": "null"
                 }
               ],
-              "description": "Who gives the card; null once erased (retention: 12 months after validUntil)"
+              "description": "Who gives the card (optional): null when no giver was given, or once erased (retention: 12 months after validUntil; personalDataErasedAt tells which); any field may be null"
             },
             "recipient": {
               "anyOf": [
@@ -1951,7 +2341,11 @@
                       "type": "string"
                     }
                   },
-                  "required": ["firstName", "lastName", "email"],
+                  "required": [
+                    "firstName",
+                    "lastName",
+                    "email"
+                  ],
                   "additionalProperties": false
                 },
                 {
@@ -1964,13 +2358,17 @@
               "type": "string",
               "format": "date",
               "description": "Local date of the studio (Europe/Paris), YYYY-MM-DD",
-              "examples": ["2027-03-02"]
+              "examples": [
+                "2027-03-02"
+              ]
             },
             "validUntil": {
               "type": "string",
               "format": "date",
               "description": "Local date of the studio (Europe/Paris), YYYY-MM-DD",
-              "examples": ["2027-03-02"]
+              "examples": [
+                "2027-03-02"
+              ]
             },
             "giftCardRequestId": {
               "anyOf": [
@@ -1992,7 +2390,9 @@
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             },
             "personalDataErasedAt": {
               "anyOf": [
@@ -2000,7 +2400,9 @@
                   "type": "string",
                   "format": "date-time",
                   "description": "Moment in UTC, ISO 8601 with Z",
-                  "examples": ["2027-03-02T08:00:00.000Z"]
+                  "examples": [
+                    "2027-03-02T08:00:00.000Z"
+                  ]
                 },
                 {
                   "type": "null"
@@ -2018,28 +2420,41 @@
                       "properties": {
                         "status": {
                           "type": "string",
-                          "enum": ["pending", "sent", "failed"],
+                          "enum": [
+                            "pending",
+                            "sent",
+                            "failed"
+                          ],
                           "description": "pending: queued or retried (also while emails are off on the server); sent: accepted by the provider (not delivered); failed: not sent"
                         },
                         "reason": {
                           "description": "Fixed code when failed (e.g. recipient_not_allowed in a test environment, attempts_exhausted); otherwise null",
-                          "type": ["string", "null"]
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "requestedAt": {
                           "type": "string",
                           "format": "date-time",
                           "description": "When this email was requested (issue or the last resend)",
-                          "examples": ["2027-03-02T08:00:00.000Z"]
+                          "examples": [
+                            "2027-03-02T08:00:00.000Z"
+                          ]
                         }
                       },
-                      "required": ["status", "reason", "requestedAt"],
+                      "required": [
+                        "status",
+                        "reason",
+                        "requestedAt"
+                      ],
                       "additionalProperties": false
                     },
                     {
                       "type": "null"
                     }
                   ],
-                  "description": "The giver's latest email; null when the giver gets none (same address as the receiver)"
+                  "description": "The giver's latest email; null when the giver gets none (no giver's address, or the same as the receiver's)"
                 },
                 "recipient": {
                   "anyOf": [
@@ -2048,21 +2463,34 @@
                       "properties": {
                         "status": {
                           "type": "string",
-                          "enum": ["pending", "sent", "failed"],
+                          "enum": [
+                            "pending",
+                            "sent",
+                            "failed"
+                          ],
                           "description": "pending: queued or retried (also while emails are off on the server); sent: accepted by the provider (not delivered); failed: not sent"
                         },
                         "reason": {
                           "description": "Fixed code when failed (e.g. recipient_not_allowed in a test environment, attempts_exhausted); otherwise null",
-                          "type": ["string", "null"]
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "requestedAt": {
                           "type": "string",
                           "format": "date-time",
                           "description": "When this email was requested (issue or the last resend)",
-                          "examples": ["2027-03-02T08:00:00.000Z"]
+                          "examples": [
+                            "2027-03-02T08:00:00.000Z"
+                          ]
                         }
                       },
-                      "required": ["status", "reason", "requestedAt"],
+                      "required": [
+                        "status",
+                        "reason",
+                        "requestedAt"
+                      ],
                       "additionalProperties": false
                     },
                     {
@@ -2072,7 +2500,10 @@
                   "description": "The receiver's latest email"
                 }
               },
-              "required": ["sender", "recipient"],
+              "required": [
+                "sender",
+                "recipient"
+              ],
               "additionalProperties": false,
               "description": "State of the latest email of each recipient"
             }
@@ -2096,7 +2527,9 @@
           "additionalProperties": false
         }
       },
-      "required": ["giftCard"],
+      "required": [
+        "giftCard"
+      ],
       "additionalProperties": false
     },
     "GiftCardResendResult": {
@@ -2115,7 +2548,10 @@
             },
             "kind": {
               "type": "string",
-              "enum": ["service", "amount"]
+              "enum": [
+                "service",
+                "amount"
+              ]
             },
             "service": {
               "anyOf": [
@@ -2133,7 +2569,11 @@
                       "type": "integer"
                     }
                   },
-                  "required": ["id", "name", "durationMinutes"],
+                  "required": [
+                    "id",
+                    "name",
+                    "durationMinutes"
+                  ],
                   "additionalProperties": false
                 },
                 {
@@ -2161,23 +2601,36 @@
                   "type": "object",
                   "properties": {
                     "firstName": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "lastName": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "email": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     }
                   },
-                  "required": ["firstName", "lastName", "email"],
+                  "required": [
+                    "firstName",
+                    "lastName",
+                    "email"
+                  ],
                   "additionalProperties": false
                 },
                 {
                   "type": "null"
                 }
               ],
-              "description": "Who gives the card; null once erased (retention: 12 months after validUntil)"
+              "description": "Who gives the card (optional): null when no giver was given, or once erased (retention: 12 months after validUntil; personalDataErasedAt tells which); any field may be null"
             },
             "recipient": {
               "anyOf": [
@@ -2194,7 +2647,11 @@
                       "type": "string"
                     }
                   },
-                  "required": ["firstName", "lastName", "email"],
+                  "required": [
+                    "firstName",
+                    "lastName",
+                    "email"
+                  ],
                   "additionalProperties": false
                 },
                 {
@@ -2207,13 +2664,17 @@
               "type": "string",
               "format": "date",
               "description": "Local date of the studio (Europe/Paris), YYYY-MM-DD",
-              "examples": ["2027-03-02"]
+              "examples": [
+                "2027-03-02"
+              ]
             },
             "validUntil": {
               "type": "string",
               "format": "date",
               "description": "Local date of the studio (Europe/Paris), YYYY-MM-DD",
-              "examples": ["2027-03-02"]
+              "examples": [
+                "2027-03-02"
+              ]
             },
             "giftCardRequestId": {
               "anyOf": [
@@ -2235,7 +2696,9 @@
               "type": "string",
               "format": "date-time",
               "description": "Moment in UTC, ISO 8601 with Z",
-              "examples": ["2027-03-02T08:00:00.000Z"]
+              "examples": [
+                "2027-03-02T08:00:00.000Z"
+              ]
             },
             "personalDataErasedAt": {
               "anyOf": [
@@ -2243,7 +2706,9 @@
                   "type": "string",
                   "format": "date-time",
                   "description": "Moment in UTC, ISO 8601 with Z",
-                  "examples": ["2027-03-02T08:00:00.000Z"]
+                  "examples": [
+                    "2027-03-02T08:00:00.000Z"
+                  ]
                 },
                 {
                   "type": "null"
@@ -2261,28 +2726,41 @@
                       "properties": {
                         "status": {
                           "type": "string",
-                          "enum": ["pending", "sent", "failed"],
+                          "enum": [
+                            "pending",
+                            "sent",
+                            "failed"
+                          ],
                           "description": "pending: queued or retried (also while emails are off on the server); sent: accepted by the provider (not delivered); failed: not sent"
                         },
                         "reason": {
                           "description": "Fixed code when failed (e.g. recipient_not_allowed in a test environment, attempts_exhausted); otherwise null",
-                          "type": ["string", "null"]
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "requestedAt": {
                           "type": "string",
                           "format": "date-time",
                           "description": "When this email was requested (issue or the last resend)",
-                          "examples": ["2027-03-02T08:00:00.000Z"]
+                          "examples": [
+                            "2027-03-02T08:00:00.000Z"
+                          ]
                         }
                       },
-                      "required": ["status", "reason", "requestedAt"],
+                      "required": [
+                        "status",
+                        "reason",
+                        "requestedAt"
+                      ],
                       "additionalProperties": false
                     },
                     {
                       "type": "null"
                     }
                   ],
-                  "description": "The giver's latest email; null when the giver gets none (same address as the receiver)"
+                  "description": "The giver's latest email; null when the giver gets none (no giver's address, or the same as the receiver's)"
                 },
                 "recipient": {
                   "anyOf": [
@@ -2291,21 +2769,34 @@
                       "properties": {
                         "status": {
                           "type": "string",
-                          "enum": ["pending", "sent", "failed"],
+                          "enum": [
+                            "pending",
+                            "sent",
+                            "failed"
+                          ],
                           "description": "pending: queued or retried (also while emails are off on the server); sent: accepted by the provider (not delivered); failed: not sent"
                         },
                         "reason": {
                           "description": "Fixed code when failed (e.g. recipient_not_allowed in a test environment, attempts_exhausted); otherwise null",
-                          "type": ["string", "null"]
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "requestedAt": {
                           "type": "string",
                           "format": "date-time",
                           "description": "When this email was requested (issue or the last resend)",
-                          "examples": ["2027-03-02T08:00:00.000Z"]
+                          "examples": [
+                            "2027-03-02T08:00:00.000Z"
+                          ]
                         }
                       },
-                      "required": ["status", "reason", "requestedAt"],
+                      "required": [
+                        "status",
+                        "reason",
+                        "requestedAt"
+                      ],
                       "additionalProperties": false
                     },
                     {
@@ -2315,7 +2806,10 @@
                   "description": "The receiver's latest email"
                 }
               },
-              "required": ["sender", "recipient"],
+              "required": [
+                "sender",
+                "recipient"
+              ],
               "additionalProperties": false,
               "description": "State of the latest email of each recipient"
             }
@@ -2343,7 +2837,10 @@
           "description": "false: a repeat of an earlier request, nothing queued"
         }
       },
-      "required": ["giftCard", "changed"],
+      "required": [
+        "giftCard",
+        "changed"
+      ],
       "additionalProperties": false
     },
     "GiftCardList": {
@@ -2373,7 +2870,10 @@
               },
               "kind": {
                 "type": "string",
-                "enum": ["service", "amount"]
+                "enum": [
+                  "service",
+                  "amount"
+                ]
               },
               "service": {
                 "anyOf": [
@@ -2391,7 +2891,11 @@
                         "type": "integer"
                       }
                     },
-                    "required": ["id", "name", "durationMinutes"],
+                    "required": [
+                      "id",
+                      "name",
+                      "durationMinutes"
+                    ],
                     "additionalProperties": false
                   },
                   {
@@ -2419,23 +2923,36 @@
                     "type": "object",
                     "properties": {
                       "firstName": {
-                        "type": "string"
+                        "type": [
+                          "string",
+                          "null"
+                        ]
                       },
                       "lastName": {
-                        "type": "string"
+                        "type": [
+                          "string",
+                          "null"
+                        ]
                       },
                       "email": {
-                        "type": "string"
+                        "type": [
+                          "string",
+                          "null"
+                        ]
                       }
                     },
-                    "required": ["firstName", "lastName", "email"],
+                    "required": [
+                      "firstName",
+                      "lastName",
+                      "email"
+                    ],
                     "additionalProperties": false
                   },
                   {
                     "type": "null"
                   }
                 ],
-                "description": "Who gives the card; null once erased (retention: 12 months after validUntil)"
+                "description": "Who gives the card (optional): null when no giver was given, or once erased (retention: 12 months after validUntil; personalDataErasedAt tells which); any field may be null"
               },
               "recipient": {
                 "anyOf": [
@@ -2452,7 +2969,11 @@
                         "type": "string"
                       }
                     },
-                    "required": ["firstName", "lastName", "email"],
+                    "required": [
+                      "firstName",
+                      "lastName",
+                      "email"
+                    ],
                     "additionalProperties": false
                   },
                   {
@@ -2465,13 +2986,17 @@
                 "type": "string",
                 "format": "date",
                 "description": "Local date of the studio (Europe/Paris), YYYY-MM-DD",
-                "examples": ["2027-03-02"]
+                "examples": [
+                  "2027-03-02"
+                ]
               },
               "validUntil": {
                 "type": "string",
                 "format": "date",
                 "description": "Local date of the studio (Europe/Paris), YYYY-MM-DD",
-                "examples": ["2027-03-02"]
+                "examples": [
+                  "2027-03-02"
+                ]
               },
               "giftCardRequestId": {
                 "anyOf": [
@@ -2493,7 +3018,9 @@
                 "type": "string",
                 "format": "date-time",
                 "description": "Moment in UTC, ISO 8601 with Z",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               },
               "personalDataErasedAt": {
                 "anyOf": [
@@ -2501,7 +3028,9 @@
                     "type": "string",
                     "format": "date-time",
                     "description": "Moment in UTC, ISO 8601 with Z",
-                    "examples": ["2027-03-02T08:00:00.000Z"]
+                    "examples": [
+                      "2027-03-02T08:00:00.000Z"
+                    ]
                   },
                   {
                     "type": "null"
@@ -2519,28 +3048,41 @@
                         "properties": {
                           "status": {
                             "type": "string",
-                            "enum": ["pending", "sent", "failed"],
+                            "enum": [
+                              "pending",
+                              "sent",
+                              "failed"
+                            ],
                             "description": "pending: queued or retried (also while emails are off on the server); sent: accepted by the provider (not delivered); failed: not sent"
                           },
                           "reason": {
                             "description": "Fixed code when failed (e.g. recipient_not_allowed in a test environment, attempts_exhausted); otherwise null",
-                            "type": ["string", "null"]
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "requestedAt": {
                             "type": "string",
                             "format": "date-time",
                             "description": "When this email was requested (issue or the last resend)",
-                            "examples": ["2027-03-02T08:00:00.000Z"]
+                            "examples": [
+                              "2027-03-02T08:00:00.000Z"
+                            ]
                           }
                         },
-                        "required": ["status", "reason", "requestedAt"],
+                        "required": [
+                          "status",
+                          "reason",
+                          "requestedAt"
+                        ],
                         "additionalProperties": false
                       },
                       {
                         "type": "null"
                       }
                     ],
-                    "description": "The giver's latest email; null when the giver gets none (same address as the receiver)"
+                    "description": "The giver's latest email; null when the giver gets none (no giver's address, or the same as the receiver's)"
                   },
                   "recipient": {
                     "anyOf": [
@@ -2549,21 +3091,34 @@
                         "properties": {
                           "status": {
                             "type": "string",
-                            "enum": ["pending", "sent", "failed"],
+                            "enum": [
+                              "pending",
+                              "sent",
+                              "failed"
+                            ],
                             "description": "pending: queued or retried (also while emails are off on the server); sent: accepted by the provider (not delivered); failed: not sent"
                           },
                           "reason": {
                             "description": "Fixed code when failed (e.g. recipient_not_allowed in a test environment, attempts_exhausted); otherwise null",
-                            "type": ["string", "null"]
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "requestedAt": {
                             "type": "string",
                             "format": "date-time",
                             "description": "When this email was requested (issue or the last resend)",
-                            "examples": ["2027-03-02T08:00:00.000Z"]
+                            "examples": [
+                              "2027-03-02T08:00:00.000Z"
+                            ]
                           }
                         },
-                        "required": ["status", "reason", "requestedAt"],
+                        "required": [
+                          "status",
+                          "reason",
+                          "requestedAt"
+                        ],
                         "additionalProperties": false
                       },
                       {
@@ -2573,7 +3128,10 @@
                     "description": "The receiver's latest email"
                   }
                 },
-                "required": ["sender", "recipient"],
+                "required": [
+                  "sender",
+                  "recipient"
+                ],
                 "additionalProperties": false,
                 "description": "State of the latest email of each recipient"
               }
@@ -2599,7 +3157,12 @@
           "description": "Newest first"
         }
       },
-      "required": ["page", "pageSize", "total", "giftCards"],
+      "required": [
+        "page",
+        "pageSize",
+        "total",
+        "giftCards"
+      ],
       "additionalProperties": false
     },
     "Error": {
@@ -2622,14 +3185,20 @@
               "field": {
                 "type": "array",
                 "items": {
-                  "type": ["string", "number"]
+                  "type": [
+                    "string",
+                    "number"
+                  ]
                 }
               },
               "message": {
                 "type": "string"
               }
             },
-            "required": ["field", "message"],
+            "required": [
+              "field",
+              "message"
+            ],
             "additionalProperties": false
           }
         },
@@ -2651,7 +3220,12 @@
         "reason": {
           "description": "SLOT_UNAVAILABLE: why the start is not available",
           "type": "string",
-          "enum": ["too_soon", "beyond_horizon", "outside_schedule", "taken"]
+          "enum": [
+            "too_soon",
+            "beyond_horizon",
+            "outside_schedule",
+            "taken"
+          ]
         },
         "retryAfterSeconds": {
           "description": "When to retry (also sent as the Retry-After header): AUTH_UNAVAILABLE, ACCOUNT_DELETION_BUSY, CALENDAR_BUSY, CONFIRMATION_EMAIL_NOT_SENT, GIFT_CARD_REQUEST_BUSY, GIFT_CARD_REQUEST_LIMIT_REACHED, SALE_BUSY",
@@ -2701,25 +3275,33 @@
                     "type": "string",
                     "format": "date",
                     "description": "Local date of the studio (Europe/Paris), YYYY-MM-DD",
-                    "examples": ["2027-03-02"]
+                    "examples": [
+                      "2027-03-02"
+                    ]
                   },
                   "endsOn": {
                     "type": "string",
                     "format": "date",
                     "description": "Local date of the studio (Europe/Paris), YYYY-MM-DD",
-                    "examples": ["2027-03-02"]
+                    "examples": [
+                      "2027-03-02"
+                    ]
                   },
                   "startsAt": {
                     "type": "string",
                     "format": "date-time",
                     "description": "Moment in UTC, ISO 8601 with Z",
-                    "examples": ["2027-03-02T08:00:00.000Z"]
+                    "examples": [
+                      "2027-03-02T08:00:00.000Z"
+                    ]
                   },
                   "endsAt": {
                     "type": "string",
                     "format": "date-time",
                     "description": "Moment in UTC, ISO 8601 with Z",
-                    "examples": ["2027-03-02T08:00:00.000Z"]
+                    "examples": [
+                      "2027-03-02T08:00:00.000Z"
+                    ]
                   }
                 },
                 "required": [
@@ -2733,14 +3315,25 @@
                 "additionalProperties": false
               }
             },
-            "required": ["itemIndex", "serviceId", "serviceName", "sale"],
+            "required": [
+              "itemIndex",
+              "serviceId",
+              "serviceName",
+              "sale"
+            ],
             "additionalProperties": false
           }
         },
         "campaignStatus": {
           "description": "CAMPAIGN_NOT_DRAFT, CAMPAIGN_ALREADY_FINISHED: the campaign's current status",
           "type": "string",
-          "enum": ["draft", "sending", "sent", "cancelled", "stopped_no_offers"]
+          "enum": [
+            "draft",
+            "sending",
+            "sent",
+            "cancelled",
+            "stopped_no_offers"
+          ]
         },
         "missingSettings": {
           "description": "CAMPAIGN_SENDER_DETAILS_MISSING: server settings to set (STUDIO_PHONE, STUDIO_EMAIL, STUDIO_ADDRESS, PUBLIC_API_URL)",
@@ -2756,7 +3349,11 @@
         "saleStatus": {
           "description": "SALE_NOT_ACTIVE, SALE_ALREADY_STARTED (change or delete of a sale that has started): the sale's current status",
           "type": "string",
-          "enum": ["scheduled", "active", "finished"]
+          "enum": [
+            "scheduled",
+            "active",
+            "finished"
+          ]
         },
         "conflicts": {
           "description": "SCHEDULE_CONFLICT: active bookings the change would leave outside working hours",
@@ -2772,19 +3369,28 @@
                 "type": "string",
                 "format": "date-time",
                 "description": "Moment in UTC, ISO 8601 with Z",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               },
               "endsAt": {
                 "type": "string",
                 "format": "date-time",
                 "description": "Moment in UTC, ISO 8601 with Z",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               },
               "serviceName": {
                 "type": "string"
               }
             },
-            "required": ["bookingId", "startsAt", "endsAt", "serviceName"],
+            "required": [
+              "bookingId",
+              "startsAt",
+              "endsAt",
+              "serviceName"
+            ],
             "additionalProperties": false
           }
         },
@@ -2802,23 +3408,36 @@
                 "type": "string",
                 "format": "date-time",
                 "description": "Moment in UTC, ISO 8601 with Z",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               },
               "endsAt": {
                 "type": "string",
                 "format": "date-time",
                 "description": "Moment in UTC, ISO 8601 with Z",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               },
               "serviceName": {
                 "type": "string"
               },
               "phase": {
                 "type": "string",
-                "enum": ["upcoming", "in_progress"]
+                "enum": [
+                  "upcoming",
+                  "in_progress"
+                ]
               }
             },
-            "required": ["id", "startsAt", "endsAt", "serviceName", "phase"],
+            "required": [
+              "id",
+              "startsAt",
+              "endsAt",
+              "serviceName",
+              "phase"
+            ],
             "additionalProperties": false
           }
         },
@@ -2834,40 +3453,66 @@
               },
               "status": {
                 "type": "string",
-                "enum": ["new", "in_progress"]
+                "enum": [
+                  "new",
+                  "in_progress"
+                ]
               },
               "createdAt": {
                 "type": "string",
                 "format": "date-time",
                 "description": "Moment in UTC, ISO 8601 with Z",
-                "examples": ["2027-03-02T08:00:00.000Z"]
+                "examples": [
+                  "2027-03-02T08:00:00.000Z"
+                ]
               }
             },
-            "required": ["id", "status", "createdAt"],
+            "required": [
+              "id",
+              "status",
+              "createdAt"
+            ],
             "additionalProperties": false
           }
         },
         "from": {
           "description": "GIFT_CARD_STATUS_TRANSITION_NOT_ALLOWED: the current status",
           "type": "string",
-          "enum": ["new", "in_progress", "completed", "cancelled"]
+          "enum": [
+            "new",
+            "in_progress",
+            "completed",
+            "cancelled"
+          ]
         },
         "to": {
           "description": "GIFT_CARD_STATUS_TRANSITION_NOT_ALLOWED: the requested status",
           "type": "string",
-          "enum": ["new", "in_progress", "completed", "cancelled"]
+          "enum": [
+            "new",
+            "in_progress",
+            "completed",
+            "cancelled"
+          ]
         },
         "allowed": {
           "description": "GIFT_CARD_STATUS_TRANSITION_NOT_ALLOWED: statuses that may be set from the current one",
           "type": "array",
           "items": {
             "type": "string",
-            "enum": ["new", "in_progress", "completed", "cancelled"],
+            "enum": [
+              "new",
+              "in_progress",
+              "completed",
+              "cancelled"
+            ],
             "description": "completed = manual handling finished (not a payment or an issued card); cancelled = closed (kept); both can be reopened to in_progress"
           }
         }
       },
-      "required": ["message"],
+      "required": [
+        "message"
+      ],
       "additionalProperties": false,
       "examples": [
         {
@@ -2875,7 +3520,9 @@
           "code": "VALIDATION_FAILED",
           "errors": [
             {
-              "field": ["startsAt"],
+              "field": [
+                "startsAt"
+              ],
               "message": "Invalid ISO datetime"
             }
           ]
@@ -2895,7 +3542,10 @@
           "type": "boolean"
         }
       },
-      "required": ["id", "deleted"],
+      "required": [
+        "id",
+        "deleted"
+      ],
       "additionalProperties": false
     }
   }
