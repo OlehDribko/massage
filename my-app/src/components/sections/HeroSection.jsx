@@ -31,49 +31,52 @@ export default function HeroSection() {
       />
       <div aria-hidden className="absolute inset-0 bg-black/40" />
 
-      <div className="px-page relative flex flex-1 flex-col justify-center gap-10 pt-32 pb-12 md:flex-none md:pt-40 md:pb-20 lg:flex-row lg:items-end lg:justify-between lg:pb-[120px]">
-        <div className="max-w-hero flex flex-col gap-10 max-md:items-center max-md:text-center md:gap-5 lg:gap-10">
-          <div className="flex flex-col gap-5">
-            <SectionLabel className="hero-in hidden text-gray-100 md:flex">
-              {t('Soins professionnels du corps')}
-            </SectionLabel>
-            <h1
-              style={{ '--hero-step': 1 }}
-              className="hero-in font-faustina text-base-white lg:text-hero text-[54px] leading-[1.1] font-normal tracking-[-0.27px] md:text-[64px] lg:leading-[1.05] lg:tracking-[-0.84px]"
+      {/* Same grid as the sections below: px-page outside, max-w-content inside. */}
+      <div className="px-page relative flex flex-1 flex-col justify-center pt-32 pb-12 md:flex-none md:pt-40 md:pb-20 lg:pb-[120px]">
+        <div className="max-w-content mx-auto flex w-full flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-hero flex flex-col gap-10 max-md:items-center max-md:text-center md:gap-5 lg:gap-10">
+            <div className="flex flex-col gap-5">
+              <SectionLabel className="hero-in hidden text-gray-100 md:flex">
+                {t('Soins professionnels du corps')}
+              </SectionLabel>
+              <h1
+                style={{ '--hero-step': 1 }}
+                className="hero-in font-faustina text-base-white lg:text-hero text-[54px] leading-[1.1] font-normal tracking-[-0.27px] md:text-[64px] lg:leading-[1.05] lg:tracking-[-0.84px]"
+              >
+                {rich(t('Le massage qui vous <accent>ressource</accent>'), {
+                  accent: (chunks) => (
+                    <span className="font-light text-gray-200 italic">
+                      {chunks}
+                    </span>
+                  ),
+                })}
+              </h1>
+            </div>
+            <div
+              style={{ '--hero-step': 2 }}
+              className="hero-in md:gap-actions-inline flex w-full flex-col gap-4 md:w-auto md:flex-row md:items-center"
             >
-              {rich(t('Le massage qui vous <accent>ressource</accent>'), {
-                accent: (chunks) => (
-                  <span className="font-light text-gray-200 italic">
-                    {chunks}
-                  </span>
-                ),
-              })}
-            </h1>
-          </div>
-          <div
-            style={{ '--hero-step': 2 }}
-            className="hero-in md:gap-actions-inline flex w-full flex-col gap-4 md:w-auto md:flex-row md:items-center"
-          >
-            <PillButton
-              href="/reserver"
-              className="max-md:min-h-12 max-md:w-full max-md:py-2.5"
-            >
-              {t('Prendre rendez-vous')}
-            </PillButton>
-            <div className="hidden md:block">
-              <PillButton variant="text" href="#carte-cadeau" tone="light">
-                {t('Offrir une carte cadeau')}
+              <PillButton
+                href="/reserver"
+                className="max-md:min-h-12 max-md:w-full max-md:py-2.5"
+              >
+                {t('Prendre rendez-vous')}
               </PillButton>
+              <div className="hidden md:block">
+                <PillButton variant="text" href="#carte-cadeau" tone="light">
+                  {t('Offrir une carte cadeau')}
+                </PillButton>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Planity card (tablet / desktop) — links to all reviews. */}
-        <PlanityBadge
-          variant="card"
-          style={{ '--hero-step': 3 }}
-          className="hero-in hidden md:flex"
-        />
+          {/* Planity card (tablet / desktop) — links to all reviews. */}
+          <PlanityBadge
+            variant="card"
+            style={{ '--hero-step': 3 }}
+            className="hero-in hidden md:flex"
+          />
+        </div>
       </div>
 
       {/* Planity strip (phones). */}
