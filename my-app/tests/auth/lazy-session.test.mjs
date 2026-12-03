@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { ACCOUNT_HINT_KEY, readAccountHint } from '../../src/lib/auth/accountHint.js';
+import {
+  ACCOUNT_HINT_KEY,
+  readAccountHint,
+} from '../../src/lib/auth/accountHint.js';
 import { accountStatus } from '../../src/lib/auth/session.js';
 import { bookingAccount, missingSteps } from '../../src/lib/booking/flow.js';
 

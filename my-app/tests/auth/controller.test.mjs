@@ -169,7 +169,11 @@ function setup(options = {}) {
 test('first visit: no anonymous session, no sync, guest status', async () => {
   const { fb, api, controller, loads } = setup();
   // React Strict Mode and several components start it at the same time.
-  await Promise.all([controller.start(), controller.start(), controller.start()]);
+  await Promise.all([
+    controller.start(),
+    controller.start(),
+    controller.start(),
+  ]);
   await flush();
 
   assert.equal(loads.count, 1, 'the SDK is loaded once');
