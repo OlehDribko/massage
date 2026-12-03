@@ -5,10 +5,10 @@
  * refuses an outdated one (409 CONSENT_TEXT_OUTDATED). Changing the wording
  * = a new version here AND in the backend (MARKETING_CONSENT_TEXT_VERSION).
  *
- * TODO before release: confirm with the owner that this wording is the
- * approved text of version 2026-10-28.fr.1.
+ * Version 2026-11-30.fr.1: the wording of the design (Massage-backend
+ * docs/auth-and-profiles.md, «Версії тексту згоди»).
  */
 export const MARKETING_CONSENT = {
-  version: '2026-10-28.fr.1',
-  text: 'En vous inscrivant, vous acceptez de recevoir par e-mail les offres et actualités du cabinet. Un lien de confirmation vous sera envoyé ; désinscription possible à tout moment.',
+  version: '2026-11-30.fr.1',
+  text: 'Nous vous enverrons nos actualités et nos offres par e-mail. Désinscription possible à tout moment.',
 };

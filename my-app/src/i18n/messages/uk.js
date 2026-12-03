@@ -711,8 +711,8 @@ const messages = {
   'Cabinet de massage à Bordeaux : massages bien-être dans un cadre calme et confidentiel. Réservation en ligne.':
     'Масажний кабінет у Бордо: масажі для гарного самопочуття в спокійній, конфіденційній атмосфері. Онлайн-запис.',
   'Mar – Dim, 10h – 19h': 'Вт – Нд, 10:00 – 19:00',
-  'En vous inscrivant, vous acceptez de recevoir par e-mail les offres et actualités du cabinet. Un lien de confirmation vous sera envoyé ; désinscription possible à tout moment.':
-    'Підписуючись, ви погоджуєтеся отримувати пропозиції та новини кабінету електронною поштою. Вам надішлють посилання для підтвердження; відписатися можна будь-коли.',
+  'Nous vous enverrons nos actualités et nos offres par e-mail. Désinscription possible à tout moment.':
+    'Надсилатимемо новини й пропозиції на вашу електронну пошту. Відписатися можна будь-коли.',
   'Choisir un horaire': 'Вибір часу',
   'E-mail': 'E-mail',
   'Indiquez le montant de la carte cadeau.': 'Вкажіть суму сертифіката.',

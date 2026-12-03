@@ -543,12 +543,12 @@ test('sign-up newsletter checkbox: opt-in sent with that one sync only', async (
   await flush();
 
   const flow = controller.signUpWithEmail('new@example.com', 'secret12', {
-    marketingConsent: '2026-10-28.fr.1',
+    marketingConsent: '2026-11-30.fr.1',
   });
   await flush();
   assert.deepEqual(api.pending[1].body, {
     marketingOptIn: true,
-    marketingConsentTextVersion: '2026-10-28.fr.1',
+    marketingConsentTextVersion: '2026-11-30.fr.1',
   });
   api.pending[1].respond(200, {
     ...profileView('client', 'registered'),
@@ -596,12 +596,12 @@ test('subscribeMarketing: own address, answer status applied to the profile', as
   });
   await flush();
 
-  const call = controller.subscribeMarketing('2026-10-28.fr.1');
+  const call = controller.subscribeMarketing('2026-11-30.fr.1');
   await flush();
   const request = api.pending[1];
   assert.match(request.url, /\/api\/me\/marketing\/subscription$/);
   assert.equal(request.method, 'POST');
-  assert.deepEqual(request.body, { consentTextVersion: '2026-10-28.fr.1' });
+  assert.deepEqual(request.body, { consentTextVersion: '2026-11-30.fr.1' });
   request.respond(200, {
     outcome: 'subscribed',
     welcomeEmail: 'not_sent',

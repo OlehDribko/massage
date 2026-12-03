@@ -701,8 +701,8 @@ const messages = {
   'Cabinet de massage à Bordeaux : massages bien-être dans un cadre calme et confidentiel. Réservation en ligne.':
     'Massage practice in Bordeaux: well-being massages in a calm, confidential setting. Book online.',
   'Mar – Dim, 10h – 19h': 'Tue – Sun, 10am – 7pm',
-  'En vous inscrivant, vous acceptez de recevoir par e-mail les offres et actualités du cabinet. Un lien de confirmation vous sera envoyé ; désinscription possible à tout moment.':
-    'By subscribing, you agree to receive the practice’s offers and news by email. A confirmation link will be sent to you; you can unsubscribe at any time.',
+  'Nous vous enverrons nos actualités et nos offres par e-mail. Désinscription possible à tout moment.':
+    'We will send you our news and offers by email. You can unsubscribe at any time.',
   'Choisir un horaire': 'Choose a time',
   'E-mail': 'Email',
   'Indiquez le montant de la carte cadeau.': 'Enter the gift card amount.',
