@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useFormat, useServiceName, useT } from '@/i18n/client';
 import { usePathname } from 'next/navigation';
 
-import { useAuth } from '@/components/auth/AuthProvider';
+import { useAuthSession } from '@/components/auth/AuthProvider';
 import PrivacyNote from '@/components/legal/PrivacyNote';
 import SuccessCheck from '@/components/booking/SuccessCheck';
 import MaskIcon from '@/components/ui/MaskIcon';
@@ -545,12 +545,13 @@ export function Sent({ request, soin, titleId, onAgain }) {
  * hash (also after coming back from sign-in or the profile); native
  * <dialog>: focus stays inside, Escape and the backdrop close it.
  */
-export default function GiftCardDrawer() {
+export default function GiftCardDrawer({ defaultOpen = false }) {
   const t = useT();
   const dialogRef = useRef(null);
   const pathname = usePathname();
-  const { enabled, controller, state, status } = useAuth();
-  const [open, setOpen] = useState(false);
+  const { enabled, controller, state, status } = useAuthSession();
+  // Mounted by GiftCardLauncher on the first request, already open.
+  const [open, setOpen] = useState(defaultOpen);
   const [sent, setSent] = useState(null);
   const [blocked, setBlocked] = useState(null);
   const leavingRef = useRef(false);

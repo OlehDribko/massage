@@ -2,13 +2,18 @@
  * Public booking API (no token): catalogue and availability. Works on the
  * server (catalogue pages) and in the browser (availability). Responses are
  * `no-store` on the API side: prices depend on the moment of the request.
+ * Only the catalogue of the cached pages (home, /reserver) is kept a short
+ * while on the server: src/lib/booking/loadCatalog.js.
  */
 
 import { API_BASE_URL } from '@/config/auth';
 import { normalizeService, validatorFor } from '@/lib/api/contract';
 import { ApiError, apiRequest } from '@/lib/auth/session';
 
-function publicGet(path, { signal, timeoutMs, validate, route } = {}) {
+function publicGet(
+  path,
+  { signal, timeoutMs, validate, route, fetchCache } = {}
+) {
   if (!API_BASE_URL) {
     return Promise.reject(
       new ApiError(0, 'NOT_CONFIGURED', undefined, {}, { method: 'GET', route })
@@ -21,6 +26,7 @@ function publicGet(path, { signal, timeoutMs, validate, route } = {}) {
     timeoutMs,
     validate,
     route,
+    fetchCache,
   });
 }
 

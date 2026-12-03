@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
-import { useAuth } from '@/components/auth/AuthProvider';
+import { useAuthSession } from '@/components/auth/AuthProvider';
 import ConsentText from '@/components/marketing/ConsentText';
 import { useRouter, useT } from '@/i18n/client';
 import { msg } from '@/i18n/translate';
@@ -65,7 +65,7 @@ export default function SignInPanel({
   embedded = false,
 }) {
   const t = useT();
-  const { enabled, controller, state, status } = useAuth();
+  const { enabled, controller, state, status } = useAuthSession();
   const router = useRouter();
   const searchParams = useSearchParams();
   const returnTo =
@@ -268,9 +268,10 @@ export default function SignInPanel({
     );
   }
 
-  // The form needs the guest session itself (linking keeps its UID), not
-  // only the knowledge that there is no permanent account.
-  const ready = status === 'guest' && Boolean(state.user);
+  // No permanent account, and the session is known (started): either no
+  // user at all (sign-up / Google create the account) or a guest session
+  // restored from an earlier version (linked, same UID).
+  const ready = status === 'guest' && state.sessionKnown;
   const busy = pending !== null || done;
   const modeCopy = MODES[mode];
 

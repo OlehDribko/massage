@@ -6,57 +6,29 @@
  * mirrored in structured data.
  */
 
-// Hosts that must never end up in canonical / sitemap / JSON-LD.
-const FORBIDDEN_HOSTS = [
-  /^localhost$/,
-  /^127\./,
-  /example\.(com|org|net)$/,
-  /\.vercel\.app$/,
-];
+import { resolveSiteConfig } from './siteEnv.mjs';
 
-function resolveSiteUrl(value) {
-  if (!value) return null;
+export { APP_ENVS, resolveSiteConfig } from './siteEnv.mjs';
 
-  try {
-    const url = new URL(value);
-    const forbidden = FORBIDDEN_HOSTS.some((re) => re.test(url.hostname));
-    if (url.protocol !== 'https:' || forbidden) {
-      console.warn(
-        `[site] NEXT_PUBLIC_SITE_URL ignored (not a production https domain): ${value}`
-      );
-      return null;
-    }
-    return url.origin;
-  } catch {
-    console.warn(`[site] NEXT_PUBLIC_SITE_URL is not a valid URL: ${value}`);
-    return null;
+const config = resolveSiteConfig(
+  {
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+    APP_ENV: process.env.APP_ENV,
+    SITE_INDEXABLE: process.env.SITE_INDEXABLE,
+  },
+  (message) => {
+    if (process.env.NODE_ENV === 'production') console.warn(message);
   }
-}
+);
 
-/**
- * Production origin, e.g. "https://www.example-massage.fr" (no trailing slash).
- * TODO before release: set NEXT_PUBLIC_SITE_URL in the production environment.
- * While it is missing the site stays noindex and canonical/sitemap/JSON-LD URLs
- * are omitted instead of pointing at a wrong host.
- */
-export const SITE_URL = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+/** Public origin (no trailing slash), or null while there is no domain. */
+export const SITE_URL = config.siteUrl;
 
-// On Vercel, VERCEL_ENV is "production" | "preview" | "development".
-// Outside Vercel it is undefined and the build is treated as production.
-const DEPLOY_ENV = process.env.VERCEL_ENV ?? 'production';
+/** Deployment environment (APP_ENV). */
+export const APP_ENV = config.appEnv;
 
-/** True only for the production deployment with a confirmed domain. */
-export const IS_INDEXABLE = Boolean(SITE_URL) && DEPLOY_ENV === 'production';
-
-if (
-  !SITE_URL &&
-  DEPLOY_ENV === 'production' &&
-  process.env.NODE_ENV === 'production'
-) {
-  console.warn(
-    '[site] NEXT_PUBLIC_SITE_URL is not set — the build is noindex.'
-  );
-}
+/** True only for an explicitly indexable production build with a domain. */
+export const IS_INDEXABLE = config.indexable;
 
 export const SITE = {
   name: 'Massage by Stefania Ben',
@@ -64,10 +36,12 @@ export const SITE = {
   ogLocale: 'fr_FR',
   description:
     'Cabinet de massage à Bordeaux : massages bien-être dans un cadre calme et confidentiel. Réservation en ligne.',
+  // 1200×630 crop of the hero photo (public/images/hero-br.jpg): the size
+  // social networks and messengers expect for a large preview.
   ogImage: {
-    url: '/images/hero-br.jpg',
-    width: 1440,
-    height: 960,
+    url: '/images/og-image.jpg',
+    width: 1200,
+    height: 630,
     alt: 'Massage du dos dans un cabinet de massage à Bordeaux',
   },
 };
@@ -102,9 +76,14 @@ export const BUSINESS = {
     street: '23 rue Castéja',
     postalCode: '33000',
     city: 'Bordeaux',
+    region: 'Nouvelle-Aquitaine',
     country: 'FR',
   },
   openingHours: {
+    // false until the practitioner confirms them: shown in the footer as
+    // before, but kept out of structured data (lib/seo.js), where search
+    // engines would publish them as the official hours.
+    confirmed: false,
     display: 'Mar – Dim, 10h – 19h',
     days: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     opens: '10:00',

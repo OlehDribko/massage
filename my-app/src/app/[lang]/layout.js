@@ -1,29 +1,32 @@
 import { ViewTransition } from 'react';
 
-import { Faustina, Montserrat, Piazzolla } from 'next/font/google';
+import { notFound } from 'next/navigation';
 
 import '../globals.css';
+import { bodyClassName } from '../fonts';
 import AuthProvider from '@/components/auth/AuthProvider';
 import CookieBanner from '@/components/consent/CookieBanner';
-import GiftCardDrawer from '@/components/marketing/GiftCardDrawer';
+import GiftCardLauncher from '@/components/marketing/GiftCardLauncher';
 import OptInNotice from '@/components/marketing/OptInNotice';
 import Footer from '@/components/layout/Footer';
 import { IS_INDEXABLE, SITE, SITE_URL } from '@/config/site';
 import { I18nProvider } from '@/i18n/client';
-import { DEFAULT_LOCALE, LOCALES, isLocale } from '@/i18n/config';
+import { LOCALES, isLocale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { getT, setRequestLocale } from '@/i18n/server';
 import { ACCOUNT_HINT_SCRIPT } from '@/lib/auth/accountHint';
 import { rootOpenGraph } from '@/lib/seo';
 
-// One static tree per language. Other first segments never reach this
-// layout: src/proxy.js serves them as French paths (→ 404 page).
+// One static tree per language. src/proxy.js serves unprefixed paths as
+// French, and next.config.mjs sends paths with a dot (/wp-login.php) to the
+// French tree; any other first segment is no language → 404 below.
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
 }
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
+  if (!isLocale(lang)) return {};
   const t = getT(lang);
   return {
     ...(SITE_URL && { metadataBase: new URL(SITE_URL) }),
@@ -40,36 +43,13 @@ export async function generateMetadata({ params }) {
   };
 }
 
-// Only Latin is preloaded; the Cyrillic file (uk, ru pages) is declared
-// with its unicode-range and fetched by the browser when glyphs need it.
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  variable: '--font-montserrat',
-});
-
-// Faustina ships as a variable font (wght 300–800): one file per style
-// instead of one per weight. It has no Cyrillic, so the uk / ru pages set
-// their headings in Piazzolla, a close variable serif with Cyrillic, under
-// the same CSS variable (one typeface per heading, no mixed glyphs).
-const faustina = Faustina({
-  subsets: ['latin', 'latin-ext'],
-  variable: '--font-faustina',
-  style: ['normal', 'italic'],
-});
-const piazzolla = Piazzolla({
-  subsets: ['latin', 'cyrillic'],
-  variable: '--font-faustina',
-  style: ['normal', 'italic'],
-  preload: false,
-});
-const CYRILLIC = new Set(['uk', 'ru']);
-
 export default async function RootLayout({ children, params }) {
-  // Only known languages reach this layout (src/proxy.js); French otherwise.
-  const { lang: param } = await params;
-  const lang = isLocale(param) ? param : DEFAULT_LOCALE;
+  // Safety net: a real 404, never the home page under an unknown segment.
+  // `dynamicParams = false` is not used here: it would be inherited by the
+  // pages below with ids (/reserver/[serviceId], …).
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
   setRequestLocale(lang);
-  const serif = CYRILLIC.has(lang) ? piazzolla : faustina;
 
   return (
     <html lang={lang} suppressHydrationWarning>
@@ -81,9 +61,7 @@ export default async function RootLayout({ children, params }) {
             warns about it in development only. */}
         <script dangerouslySetInnerHTML={{ __html: ACCOUNT_HINT_SCRIPT }} />
       </head>
-      <body
-        className={`${montserrat.variable} ${serif.variable} font-montserrat bg-background text-foreground flex min-h-screen flex-col antialiased`}
-      >
+      <body className={bodyClassName(lang)}>
         <I18nProvider locale={lang} messages={getMessages(lang)}>
           {/* Header is rendered by each page: it picks its variant explicitly. */}
           {/* Client boundary for the session only: pages stay server-rendered. */}
@@ -94,7 +72,7 @@ export default async function RootLayout({ children, params }) {
             </ViewTransition>
             <Footer />
             <OptInNotice />
-            <GiftCardDrawer />
+            <GiftCardLauncher />
             <CookieBanner />
           </AuthProvider>
         </I18nProvider>

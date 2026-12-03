@@ -7,6 +7,12 @@ import {
   isAdminPath,
 } from './config.js';
 
+/**
+ * Request header set by src/proxy.js with the language of the URL; read
+ * where no [lang] param exists (app/global-not-found.js).
+ */
+export const LOCALE_HEADER = 'x-site-locale';
+
 /*
  * Language routing, decided before rendering (src/proxy.js). Pure: takes
  * the path, the cookies and whether the request is a page load by a person,

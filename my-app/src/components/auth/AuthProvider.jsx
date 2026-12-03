@@ -13,16 +13,20 @@ import {
   FIREBASE_AUTH_EMULATOR_URL,
   FIREBASE_OPTIONS,
 } from '@/config/auth';
+import { readAccountHint } from '@/lib/auth/accountHint';
 import { createAuthController } from '@/lib/auth/controller';
-import { loadFirebase, preloadFirebaseSdk } from '@/lib/auth/firebase';
+import { loadFirebase } from '@/lib/auth/firebase';
 import { accountStatus } from '@/lib/auth/session';
 
-// Browser only: fetch the SDK while the page hydrates (async, non-blocking);
-// the session itself still starts after hydration.
-if (AUTH_ENABLED && typeof window !== 'undefined') {
-  preloadFirebaseSdk().catch(() => {
-    // A failed download is reported by the controller when it starts.
-  });
+// After the page has settled: a remembered account is restored without
+// competing with the first paint and hydration.
+function whenIdle(task) {
+  if (typeof window.requestIdleCallback === 'function') {
+    const id = window.requestIdleCallback(task, { timeout: 2000 });
+    return () => window.cancelIdleCallback(id);
+  }
+  const id = window.setTimeout(task, 1);
+  return () => window.clearTimeout(id);
 }
 
 // One controller per browser page, shared by every component and kept across
@@ -60,14 +64,23 @@ const AuthContext = createContext(null);
 
 /**
  * Wraps the page without making it a client tree: server components passed
- * as children stay server-rendered. The session starts after hydration and
- * never delays the page.
+ * as children stay server-rendered.
+ *
+ * Lazy session: the Firebase SDK is loaded and the session restored only
+ * - where a component needs it (useAuthSession: sign-in, account, admin,
+ *   booking, gift card request), or
+ * - after idle time, for a visitor whose last known state is an account
+ *   (lib/auth/accountHint.js): the header, newsletter and opt-in notice
+ *   then follow the real session as before.
+ * Anyone else browsing public pages loads no SDK and makes no auth request;
+ * the header keeps its first-paint label («Se connecter» by default).
  */
 export default function AuthProvider({ children }) {
   const controller = getController();
 
   useEffect(() => {
-    controller?.start();
+    if (!controller || readAccountHint() !== 'member') return undefined;
+    return whenIdle(() => controller.start());
   }, [controller]);
 
   return (
@@ -76,7 +89,8 @@ export default function AuthProvider({ children }) {
 }
 
 /**
- * Session snapshot for the UI.
+ * Session snapshot for the UI, without starting the session (header,
+ * newsletter: they follow it once something else has started it).
  * `enabled` is false while the Firebase/API configuration is missing.
  */
 export function useAuth() {
@@ -93,4 +107,17 @@ export function useAuth() {
     state,
     status: AUTH_ENABLED ? accountStatus(state) : 'unavailable',
   };
+}
+
+/**
+ * useAuth() for a component that needs the session itself: starts it
+ * (idempotent — any number of components and Strict Mode share one start).
+ */
+export function useAuthSession() {
+  const auth = useAuth();
+  const { controller } = auth;
+  useEffect(() => {
+    controller?.start();
+  }, [controller]);
+  return auth;
 }
