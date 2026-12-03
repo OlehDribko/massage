@@ -15,8 +15,6 @@ const LEGAL_LINK =
 const NAVIGATION = [
   { href: '/#services', label: msg('Ce que nous faisons') },
   { href: '/#about', label: msg('À propos') },
-  // TODO: no "réalisations/portfolio" section exists yet in this design
-  { href: '#', label: msg('Nos réalisations') },
   { href: '/#testimonials', label: msg('Avis') },
 ];
 

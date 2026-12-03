@@ -259,7 +259,6 @@ const messages = {
   'Espace personnel': 'Personal area',
   'Ce que nous faisons': 'What we do',
   'À propos': 'About',
-  'Nos réalisations': 'Our work',
   Avis: 'Reviews',
   'Massage bien-être, sans visée médicale ni thérapeutique, dans un cadre calme et confidentiel à Bordeaux.':
     'Well-being massage, with no medical or therapeutic purpose, in a calm, confidential setting in Bordeaux.',
