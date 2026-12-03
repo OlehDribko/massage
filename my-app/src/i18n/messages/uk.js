@@ -259,7 +259,6 @@ const messages = {
   'Espace personnel': 'Особистий кабінет',
   'Ce que nous faisons': 'Що ми робимо',
   'À propos': 'Про мене',
-  'Nos réalisations': 'Наші роботи',
   Avis: 'Відгуки',
   'Massage bien-être, sans visée médicale ni thérapeutique, dans un cadre calme et confidentiel à Bordeaux.':
     'Масаж для гарного самопочуття, без медичної чи лікувальної мети, у спокійній, конфіденційній атмосфері в Бордо.',
