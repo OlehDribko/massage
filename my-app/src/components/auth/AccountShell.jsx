@@ -3,7 +3,7 @@
 import { Link, useT } from '@/i18n/client';
 import { msg } from '@/i18n/translate';
 
-import { useAuth } from '@/components/auth/AuthProvider';
+import { useAuthSession } from '@/components/auth/AuthProvider';
 import Notice from '@/components/ui/Notice';
 import PillButton from '@/components/ui/PillButton';
 import { AUTH_ROUTES } from '@/config/auth';
@@ -63,7 +63,7 @@ export default function AccountShell({
   children,
 }) {
   const t = useT();
-  const auth = useAuth();
+  const auth = useAuthSession();
   const { enabled, controller, status } = auth;
 
   let content;

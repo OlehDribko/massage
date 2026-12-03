@@ -74,16 +74,47 @@ and add the path to `INDEXABLE_ROUTES` if it should be in the sitemap.
 
 ## Environment
 
-All variables are public (`NEXT_PUBLIC_*`, inlined at build time); none is a
-secret. Template with comments: `.env.example`.
+`NEXT_PUBLIC_*` values are public (inlined into the browser bundle); none is
+a secret. `APP_ENV` and `SITE_INDEXABLE` are server-only. All are read at
+build time for static pages: change one → rebuild. Template with comments:
+`.env.example`. Nothing depends on the hosting platform (no `VERCEL_*`).
 
-| Variable                                                                    | Purpose                                                                                                                                                                    |
-| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_API_BASE_URL`                                                  | Booking API origin of the same environment. HTTPS only, except `http://localhost` in `next dev`                                                                            |
-| `NEXT_PUBLIC_FIREBASE_API_KEY` / `_AUTH_DOMAIN` / `_PROJECT_ID` / `_APP_ID` | Firebase web app (staging ≠ production project). While one is missing, sign-in is off                                                                                      |
-| `NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST`                                   | Local runs and browser tests only (`127.0.0.1:9099`); ignored outside `next dev` and local hosts                                                                           |
-| `NEXT_PUBLIC_SITE_URL`                                                      | Production domain. **Required before release**: without it the site is `noindex` and canonical, sitemap and JSON-LD URLs are not generated. Vercel previews stay `noindex` |
-| `NEXT_PUBLIC_PLANITY_BOOKING_URL`                                           | Secondary link to the studio's Planity profile (footer)                                                                                                                    |
+| Variable                                                                    | Purpose                                                                                                                       |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_BASE_URL`                                                  | Booking API origin of the same environment. HTTPS only, except `http://localhost` in `next dev`                               |
+| `NEXT_PUBLIC_FIREBASE_API_KEY` / `_AUTH_DOMAIN` / `_PROJECT_ID` / `_APP_ID` | Firebase web app (staging ≠ production project). While one is missing, sign-in is off                                         |
+| `NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST`                                   | Local runs and browser tests only (`127.0.0.1:9099`); ignored outside `next dev` and local hosts                              |
+| `NEXT_PUBLIC_SITE_URL`                                                      | Public domain: the one source of canonical, hreflang, og:url, sitemap, robots and JSON-LD URLs. Platform hosts are refused    |
+| `APP_ENV`                                                                   | `production` \| `staging` \| `preview` \| `development` (default)                                                             |
+| `SITE_INDEXABLE`                                                            | `true` allows indexing — only with `APP_ENV=production` and a valid `NEXT_PUBLIC_SITE_URL`. Otherwise noindex + empty sitemap |
+| `NEXT_PUBLIC_PLANITY_BOOKING_URL`                                           | Secondary link to the studio's Planity profile (footer)                                                                       |
+
+### Indexing, per environment
+
+| Environment              | `APP_ENV`    | `NEXT_PUBLIC_SITE_URL` | `SITE_INDEXABLE` | Result                                  |
+| ------------------------ | ------------ | ---------------------- | ---------------- | --------------------------------------- |
+| Local                    | (unset)      | (unset)                | (unset)          | noindex, no canonical                   |
+| Preview / branch deploys | `preview`    | domain or unset        | (unset)          | noindex; canonical to the domain if set |
+| Staging                  | `staging`    | unset                  | (unset)          | noindex                                 |
+| Production before launch | `production` | domain                 | (unset)          | noindex, canonical + hreflang ready     |
+| Production after launch  | `production` | domain                 | `true`           | indexable, sitemap.xml filled           |
+
+Rules: `src/config/site.js` (`resolveSiteConfig`), tests in
+`tests/seo/site-config.test.mjs`. Non-indexable builds also send
+`X-Robots-Tag: noindex` on every file (llms.txt, images).
+
+### Caching and headers
+
+- Home and `/reserver` are static pages refreshed in the background every
+  120 s (ISR, `export const revalidate`). The public catalogue fetch is
+  cached as long, tagged `catalog` (`src/lib/booking/loadCatalog.js`).
+  Slots, sessions and bookings are never cached; the backend checks price
+  and slot at booking. If the API is down when a page is regenerated, the
+  last good page stays (`keepLastGoodPage`); a build with the API down
+  ships the page with its « unavailable » notice for 120 s.
+- Security headers for every response come from `next.config.mjs`
+  (`src/config/security.js`): nosniff, Referrer-Policy, X-Frame-Options,
+  Permissions-Policy and a Content-Security-Policy in **Report-Only** mode.
 
 The API must allow this site's origin (`FRONTEND_URL` / `CORS_ALLOWED_ORIGINS`
 on the backend), and the domain must be in Firebase → Authentication →
@@ -314,5 +345,6 @@ with `.env.local` = the values of `firebaseEnv` in `playwright.config.mjs`
   the OpenAPI snapshot and by unit tests; there is no typecheck step.
 - Prices, free times and readiness are always decided by the server; the
   site shows the server's answer after every write.
-- Production needs `NEXT_PUBLIC_SITE_URL` and the production Firebase / API
-  values before release.
+- Production needs `NEXT_PUBLIC_SITE_URL`, `APP_ENV=production` and the
+  production Firebase / API values before release; `SITE_INDEXABLE=true`
+  only at launch.

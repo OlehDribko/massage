@@ -9,9 +9,16 @@ import NewsletterSection from '@/components/sections/NewsletterSection';
 import ServicesSection from '@/components/sections/ServicesSection';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import JsonLd from '@/components/seo/JsonLd';
-import { loadCatalog } from '@/lib/booking/loadCatalog';
+import { SITE_URL } from '@/config/site';
+import { keepLastGoodPage, loadCatalog } from '@/lib/booking/loadCatalog';
 import { getT, setRequestLocale } from '@/i18n/server';
-import { localBusinessJsonLd, pageMetadata } from '@/lib/seo';
+import { localBusinessJsonLd, pageMetadata, webSiteJsonLd } from '@/lib/seo';
+
+// Static page refreshed in the background every 2 minutes (ISR): the
+// prices of « Nos soins populaires » and the JSON-LD price list follow the
+// API (sales have start and end dates) without a server render per visit.
+// Literal value: Next.js reads it at build time.
+export const revalidate = 120;
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
@@ -31,8 +38,15 @@ export default async function Home({ params }) {
   const { lang } = await params;
   setRequestLocale(lang);
   // Real prices for « Nos soins populaires »; the page renders without them
-  // if the API is slow or down.
-  const { catalog } = await loadCatalog({ timeoutMs: 2500, locale: lang });
+  // if the API is slow or down (and keeps the last good version when it
+  // is regenerated: keepLastGoodPage).
+  const result = await loadCatalog({
+    timeoutMs: 2500,
+    locale: lang,
+    revalidate,
+  });
+  keepLastGoodPage(result);
+  const { catalog } = result;
   const featured = catalog?.filter((prestation) => prestation.featured) ?? null;
 
   return (
@@ -41,6 +55,7 @@ export default async function Home({ params }) {
       {/* Motion (test): GSAP scroll animations attach to these sections. */}
       <main className="home-motion">
         <JsonLd data={localBusinessJsonLd(catalog, lang)} />
+        {SITE_URL ? <JsonLd data={webSiteJsonLd(lang)} /> : null}
         <HomeMotion />
         <HeroSection />
         <AboutMeSection id="about" />

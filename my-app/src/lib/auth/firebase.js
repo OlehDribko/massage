@@ -1,16 +1,13 @@
 /*
  * The only place that talks to the Firebase SDK. Loaded with a dynamic
- * import after hydration, so the SDK is neither in the server render nor in
- * the first JS of public pages.
+ * import only when the session starts (components/auth/AuthProvider.jsx),
+ * so the SDK is neither in the server render nor in the JS of a public
+ * page visited without an account.
  */
 
 let sdkPromise = null;
 
-/**
- * Starts downloading the SDK (async, cached). Called as early as the browser
- * evaluates the auth provider, so the download overlaps hydration instead of
- * starting after it. Never blocks rendering.
- */
+/** Downloads the SDK once (async, cached); a failure is not cached. */
 export function preloadFirebaseSdk() {
   sdkPromise ??= Promise.all([
     import('firebase/app'),
@@ -40,7 +37,6 @@ export async function loadFirebase(options, { emulatorUrl } = {}) {
     reload,
     sendEmailVerification,
     sendPasswordResetEmail,
-    signInAnonymously,
     signInWithCredential,
     signInWithEmailAndPassword,
     signInWithPopup,
@@ -69,7 +65,6 @@ export async function loadFirebase(options, { emulatorUrl } = {}) {
     currentUser: () => auth.currentUser,
     authStateReady: () => auth.authStateReady(),
     onAuthStateChanged: (callback) => onAuthStateChanged(auth, callback),
-    signInAnonymously: () => signInAnonymously(auth),
     signOut: () => signOut(auth),
     linkWithEmail: (user, email, password) =>
       linkWithCredential(user, EmailAuthProvider.credential(email, password)),

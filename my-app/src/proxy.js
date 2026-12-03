@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
-import { ADMIN_LOCALE_COOKIE, LOCALE_COOKIE } from '@/i18n/config';
-import { routeLocale } from '@/i18n/routing';
+import { ADMIN_LOCALE_COOKIE, LOCALE_COOKIE, splitLocale } from '@/i18n/config';
+import { LOCALE_HEADER, routeLocale } from '@/i18n/routing';
 
 /*
  * Language of every page request (rules in src/i18n/routing.js). Files,
@@ -24,13 +24,20 @@ export function proxy(request) {
     isPageLoad,
   });
 
-  if (decision.type === 'next') return NextResponse.next();
-  const url = nextUrl.clone();
-  url.pathname = decision.pathname;
   if (decision.type === 'redirect') {
+    const url = nextUrl.clone();
+    url.pathname = decision.pathname;
     return NextResponse.redirect(url, decision.status);
   }
-  return NextResponse.rewrite(url);
+  // The language travels with the request for pages without a [lang]
+  // param (the 404 document, app/global-not-found.js).
+  const forwarded = new Headers(headers);
+  forwarded.set(LOCALE_HEADER, splitLocale(nextUrl.pathname).locale);
+  const init = { request: { headers: forwarded } };
+  if (decision.type === 'next') return NextResponse.next(init);
+  const url = nextUrl.clone();
+  url.pathname = decision.pathname;
+  return NextResponse.rewrite(url, init);
 }
 
 export const config = {

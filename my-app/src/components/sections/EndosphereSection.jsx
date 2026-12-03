@@ -44,6 +44,8 @@ export default function EndosphereSection() {
             </SectionEyebrow>
             <h2 className="font-faustina text-h5 sm:text-h3 xl:text-h2 font-normal tracking-[-0.64px] text-gray-50">
               {t('Découvrez le massage')}
+              {/* The space keeps the words apart in the text of the heading
+                  (search engines, screen readers); the block line hides it. */}{' '}
               <span className="text-third-200 block font-light italic">
                 {t('Endosphérologie')}
               </span>
