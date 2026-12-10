@@ -903,7 +903,7 @@ function IssuedCards({ enabled, controller }) {
   } else {
     form = (
       <IssueForm
-        key={formKey}
+        key={`form-${formKey}`}
         services={data.services}
         controller={controller}
         onIssued={(card) => {
@@ -920,7 +920,7 @@ function IssuedCards({ enabled, controller }) {
       {form}
       {/* A new key after a card is sent: the list reloads from page 1. */}
       <IssuedList
-        key={version}
+        key={`list-${version}`}
         enabled={enabled}
         controller={controller}
         onResent={() => setDone({ resent: true })}
