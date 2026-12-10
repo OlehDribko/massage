@@ -900,7 +900,7 @@ function Sales({ enabled, controller }) {
   return (
     <div className="flex flex-col gap-12">
       <NewSaleForm
-        key={formKey}
+        key={`form-${formKey}`}
         services={services}
         controller={controller}
         onCreated={(created) => {
@@ -911,7 +911,11 @@ function Sales({ enabled, controller }) {
         }}
       />
 
-      <SalesList key={listKey} services={services} onAction={setAction} />
+      <SalesList
+        key={`list-${listKey}`}
+        services={services}
+        onAction={setAction}
+      />
 
       <SuccessDialog
         open={Boolean(done)}
