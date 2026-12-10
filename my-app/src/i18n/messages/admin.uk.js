@@ -519,10 +519,15 @@ const messages = {
   Massage: 'Масаж',
   'Choisir un massage…': 'Оберіть масаж…',
   'Nouvelle carte cadeau': 'Нова подарункова карта',
-  'La carte est vendue au cabinet. Indiquez qui l’offre et à qui : chacun la reçoit par e-mail, avec son numéro et sa date de validité.':
-    'Карту продають у кабінеті. Вкажіть, хто дарує і кому: кожен отримає її на e-mail з номером і строком дії.',
-  '1. De la part de': '1. Від кого',
-  'La personne qui offre la carte.': 'Людина, яка дарує карту.',
+  'La carte est vendue au cabinet. Indiquez à qui elle est offerte : cette personne la reçoit par e-mail, avec son numéro et sa date de validité. L’acheteur est facultatif.':
+    'Карту продають у кабінеті. Вкажіть, кому її дарують: ця людина отримає її e-mail з номером і строком дії. Покупця вказувати не обов’язково.',
+  '1. De la part de (facultatif)': '1. Від кого (не обов’язково)',
+  'Sans nom, l’e-mail du bénéficiaire ne dit pas qui offre la carte. Sans e-mail, l’acheteur ne reçoit pas de copie.':
+    'Без імені лист отримувачу не скаже, хто дарує карту. Без e-mail покупець не отримає копії.',
+  'Non indiqué': 'Не вказано',
+  'acheteur non indiqué': 'покупця не вказано',
+  'Aucun e-mail n’a été indiqué pour l’acheteur : seul le bénéficiaire peut recevoir la carte.':
+    'Для покупця не вказано e-mail: карту може отримати лише отримувач.',
   '2. Pour': '2. Кому',
   'La personne qui profitera du soin.': 'Людина, яка прийде на масаж.',
   'Les deux adresses sont identiques : un seul e-mail sera envoyé, celui du bénéficiaire.':

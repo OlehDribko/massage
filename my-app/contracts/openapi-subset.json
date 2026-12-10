@@ -2,7 +2,7 @@
   "source": {
     "repository": "OlehDribko/Massage-backend",
     "file": "docs/openapi.json",
-    "commit": "f09971953af47e8c6585491f09607723606fcc27",
+    "commit": "4573657bf3d7512098674d86a154574c2665fe0f",
     "apiVersion": "1.0.0"
   },
   "components": {
@@ -1918,13 +1918,13 @@
                   "type": "object",
                   "properties": {
                     "firstName": {
-                      "type": "string"
+                      "type": ["string", "null"]
                     },
                     "lastName": {
-                      "type": "string"
+                      "type": ["string", "null"]
                     },
                     "email": {
-                      "type": "string"
+                      "type": ["string", "null"]
                     }
                   },
                   "required": ["firstName", "lastName", "email"],
@@ -1934,7 +1934,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Who gives the card; null once erased (retention: 12 months after validUntil)"
+              "description": "Who gives the card (optional): null when no giver was given, or once erased (retention: 12 months after validUntil; personalDataErasedAt tells which); any field may be null"
             },
             "recipient": {
               "anyOf": [
@@ -2039,7 +2039,7 @@
                       "type": "null"
                     }
                   ],
-                  "description": "The giver's latest email; null when the giver gets none (same address as the receiver)"
+                  "description": "The giver's latest email; null when the giver gets none (no giver's address, or the same as the receiver's)"
                 },
                 "recipient": {
                   "anyOf": [
@@ -2161,13 +2161,13 @@
                   "type": "object",
                   "properties": {
                     "firstName": {
-                      "type": "string"
+                      "type": ["string", "null"]
                     },
                     "lastName": {
-                      "type": "string"
+                      "type": ["string", "null"]
                     },
                     "email": {
-                      "type": "string"
+                      "type": ["string", "null"]
                     }
                   },
                   "required": ["firstName", "lastName", "email"],
@@ -2177,7 +2177,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Who gives the card; null once erased (retention: 12 months after validUntil)"
+              "description": "Who gives the card (optional): null when no giver was given, or once erased (retention: 12 months after validUntil; personalDataErasedAt tells which); any field may be null"
             },
             "recipient": {
               "anyOf": [
@@ -2282,7 +2282,7 @@
                       "type": "null"
                     }
                   ],
-                  "description": "The giver's latest email; null when the giver gets none (same address as the receiver)"
+                  "description": "The giver's latest email; null when the giver gets none (no giver's address, or the same as the receiver's)"
                 },
                 "recipient": {
                   "anyOf": [
@@ -2419,13 +2419,13 @@
                     "type": "object",
                     "properties": {
                       "firstName": {
-                        "type": "string"
+                        "type": ["string", "null"]
                       },
                       "lastName": {
-                        "type": "string"
+                        "type": ["string", "null"]
                       },
                       "email": {
-                        "type": "string"
+                        "type": ["string", "null"]
                       }
                     },
                     "required": ["firstName", "lastName", "email"],
@@ -2435,7 +2435,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "Who gives the card; null once erased (retention: 12 months after validUntil)"
+                "description": "Who gives the card (optional): null when no giver was given, or once erased (retention: 12 months after validUntil; personalDataErasedAt tells which); any field may be null"
               },
               "recipient": {
                 "anyOf": [
@@ -2540,7 +2540,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "The giver's latest email; null when the giver gets none (same address as the receiver)"
+                    "description": "The giver's latest email; null when the giver gets none (no giver's address, or the same as the receiver's)"
                   },
                   "recipient": {
                     "anyOf": [
