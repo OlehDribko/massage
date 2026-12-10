@@ -14,10 +14,10 @@ function StarIcon({ size }) {
 
 export default function RatingStars({ count = 5, size = 16, className = '' }) {
   return (
-    <div className={`text-gold flex items-center gap-0.5 ${className}`.trim()}>
+    <span className={`text-gold flex items-center gap-0.5 ${className}`.trim()}>
       {Array.from({ length: count }).map((_, i) => (
         <StarIcon key={i} size={size} />
       ))}
-    </div>
+    </span>
   );
 }
