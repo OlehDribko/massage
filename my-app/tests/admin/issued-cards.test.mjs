@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import {
   addMonthsClamped,
   emailRows,
+  formSender,
   hasFailedEmail,
   hasIssueErrors,
   issueBody,
@@ -11,6 +12,7 @@ import {
   isErased,
   newIssueForm,
   sameAddress,
+  senderLabel,
   validateIssueForm,
   withIssuedOn,
   withPrestation,
@@ -108,7 +110,6 @@ test('missing and wrong fields are reported by path', () => {
   const errors = validateIssueForm(form, services);
   assert.deepEqual(Object.keys(errors).sort(), [
     'sender.email',
-    'sender.firstName',
     'serialNumber',
     'serviceId',
     'validUntil',
@@ -194,5 +195,53 @@ test('a card with erased names and e-mails', () => {
       ['sender', null, null],
       ['recipient', null, null],
     ]
+  );
+});
+
+test('the sender is optional: none, only an e-mail, only a first name', () => {
+  const none = filled({ sender: { firstName: '', lastName: ' ', email: '' } });
+  assert.equal(hasIssueErrors(validateIssueForm(none, services)), false);
+  assert.equal('sender' in issueBody(none), false);
+  assert.equal(formSender(none), null);
+
+  const mail = filled({
+    sender: { firstName: '', lastName: '', email: ' A@B.fr' },
+  });
+  assert.deepEqual(issueBody(mail).sender, { email: 'a@b.fr' });
+  assert.equal(formSender(mail), 'A@B.fr');
+
+  const first = filled({
+    sender: { firstName: 'Marie', lastName: '', email: '' },
+  });
+  assert.deepEqual(issueBody(first).sender, { firstName: 'Marie' });
+  assert.equal(formSender(first), 'Marie');
+
+  const wrong = filled({
+    sender: { firstName: '', lastName: '', email: 'nope' },
+  });
+  assert.deepEqual(Object.keys(validateIssueForm(wrong, services)), [
+    'sender.email',
+  ]);
+});
+
+test('a card without a giver is not an erased card', () => {
+  const card = {
+    sender: null,
+    recipient: { firstName: 'Paul', lastName: 'Martin', email: 'p@x.fr' },
+    personalDataErasedAt: null,
+    emails: {
+      sender: null,
+      recipient: { status: 'sent', reason: null, requestedAt: 'x' },
+    },
+  };
+  assert.equal(isErased(card), false);
+  assert.equal(senderLabel(card.sender), null);
+  assert.equal(
+    senderLabel({ firstName: null, lastName: 'Dupont', email: null }),
+    'Dupont'
+  );
+  assert.deepEqual(
+    emailRows(card).map((row) => row.who),
+    ['recipient']
   );
 });

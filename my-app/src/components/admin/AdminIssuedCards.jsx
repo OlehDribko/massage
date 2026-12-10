@@ -22,6 +22,7 @@ import {
   ISSUED_PATH,
   RESEND_ROUTE,
   emailRows,
+  formSender,
   fullName,
   hasFailedEmail,
   isErased,
@@ -33,6 +34,7 @@ import {
   newIssueForm,
   resendPath,
   sameAddress,
+  senderLabel,
   validateIssueForm,
   withIssuedOn,
   withPrestation,
@@ -381,7 +383,7 @@ function IssueForm({ services, controller, onIssued }) {
         <h2 className={HEADING}>{t('Nouvelle carte cadeau')}</h2>
         <p className="font-montserrat text-body max-w-3xl text-gray-800">
           {t(
-            'La carte est vendue au cabinet. Indiquez qui l’offre et à qui : chacun la reçoit par e-mail, avec son numéro et sa date de validité.'
+            'La carte est vendue au cabinet. Indiquez à qui elle est offerte : cette personne la reçoit par e-mail, avec son numéro et sa date de validité. L’acheteur est facultatif.'
           )}
         </p>
       </div>
@@ -389,8 +391,10 @@ function IssueForm({ services, controller, onIssued }) {
       <div className="grid gap-6 lg:grid-cols-2">
         <PersonFields
           who="sender"
-          title={t('1. De la part de')}
-          hint={t('La personne qui offre la carte.')}
+          title={t('1. De la part de (facultatif)')}
+          hint={t(
+            'Sans nom, l’e-mail du bénéficiaire ne dit pas qui offre la carte. Sans e-mail, l’acheteur ne reçoit pas de copie.'
+          )}
           value={form.sender}
           errors={errors}
           onChange={setPerson('sender')}
@@ -544,7 +548,9 @@ function IssueForm({ services, controller, onIssued }) {
           <dd className="font-medium text-gray-900">{gift}</dd>
           <dt className="text-gray-800">{t('De')}</dt>
           <dd className="break-words text-gray-900">
-            {name('sender')} · {form.sender.email.trim()}
+            {[name('sender'), form.sender.email.trim()]
+              .filter(Boolean)
+              .join(' · ') || t('Non indiqué')}
           </dd>
           <dt className="text-gray-800">{t('Pour')}</dt>
           <dd className="break-words text-gray-900">
@@ -559,10 +565,10 @@ function IssueForm({ services, controller, onIssued }) {
           </dd>
         </dl>
         <p className="mt-4">
-          {sameAddress(form)
+          {sameAddress(form) || !form.sender.email.trim()
             ? t('Un e-mail sera envoyé au bénéficiaire.')
             : t('Deux e-mails seront envoyés : à {sender} et à {recipient}.', {
-                sender: name('sender'),
+                sender: formSender(form),
                 recipient: name('recipient'),
               })}
         </p>
@@ -578,7 +584,9 @@ function CardRow({ card, open, onToggle, onResend }) {
   const { formatLocalDate } = useFormat();
   const gift = useCardGift();
   const panelId = useId();
-  const sender = fullName(card.sender) ?? t('données effacées');
+  const sender =
+    senderLabel(card.sender) ??
+    (isErased(card) ? t('données effacées') : t('acheteur non indiqué'));
   const recipient = fullName(card.recipient) ?? t('données effacées');
 
   return (
@@ -715,7 +723,7 @@ function ResendDialog({ card, controller, onClose, onDone }) {
     ['both', t('Aux deux')],
     [
       'sender',
-      t('À l’acheteur : {name}', { name: fullName(card?.sender) ?? '' }),
+      t('À l’acheteur : {name}', { name: senderLabel(card?.sender) ?? '' }),
     ],
     [
       'recipient',
@@ -903,7 +911,7 @@ function IssuedCards({ enabled, controller }) {
   } else {
     form = (
       <IssueForm
-        key={formKey}
+        key={`form-${formKey}`}
         services={data.services}
         controller={controller}
         onIssued={(card) => {
@@ -920,7 +928,7 @@ function IssuedCards({ enabled, controller }) {
       {form}
       {/* A new key after a card is sent: the list reloads from page 1. */}
       <IssuedList
-        key={version}
+        key={`list-${version}`}
         enabled={enabled}
         controller={controller}
         onResent={() => setDone({ resent: true })}
@@ -941,7 +949,7 @@ function IssuedCards({ enabled, controller }) {
                   {
                     serial: done.serialNumber,
                     gift: gift(done),
-                    sender: fullName(done.sender),
+                    sender: senderLabel(done.sender),
                     recipient: fullName(done.recipient),
                   }
                 )
