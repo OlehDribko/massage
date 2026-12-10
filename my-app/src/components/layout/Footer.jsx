@@ -5,6 +5,7 @@ import NavLink from '@/components/ui/NavLink';
 import { LEGAL_PATHS } from '@/content/legal/paths';
 import { Link } from '@/i18n/client';
 import { BUSINESS, SITE } from '@/config/site';
+import { addressLine } from '@/lib/booking/calendar';
 import { getT } from '@/i18n/server';
 import { msg } from '@/i18n/translate';
 
@@ -14,8 +15,6 @@ const LEGAL_LINK =
 const NAVIGATION = [
   { href: '/#services', label: msg('Ce que nous faisons') },
   { href: '/#about', label: msg('À propos') },
-  // TODO: no "réalisations/portfolio" section exists yet in this design
-  { href: '#', label: msg('Nos réalisations') },
   { href: '/#testimonials', label: msg('Avis') },
 ];
 
@@ -125,7 +124,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <address className="not-italic">
-                    {BUSINESS.address.street}, {BUSINESS.address.city}
+                    {addressLine(BUSINESS.address)}
                   </address>
                 </li>
                 <li>{t(BUSINESS.openingHours.display)}</li>

@@ -15,6 +15,8 @@ const messages = {
   'Confirmer votre <accent>inscription</accent>':
     'Confirm your <accent>subscription</accent>',
   'Page introuvable': 'Page not found',
+  'Une erreur est survenue': 'An error occurred',
+  'La page n’a pas pu s’afficher.': 'The page could not be displayed.',
   'Erreur 404': 'Error 404',
   'Cette page est <accent>introuvable</accent>':
     'This page <accent>can’t be found</accent>',
@@ -257,7 +259,6 @@ const messages = {
   'Espace personnel': 'Personal area',
   'Ce que nous faisons': 'What we do',
   'À propos': 'About',
-  'Nos réalisations': 'Our work',
   Avis: 'Reviews',
   'Massage bien-être, sans visée médicale ni thérapeutique, dans un cadre calme et confidentiel à Bordeaux.':
     'Well-being massage, with no medical or therapeutic purpose, in a calm, confidential setting in Bordeaux.',
@@ -349,6 +350,8 @@ const messages = {
   'Tensions chroniques du dos et de la nuque': 'Chronic back and neck tension',
   'Stress accumulé et sommeil perturbé': 'Built-up stress and disturbed sleep',
   'Manque d’énergie au quotidien': 'Lack of energy day to day',
+  'Épaule détendue après un massage, à la lumière douce':
+    'Relaxed shoulder after a massage, in soft light',
   'Pose de ventouses sur le dos pendant une séance':
     'Cupping on the back during a session',
   'Ce que vous recevez': 'What you get',
@@ -697,8 +700,8 @@ const messages = {
   'Cabinet de massage à Bordeaux : massages bien-être dans un cadre calme et confidentiel. Réservation en ligne.':
     'Massage practice in Bordeaux: well-being massages in a calm, confidential setting. Book online.',
   'Mar – Dim, 10h – 19h': 'Tue – Sun, 10am – 7pm',
-  'En vous inscrivant, vous acceptez de recevoir par e-mail les offres et actualités du cabinet. Un lien de confirmation vous sera envoyé ; désinscription possible à tout moment.':
-    'By subscribing, you agree to receive the practice’s offers and news by email. A confirmation link will be sent to you; you can unsubscribe at any time.',
+  'Nous vous enverrons nos actualités et nos offres par e-mail. Désinscription possible à tout moment.':
+    'We will send you our news and offers by email. You can unsubscribe at any time.',
   'Choisir un horaire': 'Choose a time',
   'E-mail': 'Email',
   'Indiquez le montant de la carte cadeau.': 'Enter the gift card amount.',

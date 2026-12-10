@@ -14,6 +14,8 @@ const messages = {
   'Confirmer votre <accent>inscription</accent>':
     'Підтвердьте <accent>підписку</accent>',
   'Page introuvable': 'Сторінку не знайдено',
+  'Une erreur est survenue': 'Сталася помилка',
+  'La page n’a pas pu s’afficher.': 'Не вдалося показати сторінку.',
   'Erreur 404': 'Помилка 404',
   'Cette page est <accent>introuvable</accent>':
     'Цю сторінку <accent>не знайдено</accent>',
@@ -257,7 +259,6 @@ const messages = {
   'Espace personnel': 'Особистий кабінет',
   'Ce que nous faisons': 'Що ми робимо',
   'À propos': 'Про мене',
-  'Nos réalisations': 'Наші роботи',
   Avis: 'Відгуки',
   'Massage bien-être, sans visée médicale ni thérapeutique, dans un cadre calme et confidentiel à Bordeaux.':
     'Масаж для гарного самопочуття, без медичної чи лікувальної мети, у спокійній, конфіденційній атмосфері в Бордо.',
@@ -349,6 +350,8 @@ const messages = {
     'Хронічне напруження в спині та шиї',
   'Stress accumulé et sommeil perturbé': 'Накопичений стрес і порушений сон',
   'Manque d’énergie au quotidien': 'Брак енергії в повсякденному житті',
+  'Épaule détendue après un massage, à la lumière douce':
+    'Розслаблене плече після масажу в м’якому світлі',
   'Pose de ventouses sur le dos pendant une séance':
     'Баночний масаж спини під час сеансу',
   'Ce que vous recevez': 'Що ви отримуєте',
@@ -707,8 +710,8 @@ const messages = {
   'Cabinet de massage à Bordeaux : massages bien-être dans un cadre calme et confidentiel. Réservation en ligne.':
     'Масажний кабінет у Бордо: масажі для гарного самопочуття в спокійній, конфіденційній атмосфері. Онлайн-запис.',
   'Mar – Dim, 10h – 19h': 'Вт – Нд, 10:00 – 19:00',
-  'En vous inscrivant, vous acceptez de recevoir par e-mail les offres et actualités du cabinet. Un lien de confirmation vous sera envoyé ; désinscription possible à tout moment.':
-    'Підписуючись, ви погоджуєтеся отримувати пропозиції та новини кабінету електронною поштою. Вам надішлють посилання для підтвердження; відписатися можна будь-коли.',
+  'Nous vous enverrons nos actualités et nos offres par e-mail. Désinscription possible à tout moment.':
+    'Надсилатимемо новини й пропозиції на вашу електронну пошту. Відписатися можна будь-коли.',
   'Choisir un horaire': 'Вибір часу',
   'E-mail': 'E-mail',
   'Indiquez le montant de la carte cadeau.': 'Вкажіть суму сертифіката.',

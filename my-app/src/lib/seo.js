@@ -11,6 +11,10 @@ import { createFormat } from '@/lib/format';
 
 const translatorFor = (locale) => createTranslator(locale, getMessages(locale));
 
+/** "/en/reserver" → "https://domain/en/reserver" (SITE_URL set). */
+const absoluteUrl = (path) => (path === '/' ? SITE_URL : `${SITE_URL}${path}`);
+const BUSINESS_ID = SITE_URL ? `${SITE_URL}/#business` : null;
+
 function openGraphBase(locale) {
   const t = translatorFor(locale);
   return {
@@ -86,7 +90,9 @@ export function pageMetadata({
       card: 'summary_large_image',
       title: shareTitle,
       description,
-      images: [SITE.ogImage.url],
+      images: [
+        { url: SITE.ogImage.url, alt: translatorFor(locale)(SITE.ogImage.alt) },
+      ],
     },
   };
 }
@@ -107,8 +113,9 @@ function offerCatalog(catalog, t, format) {
         '@type': 'Service',
         name: `${prestation.name} — ${formatDuration(service.durationMinutes)}`,
       },
+      // The indexable booking page (the per-service pages are noindex).
       ...(SITE_URL && {
-        url: `${SITE_URL}${localizePath(format.language, `/reserver/${encodeURIComponent(service.id)}`)}`,
+        url: absoluteUrl(localizePath(format.language, '/reserver')),
       }),
     }))
   );
@@ -142,9 +149,9 @@ export function localBusinessJsonLd(catalog = null, locale = DEFAULT_LOCALE) {
     '@context': 'https://schema.org',
     '@type': 'HealthAndBeautyBusiness',
     ...(SITE_URL && {
-      '@id': `${SITE_URL}/#business`,
-      url: locale === DEFAULT_LOCALE ? SITE_URL : `${SITE_URL}/${locale}`,
-      image: `${SITE_URL}${SITE.ogImage.url}`,
+      '@id': BUSINESS_ID,
+      url: absoluteUrl(localizePath(locale, '/')),
+      image: absoluteUrl(SITE.ogImage.url),
     }),
     name: SITE.name,
     description: t(SITE.description),
@@ -155,16 +162,20 @@ export function localBusinessJsonLd(catalog = null, locale = DEFAULT_LOCALE) {
       streetAddress: address.street,
       postalCode: address.postalCode,
       addressLocality: address.city,
+      addressRegion: address.region,
       addressCountry: address.country,
     },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: openingHours.days,
-        opens: openingHours.opens,
-        closes: openingHours.closes,
-      },
-    ],
+    // Only confirmed hours (BUSINESS.openingHours.confirmed).
+    ...(openingHours.confirmed === true && {
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: openingHours.days,
+          opens: openingHours.opens,
+          closes: openingHours.closes,
+        },
+      ],
+    }),
     areaServed: { '@type': 'City', name: address.city },
     currenciesAccepted: 'EUR',
     ...offerCatalog(catalog, t, format),
@@ -175,5 +186,23 @@ export function localBusinessJsonLd(catalog = null, locale = DEFAULT_LOCALE) {
         )
       ),
     ],
+  };
+}
+
+/**
+ * schema.org WebSite: the site name search engines show above the result,
+ * its languages and its publisher (the business above). Only with a
+ * domain: without a URL the object says nothing useful.
+ */
+export function webSiteJsonLd(locale = DEFAULT_LOCALE) {
+  if (!SITE_URL) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    url: absoluteUrl(localizePath(locale, '/')),
+    name: SITE.name,
+    inLanguage: LOCALES,
+    publisher: { '@id': BUSINESS_ID },
   };
 }

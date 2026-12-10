@@ -1,7 +1,7 @@
 /*
  * The single owner of the browser session (docs: Massage-backend
  * docs/auth-and-profiles.md, section 5). React only subscribes to it, so
- * re-renders and Strict Mode cannot start a second anonymous sign-in or a
+ * re-renders and Strict Mode cannot start a second session restore or a
  * parallel sync.
  *
  * Two independent parts of the state:
@@ -12,6 +12,13 @@
  *
  * Firebase is injected (`loadFirebase`), which keeps this file free of SDK
  * imports and testable with a fake.
+ *
+ * Lazy session: no anonymous (guest) session is ever created. A visitor
+ * without an account is simply «no user» once Firebase has restored (or
+ * ruled out) a persisted session; sign-up and Google create the account
+ * directly. A guest session persisted by an earlier version is still
+ * restored and linked (same UID) as before. `start()` runs only where the
+ * session is needed (AuthProvider: useAuthSession, or a remembered account).
  */
 
 import { validatorFor } from '../api/contract.js';
@@ -64,8 +71,7 @@ export function createAuthController({
     phase: 'idle', // idle → starting → ready | error
     error: null,
     // True once Firebase has restored (or ruled out) a persisted session:
-    // from then on "no permanent account" is known, even while the
-    // anonymous session is still being created.
+    // from then on "no permanent account" is known.
     sessionKnown: false,
     user: null,
     profile: EMPTY_PROFILE,
@@ -78,7 +84,6 @@ export function createAuthController({
 
   let fb = null;
   let startPromise = null;
-  let anonymousPromise = null;
   let unsubscribeAuth = null;
   // While a sign-in/link flow runs, Firebase may switch tokens under us;
   // automatic syncs and their error handling wait for the flow's own sync.
@@ -240,25 +245,6 @@ export function createAuthController({
     return promise;
   }
 
-  /** Anonymous session — only when there is no user at all. One at a time. */
-  function ensureSession() {
-    if (fb.currentUser()) return Promise.resolve();
-    if (!anonymousPromise) {
-      anonymousPromise = fb
-        .signInAnonymously()
-        .then(() => {
-          if (state.phase === 'error') set({ phase: 'ready', error: null });
-        })
-        .catch((error) => {
-          set({ phase: 'error', error: { code: error?.code ?? 'unknown' } });
-        })
-        .finally(() => {
-          anonymousPromise = null;
-        });
-    }
-    return anonymousPromise;
-  }
-
   function handleAuthChange(firebaseUser) {
     const previousUid = state.user?.uid ?? null;
     const nextUid = firebaseUser?.uid ?? null;
@@ -274,11 +260,8 @@ export function createAuthController({
       set({ user: toUser(firebaseUser) });
     }
 
-    if (!firebaseUser) {
-      // Signed out (or the session vanished): a new guest, as documented.
-      if (flowDepth === 0) ensureSession();
-      return;
-    }
+    // Signed out (or the session vanished): no user, no new guest session.
+    if (!firebaseUser) return;
     // A user restored before the subscription has no profile yet: sync it on
     // the first notification (once — syncProfile shares a running request).
     if (
@@ -293,15 +276,14 @@ export function createAuthController({
     set({ phase: 'starting', error: null });
     try {
       fb = fb ?? (await loadFirebase());
-      // Restore the persisted session first: otherwise a signed-in user
-      // would briefly have "no session" and get an anonymous one instead.
+      // Restore the persisted session first: until then «no user» is not
+      // known yet (status 'loading', never a false «Se connecter»).
       await fb.authStateReady();
       // The header can show "Se connecter" / "Mon compte" now, without
-      // waiting for the anonymous sign-in or the profile sync.
+      // waiting for the profile sync.
       set({ sessionKnown: true, user: toUser(fb.currentUser()) });
       if (!unsubscribeAuth) {
-        // First notification: the restored user (→ sync) or none (→ the
-        // documented anonymous session, once, via ensureSession).
+        // First notification: the restored user (→ sync) or none.
         unsubscribeAuth = fb.onAuthStateChanged(handleAuthChange);
       }
       set({ phase: 'ready' });
@@ -319,12 +301,10 @@ export function createAuthController({
   /** Manual retry after a failure; never loops on its own. */
   function retry() {
     if (state.phase === 'error') {
-      if (!fb || !unsubscribeAuth) {
-        startPromise = bootstrap();
-        return startPromise;
-      }
-      return ensureSession();
+      startPromise = bootstrap();
+      return startPromise;
     }
+    if (state.phase === 'idle') return start();
     const user = fb?.currentUser();
     if (user) return syncProfile(user, { force: true });
     return Promise.resolve();
@@ -332,8 +312,9 @@ export function createAuthController({
 
   async function signOut() {
     cancelRetry();
+    if (!fb) return; // never started: nobody is signed in here
     await fb.signOut();
-    // onAuthStateChanged(null) clears the profile and creates a new guest.
+    // onAuthStateChanged(null) clears the profile; no new guest session.
   }
 
   /**
@@ -342,6 +323,7 @@ export function createAuthController({
    * sign-up newsletter checkbox): later syncs never repeat it.
    */
   async function runFlow(flow, syncBody) {
+    requireFirebase();
     flowDepth += 1;
     try {
       const result = await flow();
@@ -353,6 +335,17 @@ export function createAuthController({
       flowDepth -= 1;
     }
   }
+
+  // Sign-in forms are shown only once the session is known (started);
+  // synchronous, so the Google popup keeps the click's user activation.
+  const requireFirebase = () => {
+    if (!fb) {
+      const error = new Error('Session not started');
+      error.code = 'auth/not-started';
+      throw error;
+    }
+    return fb;
+  };
 
   const requireUser = () => {
     const user = fb?.currentUser();
@@ -402,7 +395,7 @@ export function createAuthController({
    */
   async function continueWithGoogle({ marketingConsent } = {}) {
     const syncBody = optInBody(marketingConsent);
-    const current = fb.currentUser();
+    const current = requireFirebase().currentUser();
     if (!current?.isAnonymous) {
       return runFlow(() => fb.signInWithGoogle(), syncBody);
     }
@@ -434,7 +427,7 @@ export function createAuthController({
   }
 
   function sendPasswordReset(email) {
-    return fb.sendPasswordResetEmail(email);
+    return requireFirebase().sendPasswordResetEmail(email);
   }
 
   function resendVerification() {
@@ -605,7 +598,7 @@ export function createAuthController({
 
   /**
    * DELETE /api/me: the server erases the profile and deletes the Firebase
-   * user. Then the local session ends (a new guest session starts). A 401
+   * user. Then the local session ends (no new guest session). A 401
    * after an earlier complete deletion counts as deleted.
    */
   async function deleteAccount() {

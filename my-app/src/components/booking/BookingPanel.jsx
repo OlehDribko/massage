@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
-import { useAuth } from '@/components/auth/AuthProvider';
+import { useAuthSession } from '@/components/auth/AuthProvider';
 import { Link, useFormat, useRouter, useT } from '@/i18n/client';
 import { rich } from '@/i18n/rich';
 import BookingReadiness from '@/components/booking/BookingReadiness';
@@ -102,7 +102,7 @@ export default function BookingPanel({ service, intro }) {
   const t = useT();
   const format = useFormat();
   const { formatDuration, formatTime } = format;
-  const { enabled, controller, state, status } = useAuth();
+  const { enabled, controller, state, status } = useAuthSession();
   const router = useRouter();
   const searchParams = useSearchParams();
   const [slot, setSlot] = useState(() => {

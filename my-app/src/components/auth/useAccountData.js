@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { useAuth } from '@/components/auth/AuthProvider';
+import { useAuthSession } from '@/components/auth/AuthProvider';
 
 const IDLE = { status: 'idle', data: null, error: null, uid: null, key: null };
 
@@ -15,7 +15,7 @@ const IDLE = { status: 'idle', data: null, error: null, uid: null, key: null };
  * keep it stable (module-level), it is not a dependency of the request.
  */
 export function useAccountData(path, { enabled = true, validate } = {}) {
-  const { controller, state } = useAuth();
+  const { controller, state } = useAuthSession();
   const uid = state.user?.uid ?? null;
   const active = Boolean(enabled && controller && uid && path);
   const key = active ? `${uid}:${path}` : null;

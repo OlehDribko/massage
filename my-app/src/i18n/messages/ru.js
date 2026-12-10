@@ -14,6 +14,8 @@ const messages = {
   'Confirmer votre <accent>inscription</accent>':
     'Подтвердите <accent>подписку</accent>',
   'Page introuvable': 'Страница не найдена',
+  'Une erreur est survenue': 'Произошла ошибка',
+  'La page n’a pas pu s’afficher.': 'Не удалось показать страницу.',
   'Erreur 404': 'Ошибка 404',
   'Cette page est <accent>introuvable</accent>':
     'Эта страница <accent>не найдена</accent>',
@@ -256,7 +258,6 @@ const messages = {
   'Espace personnel': 'Личный кабинет',
   'Ce que nous faisons': 'Что мы делаем',
   'À propos': 'Обо мне',
-  'Nos réalisations': 'Наши работы',
   Avis: 'Отзывы',
   'Massage bien-être, sans visée médicale ni thérapeutique, dans un cadre calme et confidentiel à Bordeaux.':
     'Массаж для хорошего самочувствия, без медицинской и лечебной цели, в спокойной, конфиденциальной обстановке в Бордо.',
@@ -348,6 +349,8 @@ const messages = {
     'Хроническое напряжение в спине и шее',
   'Stress accumulé et sommeil perturbé': 'Накопившийся стресс и нарушенный сон',
   'Manque d’énergie au quotidien': 'Нехватка энергии в повседневной жизни',
+  'Épaule détendue après un massage, à la lumière douce':
+    'Расслабленное плечо после массажа в мягком свете',
   'Pose de ventouses sur le dos pendant une séance':
     'Баночный массаж спины во время сеанса',
   'Ce que vous recevez': 'Что вы получаете',
@@ -704,8 +707,8 @@ const messages = {
   'Cabinet de massage à Bordeaux : massages bien-être dans un cadre calme et confidentiel. Réservation en ligne.':
     'Массажный кабинет в Бордо: массажи для хорошего самочувствия в спокойной, конфиденциальной обстановке. Онлайн-запись.',
   'Mar – Dim, 10h – 19h': 'Вт – Вс, 10:00 – 19:00',
-  'En vous inscrivant, vous acceptez de recevoir par e-mail les offres et actualités du cabinet. Un lien de confirmation vous sera envoyé ; désinscription possible à tout moment.':
-    'Подписываясь, вы соглашаетесь получать предложения и новости кабинета по электронной почте. Вам отправят ссылку для подтверждения; отписаться можно в любой момент.',
+  'Nous vous enverrons nos actualités et nos offres par e-mail. Désinscription possible à tout moment.':
+    'Мы будем присылать новости и предложения на вашу электронную почту. Отписаться можно в любой момент.',
   'Choisir un horaire': 'Выбор времени',
   'E-mail': 'E-mail',
   'Indiquez le montant de la carte cadeau.': 'Укажите сумму сертификата.',
