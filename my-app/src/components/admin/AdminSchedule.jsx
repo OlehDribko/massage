@@ -13,6 +13,8 @@ import ConfirmDialog from '@/components/ui/ConfirmDialog';
 import DatePicker from '@/components/ui/DatePicker';
 import Notice from '@/components/ui/Notice';
 import PillButton from '@/components/ui/PillButton';
+import StickyActions from '@/components/admin/StickyActions';
+import { focusFirstError } from '@/lib/admin/focusFirstError';
 import { bookingErrorMessage } from '@/lib/booking/labels';
 import {
   WEEKDAYS,
@@ -138,6 +140,7 @@ function WeeklyEditor({ weekly, controller }) {
   const [saved, setSaved] = useState(false);
   const [kept, setKept] = useState([]);
   const write = useWrite(controller);
+  const formRef = useRef(null);
 
   const errors = Object.fromEntries(
     WEEKDAYS.map(({ value }) => [value, validateDay(days[value], t)])
@@ -179,7 +182,7 @@ function WeeklyEditor({ weekly, controller }) {
       setDirty(false);
       setSaved(true);
       setKept(result.bookings ?? []);
-    }
+    } else focusFirstError(formRef);
   };
 
   const save = (event) => {
@@ -188,7 +191,12 @@ function WeeklyEditor({ weekly, controller }) {
   };
 
   return (
-    <form noValidate onSubmit={save} className="flex flex-col gap-5">
+    <form
+      ref={formRef}
+      noValidate
+      onSubmit={save}
+      className="flex flex-col gap-5"
+    >
       <div className="rounded-panel border border-black/10 bg-white px-5 sm:px-7">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 py-4">
           <p className="font-montserrat text-label-sm font-medium text-gray-800 uppercase">
@@ -237,32 +245,40 @@ function WeeklyEditor({ weekly, controller }) {
         ) : null}
         <KeptBookings bookings={kept} />
       </div>
-      {/* Same size: full width one under the other on phones, two equal
-          columns from 640 px. */}
-      <div className="grid gap-3 sm:max-w-xl sm:grid-cols-2">
-        <PillButton
-          type="submit"
-          disabled={!dirty || invalid || write.pending}
-          aria-busy={write.pending}
-          className="w-full! px-4! disabled:opacity-60"
+      {/* Only once the week was changed (owner's choice 2026-12-11): no
+          buttons while there is nothing to save or undo. Same size: full
+          width one under the other on phones, two equal columns from
+          640 px. */}
+      {dirty ? (
+        <StickyActions
+          active={dirty}
+          surface
+          className="grid gap-3 sm:max-w-xl sm:grid-cols-2"
         >
-          {write.pending ? t('Enregistrement…') : t('Enregistrer la semaine')}
-        </PillButton>
-        <PillButton
-          variant="outline"
-          tone="dark"
-          disabled={!dirty || write.pending}
-          onClick={() => {
-            setDays(weeklyByDay(weekly));
-            setDirty(false);
-            setKept([]);
-            write.setError(null);
-          }}
-          className="w-full px-4! disabled:opacity-60"
-        >
-          {t('Annuler les modifications')}
-        </PillButton>
-      </div>
+          <PillButton
+            type="submit"
+            disabled={invalid || write.pending}
+            aria-busy={write.pending}
+            className="w-full! px-4! disabled:opacity-60"
+          >
+            {write.pending ? t('Enregistrement…') : t('Enregistrer la semaine')}
+          </PillButton>
+          <PillButton
+            variant="outline"
+            tone="dark"
+            disabled={write.pending}
+            onClick={() => {
+              setDays(weeklyByDay(weekly));
+              setDirty(false);
+              setKept([]);
+              write.setError(null);
+            }}
+            className="w-full px-4! disabled:opacity-60"
+          >
+            {t('Annuler les modifications')}
+          </PillButton>
+        </StickyActions>
+      ) : null}
     </form>
   );
 }
@@ -341,6 +357,7 @@ function ExceptionForm({
   const [intervals, setIntervals] = useState(start.intervals);
   const [touched, setTouched] = useState(false);
   const write = useWrite(controller);
+  const formRef = useRef(null);
 
   const intervalErrors = mode === 'off' ? {} : validateDay(intervals, t);
   const emptyIntervals = mode === 'hours' && intervals.length === 0;
@@ -358,6 +375,8 @@ function ExceptionForm({
       ? mode === 'off'
       : mode === 'hours' &&
         sameIntervals(normalizeIntervals(replacing.intervals), next));
+  // A date picked whose hours differ from what it has now.
+  const changed = Boolean(date) && !asUsual && !unchanged;
   const invalid =
     !date ||
     emptyIntervals ||
@@ -380,7 +399,10 @@ function ExceptionForm({
   // keepBookings: after a 409, the admin saves anyway (bookings stay valid).
   const submit = async (keepBookings = false) => {
     setTouched(true);
-    if (invalid) return;
+    if (invalid) {
+      focusFirstError(formRef);
+      return;
+    }
     const body = mode === 'off' ? { closed: true } : { intervals: next };
     const result = await write.run(`/api/admin/schedule/exceptions/${date}`, {
       method: 'PUT',
@@ -395,7 +417,7 @@ function ExceptionForm({
         }),
         result.bookings ?? []
       );
-    }
+    } else focusFirstError(formRef);
   };
 
   const save = (event) => {
@@ -405,6 +427,7 @@ function ExceptionForm({
 
   return (
     <form
+      ref={formRef}
       noValidate
       onSubmit={save}
       className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-8"
@@ -422,7 +445,7 @@ function ExceptionForm({
           onChange={pick}
         />
         {touched && !date ? (
-          <p className="font-montserrat text-body-sm text-error">
+          <p role="alert" className="font-montserrat text-body-sm text-error">
             {t('Choisissez une date dans le calendrier.')}
           </p>
         ) : null}
@@ -483,7 +506,7 @@ function ExceptionForm({
           </p>
         )}
         {touched && emptyIntervals ? (
-          <p className="font-montserrat text-body-sm text-error">
+          <p role="alert" className="font-montserrat text-body-sm text-error">
             {t('Ajoutez au moins une plage, ou choisissez « Jour de repos ».')}
           </p>
         ) : null}
@@ -520,33 +543,37 @@ function ExceptionForm({
           {notice ? <Notice>{notice}</Notice> : null}
           <KeptBookings bookings={kept} />
         </div>
-        {/* Full width of the column, one under the other at the same size
-            (side by side they would wrap in this narrow column). */}
-        <div className="mt-auto grid gap-3">
-          <PillButton
-            type="submit"
-            disabled={write.pending || asUsual || unchanged}
-            aria-busy={write.pending}
-            className="w-full! px-4! disabled:opacity-60"
-          >
-            {write.pending
-              ? t('Enregistrement…')
-              : replacing
-                ? t('Enregistrer les modifications')
-                : t('Enregistrer la date')}
-          </PillButton>
-          {initialDate ? (
+        {/* Only once there is something to save (owner's choice
+            2026-12-11), as in the week. Full width of the column, one
+            under the other at the same size (side by side they would wrap
+            in this narrow column). */}
+        {changed || write.pending ? (
+          <StickyActions active surface className="mt-auto grid gap-3">
             <PillButton
-              type="button"
-              variant="outline"
-              tone="dark"
-              onClick={onCancelEdit}
-              className="w-full px-4!"
+              type="submit"
+              disabled={write.pending}
+              aria-busy={write.pending}
+              className="w-full! px-4! disabled:opacity-60"
             >
-              {t('Annuler la modification')}
+              {write.pending
+                ? t('Enregistrement…')
+                : replacing
+                  ? t('Enregistrer les modifications')
+                  : t('Enregistrer la date')}
             </PillButton>
-          ) : null}
-        </div>
+            {initialDate ? (
+              <PillButton
+                type="button"
+                variant="outline"
+                tone="dark"
+                onClick={onCancelEdit}
+                className="w-full px-4!"
+              >
+                {t('Annuler la modification')}
+              </PillButton>
+            ) : null}
+          </StickyActions>
+        ) : null}
       </div>
     </form>
   );
@@ -709,7 +736,13 @@ function ScheduleContent({ controller, enabled }) {
   // Bookings left outside the hours by the last change (keepBookings).
   const [kept, setKept] = useState([]);
   const formRef = useRef(null);
+  // The pressed « Modifier » again closes the edit (the cancel button
+  // only shows once something changed).
   const edit = (date) => {
+    if (editing?.date === date) {
+      setEditing(null);
+      return;
+    }
     setEditing({ date, nonce: Date.now() });
     setNotice(null);
     setKept([]);
