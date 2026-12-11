@@ -53,17 +53,21 @@ export const SITE = {
 export const INDEXABLE_ROUTES = ['/', '/reserver'];
 
 /**
- * Owner details for the legal notice (Mentions légales, LCEN art. 6).
+ * Owner details for the legal notice (Mentions légales, LCEN art. 6), from
+ * the URSSAF affiliation notice (registered name, SIRET).
  * null = not given yet: the page shows « à compléter ».
- * TODO before release: fill them in with the owner.
+ * The address shown is the practice (BUSINESS.address), not the registered
+ * home address.
  */
 export const LEGAL = {
-  owner: null, // legal name of the operator (e.g. « Stefaniia Ben, EI »)
-  status: null, // e.g. « Entrepreneur individuel (micro-entreprise) »
-  siret: null,
-  vat: null, // e.g. « TVA non applicable, art. 293 B du CGI »
-  publisher: null, // directeur·rice de la publication
-  updated: '2026-12-01',
+  // Legal name; « Ben » is the name used in the brand. Since 2022 an
+  // individual entrepreneur shows « EI » next to the name.
+  owner: 'Stefaniya Procak (nom d’usage Ben), EI',
+  status: 'Entrepreneur individuel (micro-entrepreneur)',
+  siret: '954 001 756 00012',
+  vat: null, // TODO: confirm with the owner (« TVA non applicable, art. 293 B du CGI »?)
+  publisher: 'Stefaniya Procak',
+  updated: '2026-12-11',
 };
 
 // Practice details as shown in the footer.
