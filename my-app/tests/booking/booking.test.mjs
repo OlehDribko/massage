@@ -27,6 +27,7 @@ import { CATEGORIES, SERVICE_GROUPS } from '../../src/content/services.js';
 import {
   adminNotificationLabel,
   bookingErrorMessage,
+  clientChangeErrorMessage,
   clientNotificationText,
   isRetryable,
   readinessSteps,
@@ -440,5 +441,26 @@ test('flow: what a failed booking changes', () => {
   assert.equal(
     afterBookingError({ code: 'TOKEN_EXPIRED', status: 401 }).keepIntent,
     false
+  );
+});
+
+test('client move or cancel after the 2 working hours: one message; admin keeps « started »', () => {
+  const closed =
+    'Il reste moins de 2 heures ouvrées avant le rendez-vous : il ne peut plus être déplacé ni annulé en ligne. Écrivez-moi de préférence par e-mail ou SMS.';
+  assert.equal(
+    clientChangeErrorMessage({ code: 'CANCELLATION_WINDOW_CLOSED' }),
+    closed
+  );
+  assert.equal(
+    clientChangeErrorMessage({ code: 'RESCHEDULE_WINDOW_CLOSED' }),
+    closed
+  );
+  assert.equal(
+    bookingErrorMessage({ code: 'CANCELLATION_WINDOW_CLOSED' }),
+    'Le rendez-vous a déjà commencé ou est terminé : il ne peut plus être annulé.'
+  );
+  assert.equal(
+    clientChangeErrorMessage({ code: 'BOOKING_NOT_ACTIVE' }),
+    bookingErrorMessage({ code: 'BOOKING_NOT_ACTIVE' })
   );
 });
