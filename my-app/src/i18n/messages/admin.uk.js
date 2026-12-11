@@ -344,8 +344,8 @@ const messages = {
   'Aucune réservation possible ce jour-là.': 'Цього дня записатися неможливо.',
   '{time} (depuis la veille)': '{time} (з попереднього дня)',
   '{time} (jusqu’au lendemain {end})': '{time} (до наступного дня, {end})',
-  'Choisissez la source : Treatwell ou Planity.':
-    'Виберіть джерело: Treatwell або Planity.',
+  'Choisissez la source.': 'Виберіть джерело.',
+  Occupé: 'Зайнято',
   'Choisissez une date.': 'Оберіть дату.',
   'La date ne peut pas être passée.': 'Дата не може бути в минулому.',
   'Au plus {n} jours à l’avance.': 'Не більше ніж на {n} днів уперед.',

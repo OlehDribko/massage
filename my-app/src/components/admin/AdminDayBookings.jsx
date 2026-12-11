@@ -25,6 +25,7 @@ import {
   blocksCountLabel,
   blocksOf,
   layoutLanes,
+  sourceLabel,
 } from '@/lib/admin/blocks';
 import { dayState } from '@/lib/admin/calendar';
 import { validatorFor } from '@/lib/api/contract';
@@ -211,7 +212,7 @@ function DayTimeline({
                   {blockTimeLabel(item, date, t)} · {t('indisponible')}
                 </span>
                 <span className="w-full truncate text-sm font-semibold">
-                  {item.title}
+                  {sourceLabel(item.title, t)}
                 </span>
                 <span className="sr-only">{t(' — modifier ou supprimer')}</span>
               </button>

@@ -26,6 +26,7 @@ import {
   fieldErrorsFrom,
   newBlockForm,
   patchBody,
+  sourceLabel,
   sourceOptions,
   validateBlockForm,
 } from '@/lib/admin/blocks';
@@ -288,7 +289,7 @@ export default function BlockDialog({
               id={titleId}
               className="font-faustina text-title-sm text-third-900 break-words sm:text-[2rem] sm:leading-tight"
             >
-              {block.title}
+              {sourceLabel(block.title, t)}
             </h2>
             <p className="font-montserrat text-body text-gray-900">
               <span className="inline-block first-letter:uppercase">
@@ -343,7 +344,7 @@ export default function BlockDialog({
             {t('Supprimer cette indisponibilité ?')}
           </h2>
           <p className="font-montserrat text-body text-gray-800">
-            {t('« {title} » —', { title: block.title })}{' '}
+            {t('« {title} » —', { title: sourceLabel(block.title, t) })}{' '}
             <span className="first-letter:uppercase">
               {formatLocalDate(form.date, { year: true })}
             </span>
@@ -499,7 +500,8 @@ export default function BlockDialog({
               onChange={(event) => set('title')(event.target.value)}
               className={`font-montserrat text-body focus:border-third-200 focus:ring-third-200/30 h-12 rounded-xl border bg-white px-3.5 text-gray-900 focus:ring-2 focus:outline-none ${errors.title ? 'border-error' : 'border-black/20'}`}
             >
-              {/* No preselected source: the admin picks one explicitly. */}
+              {/* « Occupé » is preselected for a new block; this empty
+                  option only shows for a block without any title. */}
               {form.title.trim() ? null : (
                 <option value="" disabled>
                   {t('Choisissez la source')}
@@ -508,7 +510,7 @@ export default function BlockDialog({
               {sourceOptions(block?.title).map((source) => (
                 <option key={source} value={source}>
                   {BLOCK_SOURCES.includes(source)
-                    ? source
+                    ? sourceLabel(source, t)
                     : t('{title} (titre actuel)', { title: source })}
                 </option>
               ))}
