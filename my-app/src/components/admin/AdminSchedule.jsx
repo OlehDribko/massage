@@ -193,35 +193,39 @@ function WeeklyEditor({ weekly, controller }) {
           <Notice>{t('Horaires de la semaine enregistrés.')}</Notice>
         ) : null}
       </div>
-      {/* Same size: full width one under the other on phones, two equal
-          columns from 640 px. */}
-      <StickyActions
-        active={dirty}
-        surface
-        className="grid gap-3 sm:max-w-xl sm:grid-cols-2"
-      >
-        <PillButton
-          type="submit"
-          disabled={!dirty || invalid || write.pending}
-          aria-busy={write.pending}
-          className="w-full! px-4! disabled:opacity-60"
+      {/* Only once the week was changed (owner's choice 2026-12-11): no
+          buttons while there is nothing to save or undo. Same size: full
+          width one under the other on phones, two equal columns from
+          640 px. */}
+      {dirty ? (
+        <StickyActions
+          active={dirty}
+          surface
+          className="grid gap-3 sm:max-w-xl sm:grid-cols-2"
         >
-          {write.pending ? t('Enregistrement…') : t('Enregistrer la semaine')}
-        </PillButton>
-        <PillButton
-          variant="outline"
-          tone="dark"
-          disabled={!dirty || write.pending}
-          onClick={() => {
-            setDays(weeklyByDay(weekly));
-            setDirty(false);
-            write.setError(null);
-          }}
-          className="w-full px-4! disabled:opacity-60"
-        >
-          {t('Annuler les modifications')}
-        </PillButton>
-      </StickyActions>
+          <PillButton
+            type="submit"
+            disabled={invalid || write.pending}
+            aria-busy={write.pending}
+            className="w-full! px-4! disabled:opacity-60"
+          >
+            {write.pending ? t('Enregistrement…') : t('Enregistrer la semaine')}
+          </PillButton>
+          <PillButton
+            variant="outline"
+            tone="dark"
+            disabled={write.pending}
+            onClick={() => {
+              setDays(weeklyByDay(weekly));
+              setDirty(false);
+              write.setError(null);
+            }}
+            className="w-full px-4! disabled:opacity-60"
+          >
+            {t('Annuler les modifications')}
+          </PillButton>
+        </StickyActions>
+      ) : null}
     </form>
   );
 }
