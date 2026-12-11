@@ -321,6 +321,8 @@ function ExceptionForm({
       ? mode === 'off'
       : mode === 'hours' &&
         sameIntervals(normalizeIntervals(replacing.intervals), next));
+  // A date picked whose hours differ from what it has now.
+  const changed = Boolean(date) && !asUsual && !unchanged;
   const invalid =
     !date ||
     emptyIntervals ||
@@ -480,37 +482,37 @@ function ExceptionForm({
           />
         ) : null}
         <div role="status">{notice ? <Notice>{notice}</Notice> : null}</div>
-        {/* Full width of the column, one under the other at the same size
-            (side by side they would wrap in this narrow column). */}
-        <StickyActions
-          active={Boolean(date) && !asUsual && !unchanged}
-          surface
-          className="mt-auto grid gap-3"
-        >
-          <PillButton
-            type="submit"
-            disabled={write.pending || asUsual || unchanged}
-            aria-busy={write.pending}
-            className="w-full! px-4! disabled:opacity-60"
-          >
-            {write.pending
-              ? t('Enregistrement…')
-              : replacing
-                ? t('Enregistrer les modifications')
-                : t('Enregistrer la date')}
-          </PillButton>
-          {initialDate ? (
+        {/* Only once there is something to save (owner's choice
+            2026-12-11), as in the week. Full width of the column, one
+            under the other at the same size (side by side they would wrap
+            in this narrow column). */}
+        {changed || write.pending ? (
+          <StickyActions active surface className="mt-auto grid gap-3">
             <PillButton
-              type="button"
-              variant="outline"
-              tone="dark"
-              onClick={onCancelEdit}
-              className="w-full px-4!"
+              type="submit"
+              disabled={write.pending}
+              aria-busy={write.pending}
+              className="w-full! px-4! disabled:opacity-60"
             >
-              {t('Annuler la modification')}
+              {write.pending
+                ? t('Enregistrement…')
+                : replacing
+                  ? t('Enregistrer les modifications')
+                  : t('Enregistrer la date')}
             </PillButton>
-          ) : null}
-        </StickyActions>
+            {initialDate ? (
+              <PillButton
+                type="button"
+                variant="outline"
+                tone="dark"
+                onClick={onCancelEdit}
+                className="w-full px-4!"
+              >
+                {t('Annuler la modification')}
+              </PillButton>
+            ) : null}
+          </StickyActions>
+        ) : null}
       </div>
     </form>
   );
@@ -667,7 +669,13 @@ function ScheduleContent({ controller, enabled }) {
   const [editing, setEditing] = useState(null); // { date, nonce }
   const [notice, setNotice] = useState(null);
   const formRef = useRef(null);
+  // The pressed « Modifier » again closes the edit (the cancel button
+  // only shows once something changed).
   const edit = (date) => {
+    if (editing?.date === date) {
+      setEditing(null);
+      return;
+    }
     setEditing({ date, nonce: Date.now() });
     setNotice(null);
     formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
