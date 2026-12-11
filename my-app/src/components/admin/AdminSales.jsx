@@ -8,6 +8,8 @@ import { useAccountData } from '@/components/auth/useAccountData';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
 import DateField from '@/components/ui/DateField';
 import Notice from '@/components/ui/Notice';
+import StickyActions from '@/components/admin/StickyActions';
+import { focusFirstError } from '@/lib/admin/focusFirstError';
 import PillButton from '@/components/ui/PillButton';
 import StatusBadge from '@/components/ui/StatusBadge';
 import SuccessDialog from '@/components/ui/SuccessDialog';
@@ -522,7 +524,7 @@ function PrestationRow({ prestation, form, errors, open, onToggle, onRow }) {
             </p>
           ) : null}
           {failed && !open ? (
-            <p className="text-error mt-1.5 text-xs font-semibold">
+            <p role="alert" className="text-error mt-1.5 text-xs font-semibold">
               {t('Vérifiez les prix de cette prestation.')}
             </p>
           ) : null}
@@ -660,6 +662,7 @@ function NewSaleForm({ services, controller, onCreated }) {
   const [pending, setPending] = useState(false);
   const [intent] = useState(() => createBlockIntent());
   const busy = useRef(false);
+  const formRef = useRef(null);
   const ids = { startsOn: useId(), endsOn: useId() };
   const sections = catalogSections(
     buildCatalog(services, SERVICE_GROUPS),
@@ -725,7 +728,11 @@ function NewSaleForm({ services, controller, onCreated }) {
     setTouched(true);
     const found = validateSaleForm(form, services, today, t);
     openWith(found.rows);
-    if (hasErrors(found) || busy.current) return;
+    if (hasErrors(found)) {
+      focusFirstError(formRef);
+      return;
+    }
+    if (busy.current) return;
     const body = createSalesBody(form, services);
     busy.current = true;
     setPending(true);
@@ -750,6 +757,7 @@ function NewSaleForm({ services, controller, onCreated }) {
       intent.settle(error);
       setFailure({ error, items: body.items });
       openWith(saleErrorsFrom(error, body.items, t).rows);
+      focusFirstError(formRef);
     } finally {
       busy.current = false;
       setPending(false);
@@ -762,7 +770,12 @@ function NewSaleForm({ services, controller, onCreated }) {
       : t(CATEGORIES.find((category) => category.key === key)?.label ?? key);
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-6">
+    <form
+      ref={formRef}
+      onSubmit={submit}
+      noValidate
+      className="flex flex-col gap-6"
+    >
       <div className="flex flex-col gap-2">
         <h2 className={HEADING}>{t('Nouvelle offre de saison')}</h2>
         <p className="font-montserrat text-body max-w-3xl text-gray-800">
@@ -793,7 +806,10 @@ function NewSaleForm({ services, controller, onCreated }) {
                 onChange={setField(field)}
               />
               {errors[field] ? (
-                <p className="font-montserrat text-body-sm text-error text-center">
+                <p
+                  role="alert"
+                  className="font-montserrat text-body-sm text-error text-center"
+                >
                   {errors[field]}
                 </p>
               ) : null}
@@ -834,14 +850,21 @@ function NewSaleForm({ services, controller, onCreated }) {
         ))}
       </div>
 
-      <div className={`${CARD} sm:flex-row sm:items-center sm:justify-between`}>
+      <StickyActions
+        active={chosen.length > 0}
+        className={`${CARD} sm:flex-row sm:items-center sm:justify-between`}
+      >
         <div className="flex flex-col gap-3">
           <p className="font-montserrat text-body text-gray-900" role="status">
             {t('{n} prestation sélectionnée|{n} prestations sélectionnées', {
               n: chosen.length,
             })}
           </p>
-          {errors.form ? <Notice tone="error">{errors.form}</Notice> : null}
+          {errors.form ? (
+            <div role="alert">
+              <Notice tone="error">{errors.form}</Notice>
+            </div>
+          ) : null}
           {failure ? (
             <Notice tone="error">{saleErrorMessage(failure.error, t)}</Notice>
           ) : null}
@@ -858,7 +881,7 @@ function NewSaleForm({ services, controller, onCreated }) {
               ? t('Réessayer')
               : t('Lancer l’offre')}
         </PillButton>
-      </div>
+      </StickyActions>
     </form>
   );
 }

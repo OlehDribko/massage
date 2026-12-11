@@ -13,6 +13,8 @@ import ConfirmDialog from '@/components/ui/ConfirmDialog';
 import DatePicker from '@/components/ui/DatePicker';
 import Notice from '@/components/ui/Notice';
 import PillButton from '@/components/ui/PillButton';
+import StickyActions from '@/components/admin/StickyActions';
+import { focusFirstError } from '@/lib/admin/focusFirstError';
 import { bookingErrorMessage } from '@/lib/booking/labels';
 import {
   WEEKDAYS,
@@ -99,6 +101,7 @@ function WeeklyEditor({ weekly, controller }) {
   const [dirty, setDirty] = useState(false);
   const [saved, setSaved] = useState(false);
   const write = useWrite(controller);
+  const formRef = useRef(null);
 
   const errors = Object.fromEntries(
     WEEKDAYS.map(({ value }) => [value, validateDay(days[value], t)])
@@ -137,11 +140,16 @@ function WeeklyEditor({ weekly, controller }) {
       setDays(weeklyByDay(result.weekly));
       setDirty(false);
       setSaved(true);
-    }
+    } else focusFirstError(formRef);
   };
 
   return (
-    <form noValidate onSubmit={save} className="flex flex-col gap-5">
+    <form
+      ref={formRef}
+      noValidate
+      onSubmit={save}
+      className="flex flex-col gap-5"
+    >
       <div className="rounded-panel border border-black/10 bg-white px-5 sm:px-7">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 py-4">
           <p className="font-montserrat text-label-sm font-medium text-gray-800 uppercase">
@@ -187,7 +195,11 @@ function WeeklyEditor({ weekly, controller }) {
       </div>
       {/* Same size: full width one under the other on phones, two equal
           columns from 640 px. */}
-      <div className="grid gap-3 sm:max-w-xl sm:grid-cols-2">
+      <StickyActions
+        active={dirty}
+        surface
+        className="grid gap-3 sm:max-w-xl sm:grid-cols-2"
+      >
         <PillButton
           type="submit"
           disabled={!dirty || invalid || write.pending}
@@ -209,7 +221,7 @@ function WeeklyEditor({ weekly, controller }) {
         >
           {t('Annuler les modifications')}
         </PillButton>
-      </div>
+      </StickyActions>
     </form>
   );
 }
@@ -287,6 +299,7 @@ function ExceptionForm({
   const [intervals, setIntervals] = useState(start.intervals);
   const [touched, setTouched] = useState(false);
   const write = useWrite(controller);
+  const formRef = useRef(null);
 
   const intervalErrors = mode === 'off' ? {} : validateDay(intervals, t);
   const emptyIntervals = mode === 'hours' && intervals.length === 0;
@@ -326,7 +339,10 @@ function ExceptionForm({
   const save = async (event) => {
     event.preventDefault();
     setTouched(true);
-    if (invalid) return;
+    if (invalid) {
+      focusFirstError(formRef);
+      return;
+    }
     const result = await write.run(`/api/admin/schedule/exceptions/${date}`, {
       method: 'PUT',
       body: mode === 'off' ? { closed: true } : { intervals: next },
@@ -339,11 +355,12 @@ function ExceptionForm({
           date: formatLocalDate(date, { year: true }),
         })
       );
-    }
+    } else focusFirstError(formRef);
   };
 
   return (
     <form
+      ref={formRef}
       noValidate
       onSubmit={save}
       className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-8"
@@ -361,7 +378,7 @@ function ExceptionForm({
           onChange={pick}
         />
         {touched && !date ? (
-          <p className="font-montserrat text-body-sm text-error">
+          <p role="alert" className="font-montserrat text-body-sm text-error">
             {t('Choisissez une date dans le calendrier.')}
           </p>
         ) : null}
@@ -429,7 +446,7 @@ function ExceptionForm({
           </p>
         )}
         {touched && emptyIntervals ? (
-          <p className="font-montserrat text-body-sm text-error">
+          <p role="alert" className="font-montserrat text-body-sm text-error">
             {t('Ajoutez au moins une plage, ou choisissez « Jour de repos ».')}
           </p>
         ) : null}
@@ -461,7 +478,11 @@ function ExceptionForm({
         <div role="status">{notice ? <Notice>{notice}</Notice> : null}</div>
         {/* Full width of the column, one under the other at the same size
             (side by side they would wrap in this narrow column). */}
-        <div className="mt-auto grid gap-3">
+        <StickyActions
+          active={Boolean(date) && !asUsual && !unchanged}
+          surface
+          className="mt-auto grid gap-3"
+        >
           <PillButton
             type="submit"
             disabled={write.pending || asUsual || unchanged}
@@ -485,7 +506,7 @@ function ExceptionForm({
               {t('Annuler la modification')}
             </PillButton>
           ) : null}
-        </div>
+        </StickyActions>
       </div>
     </form>
   );
