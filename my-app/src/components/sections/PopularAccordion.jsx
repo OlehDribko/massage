@@ -27,7 +27,8 @@ function durationRange(variants, minutes = 'min') {
  * prestation without a clip shows no media.
  */
 const VIDEOS = {
-  'tuina-huiles-chaudes': '/videos/popular-relax.mp4',
+  ayurvedique: '/videos/popular-relax.mp4',
+  'tuina-huiles-chaudes': '/videos/popular-tuina.mp4',
   sportif: '/videos/popular-sportif.mp4',
   endospheres: '/videos/popular-endospheres.mp4',
   'drainage-lymphatique': '/videos/popular-lymphatique.mp4',

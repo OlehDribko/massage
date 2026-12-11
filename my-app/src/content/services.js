@@ -80,6 +80,8 @@ export const SERVICE_GROUPS = [
       'cf4fb0b1-7b35-455b-8367-e4b422639610',
       '40c8f682-6222-4cd0-b6aa-d3bcfb2a80d3',
     ],
+    // « Massage relaxant » of the home page (owner's choice 2026-12-11).
+    featured: true,
   },
   {
     key: 'tete-aux-pieds',
@@ -186,6 +188,7 @@ export const SERVICE_GROUPS = [
  * missing here comes after these, under its API name.
  */
 export const POPULAR_CARDS = [
+  { key: 'ayurvedique', title: msg('Massage relaxant') },
   { key: 'tuina-huiles-chaudes', title: msg('Massage Tuina') },
   { key: 'sportif', title: msg('Massage sportif') },
   { key: 'endospheres', title: msg('Endospheres therapy') },

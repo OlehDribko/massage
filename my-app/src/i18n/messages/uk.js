@@ -426,6 +426,7 @@ const messages = {
   'Mettre en pause la vidéo': 'Призупинити відео',
   Choisir: 'Обрати',
   'Prix promotionnel : ': 'Акційна ціна: ',
+  'Massage relaxant': 'Релаксуючий масаж',
   'Massage Tuina': 'Масаж Туйна',
   'Massage sportif': 'Спортивний масаж',
   'Endospheres therapy': 'Endospheres-терапія',
