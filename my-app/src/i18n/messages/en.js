@@ -425,6 +425,7 @@ const messages = {
   'Mettre en pause la vidéo': 'Pause the video',
   Choisir: 'Choose',
   'Prix promotionnel : ': 'Sale price: ',
+  'Massage relaxant': 'Relaxing massage',
   'Massage Tuina': 'Tuina massage',
   'Massage sportif': 'Sports massage',
   'Endospheres therapy': 'Endospheres therapy',
