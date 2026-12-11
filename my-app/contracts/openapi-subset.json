@@ -2,7 +2,7 @@
   "source": {
     "repository": "OlehDribko/Massage-backend",
     "file": "docs/openapi.json",
-    "commit": "4573657bf3d7512098674d86a154574c2665fe0f",
+    "commit": "f9aa749758469d005ce273ddd8e55351dd075514",
     "apiVersion": "1.0.0"
   },
   "components": {
@@ -86,7 +86,7 @@
               "startsAt": {
                 "type": "string",
                 "format": "date-time",
-                "description": "Start of the period (00:00 Paris of its first date), inclusive",
+                "description": "Start of the period, inclusive: 00:00 Paris of its first date, or the moment the sale was written when that date was today",
                 "examples": ["2027-03-02T08:00:00.000Z"]
               },
               "endsAt": {
@@ -1488,7 +1488,7 @@
                     "startsAt": {
                       "type": "string",
                       "format": "date-time",
-                      "description": "Start of the period, inclusive",
+                      "description": "Start of the period, inclusive: 00:00 Paris of startsOn, or the moment the sale was written (created or moved to start today) when startsOn was today",
                       "examples": ["2027-03-02T08:00:00.000Z"]
                     },
                     "endsAt": {
@@ -1629,7 +1629,7 @@
               "startsAt": {
                 "type": "string",
                 "format": "date-time",
-                "description": "Start of the period, inclusive",
+                "description": "Start of the period, inclusive: 00:00 Paris of startsOn, or the moment the sale was written (created or moved to start today) when startsOn was today",
                 "examples": ["2027-03-02T08:00:00.000Z"]
               },
               "endsAt": {
@@ -1755,7 +1755,7 @@
             "startsAt": {
               "type": "string",
               "format": "date-time",
-              "description": "Start of the period, inclusive",
+              "description": "Start of the period, inclusive: 00:00 Paris of startsOn, or the moment the sale was written (created or moved to start today) when startsOn was today",
               "examples": ["2027-03-02T08:00:00.000Z"]
             },
             "endsAt": {

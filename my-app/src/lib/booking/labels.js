@@ -71,6 +71,20 @@ const SLOT_REASONS = {
 };
 
 /** Booking API error → French message (docs/booking.md, «Коди помилок»). */
+/**
+ * Message of a client's own move or cancel: since 2026-12-11 both close at
+ * the same moment, 2 working hours before the visit (409
+ * CANCELLATION_WINDOW_CLOSED for a cancel). The admin keeps
+ * bookingErrorMessage: for her that code still means « already started ».
+ */
+export function clientChangeErrorMessage(error, t = frenchT) {
+  return error?.code === 'CANCELLATION_WINDOW_CLOSED'
+    ? t(
+        'Il reste moins de 2 heures ouvrées avant le rendez-vous : il ne peut plus être déplacé ni annulé en ligne. Écrivez-moi de préférence par e-mail ou SMS.'
+      )
+    : bookingErrorMessage(error, t);
+}
+
 export function bookingErrorMessage(error, t = frenchT) {
   switch (error?.code) {
     case 'SLOT_UNAVAILABLE':
@@ -82,7 +96,7 @@ export function bookingErrorMessage(error, t = frenchT) {
       return t('Votre profil doit être complété avant de réserver.');
     case 'RESCHEDULE_WINDOW_CLOSED':
       return t(
-        'Le rendez-vous ne peut plus être déplacé à moins de 2 heures ouvrées. Vous pouvez encore l’annuler.'
+        'Il reste moins de 2 heures ouvrées avant le rendez-vous : il ne peut plus être déplacé ni annulé en ligne. Écrivez-moi de préférence par e-mail ou SMS.'
       );
     case 'CANCELLATION_WINDOW_CLOSED':
       return t(

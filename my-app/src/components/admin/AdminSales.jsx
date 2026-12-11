@@ -36,6 +36,7 @@ import {
   newSaleForm,
   saleEndPath,
   saleErrorMessage,
+  overlapConflicts,
   saleErrorsFrom,
   saleIsStale,
   salePath,
@@ -655,6 +656,7 @@ function CategoryBlock({
 function NewSaleForm({ services, controller, onCreated }) {
   const t = useT();
   const { formatLocalDate } = useFormat();
+  const label = useServiceLabel();
   const [today] = useState(() => studioToday());
   const [form, setForm] = useState(() => newSaleForm(today));
   const [touched, setTouched] = useState(false);
@@ -866,7 +868,37 @@ function NewSaleForm({ services, controller, onCreated }) {
             </div>
           ) : null}
           {failure ? (
-            <Notice tone="error">{saleErrorMessage(failure.error, t)}</Notice>
+            <Notice tone="error">
+              {saleErrorMessage(failure.error, t)}
+              {overlapConflicts(failure.error).length ? (
+                <ul className="mt-2 flex list-disc flex-col gap-1 pl-5">
+                  {overlapConflicts(failure.error).map((conflict) => {
+                    const service = services.find(
+                      (item) => item.id === conflict.serviceId
+                    );
+                    return (
+                      <li key={conflict.serviceId ?? conflict.serviceName}>
+                        {t('{service} : offre du {start} au {end}', {
+                          service: service
+                            ? label(service)
+                            : conflict.serviceName,
+                          start: conflict.startsOn
+                            ? formatLocalDate(conflict.startsOn, {
+                                weekday: undefined,
+                              })
+                            : '…',
+                          end: conflict.endsOn
+                            ? formatLocalDate(conflict.endsOn, {
+                                weekday: undefined,
+                              })
+                            : '…',
+                        })}
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : null}
+            </Notice>
           ) : null}
         </div>
         <PillButton

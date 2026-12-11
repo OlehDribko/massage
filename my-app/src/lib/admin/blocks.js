@@ -31,11 +31,18 @@ export const BLOCK_ROUTE = `${BLOCKS_PATH}/{blockId}`;
 
 export const TITLE_MAX = 100;
 /**
- * Where a busy time was booked: the form offers these as its « Source »,
- * sent in `title` (the API field is unchanged). Older blocks may have any
- * title; it is kept until the admin picks a source.
+ * Where a busy time comes from: the form offers these as its « Source »,
+ * sent in `title` (the API field is unchanged). « Occupé » (simply busy) is
+ * the default; Treatwell or Planity only when the admin picks one (owner's
+ * decision 2026-12-11). Older blocks may have any title; it is kept until
+ * the admin picks a source.
  */
-export const BLOCK_SOURCES = ['Treatwell', 'Planity'];
+export const BUSY_SOURCE = msg('Occupé');
+export const BLOCK_SOURCES = [BUSY_SOURCE, 'Treatwell', 'Planity'];
+
+/** Shown title of a block: « Occupé » translated, any other title as is. */
+export const sourceLabel = (title, t = frenchT) =>
+  title === BUSY_SOURCE ? t(BUSY_SOURCE) : title;
 
 /** Options of the « Source » select: the sources, plus an older title. */
 export function sourceOptions(title) {
@@ -131,7 +138,7 @@ export const EMPTY_FORM = {
   date: '',
   start: '',
   end: '',
-  title: '',
+  title: BUSY_SOURCE,
   note: '',
   lockedBounds: null,
 };
@@ -227,7 +234,7 @@ export function patchBody(block, form) {
 export function validateBlockForm(form, today, t = frenchT) {
   const errors = {};
   const title = form.title.trim();
-  if (!title) errors.title = t('Choisissez la source : Treatwell ou Planity.');
+  if (!title) errors.title = t('Choisissez la source.');
   else if (title.length > TITLE_MAX)
     errors.title = t('{n} caractères maximum.', { n: TITLE_MAX });
   if (form.note.trim().length > NOTE_MAX)
