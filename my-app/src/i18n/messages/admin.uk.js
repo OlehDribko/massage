@@ -456,6 +456,8 @@ const messages = {
     'Дату завершення відхилено: не раніше дати початку.',
   'Une offre existe déjà du {start} au {end} : annulez-la d’abord.':
     'Акція вже є з {start} по {end}: спершу скасуйте її.',
+  '{service} : offre du {start} au {end}':
+    '{service}: акція з {start} до {end}',
   'Une offre est déjà en cours ou programmée pour certaines prestations. Rien n’a été enregistré : annulez d’abord l’offre existante, puis lancez la nouvelle.':
     'Для деяких послуг акція вже діє або запланована. Нічого не збережено: спершу скасуйте наявну акцію, потім запустіть нову.',
   'Cette offre a déjà commencé : elle ne peut plus être supprimée, seulement annulée.':

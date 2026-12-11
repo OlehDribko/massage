@@ -9,6 +9,7 @@ import {
   currentSales,
   discountedCents,
   eurosToCents,
+  overlapConflicts,
   finishedSales,
   hasErrors,
   newSaleForm,
@@ -194,4 +195,43 @@ test('saleErrorsFrom: fields, rows and overlaps', () => {
     (date) => `<${date}>`
   );
   assert.match(overlap.rows.a, /<2026-12-10>.*<2026-12-20>/);
+});
+
+test('overlapConflicts: one line per service of a 409 SALE_OVERLAP', () => {
+  const error = {
+    code: 'SALE_OVERLAP',
+    details: {
+      saleConflicts: [
+        {
+          itemIndex: 0,
+          serviceId: 's1',
+          serviceName: 'Massage Tuina',
+          sale: { id: 'a', startsOn: '2026-12-10', endsOn: '2026-12-20' },
+        },
+        {
+          itemIndex: 1,
+          serviceId: 's1',
+          serviceName: 'Massage Tuina',
+          sale: { id: 'a', startsOn: '2026-12-10', endsOn: '2026-12-20' },
+        },
+        { itemIndex: 2, serviceId: 's2', serviceName: 'Madérothérapie' },
+      ],
+    },
+  };
+  assert.deepEqual(overlapConflicts(error), [
+    {
+      serviceId: 's1',
+      serviceName: 'Massage Tuina',
+      startsOn: '2026-12-10',
+      endsOn: '2026-12-20',
+    },
+    {
+      serviceId: 's2',
+      serviceName: 'Madérothérapie',
+      startsOn: null,
+      endsOn: null,
+    },
+  ]);
+  assert.deepEqual(overlapConflicts({ code: 'SALE_BUSY' }), []);
+  assert.deepEqual(overlapConflicts(null), []);
 });
