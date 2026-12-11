@@ -17,7 +17,10 @@ import StatusMessage from '@/components/ui/StatusMessage';
 import { useT } from '@/i18n/client';
 import { msg } from '@/i18n/translate';
 import { rich } from '@/i18n/rich';
-import { bookingErrorMessage } from '@/lib/booking/labels';
+import {
+  bookingErrorMessage,
+  clientChangeErrorMessage,
+} from '@/lib/booking/labels';
 import {
   HISTORY_FILTERS,
   HISTORY_PAGE,
@@ -423,7 +426,7 @@ function BookingsContent({ enabled, controller }) {
             {cancelError ? (
               <div role="alert">
                 <StatusMessage type="error">
-                  {bookingErrorMessage(cancelError, t)}
+                  {clientChangeErrorMessage(cancelError, t)}
                 </StatusMessage>
               </div>
             ) : null}

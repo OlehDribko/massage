@@ -522,8 +522,6 @@ const messages = {
     'Эта услуга больше не доступна для записи.',
   'Votre profil doit être complété avant de réserver.':
     'Перед записью нужно заполнить профиль.',
-  'Le rendez-vous ne peut plus être déplacé à moins de 2 heures ouvrées. Vous pouvez encore l’annuler.':
-    'Запись уже нельзя перенести менее чем за 2 рабочих часа. Отменить её ещё можно.',
   'Le rendez-vous a déjà commencé ou est terminé : il ne peut plus être annulé.':
     'Запись уже началась или завершилась: отменить её невозможно.',
   'Ce rendez-vous est annulé.': 'Эта запись отменена.',
@@ -818,10 +816,6 @@ const messages = {
   '{price} · règlement au cabinet': '{price} · оплата в кабинете',
   'Ajouter au calendrier': 'Добавить в календарь',
   'Déplacer le rendez-vous': 'Перенести запись',
-  'Vous pouvez déplacer ce rendez-vous en ligne jusqu’à aujourd’hui, {time}.':
-    'Перенести запись онлайн можно до сегодня, {time}.',
-  'Vous pouvez déplacer ce rendez-vous en ligne jusqu’au {date}, {time}.':
-    'Перенести запись онлайн можно до {date}, {time}.',
   'Le report en ligne n’est plus possible : il reste moins de 2 heures ouvrées avant le rendez-vous.':
     'Онлайн-перенос уже недоступен: до записи осталось меньше 2 рабочих часов.',
   Tous: 'Все',
@@ -934,6 +928,22 @@ const messages = {
   'Cures Endosphères': 'Курсы Endosphères',
   '½ corps · 45 min': '½ тела · 45 мин',
   'Corps complet · 45 min': 'Всё тело · 45 мин',
+  'Mon rendez-vous du {when}': 'Моя запись на {when}',
+  'Bonjour, je vous écris au sujet de mon rendez-vous du {when}.':
+    'Здравствуйте, пишу по поводу моей записи на {when}.',
+  'Il reste moins de 2 heures ouvrées avant votre séance : le report et l’annulation en ligne ne sont plus possibles.':
+    'До сеанса осталось меньше 2 рабочих часов: перенести или отменить его онлайн уже нельзя.',
+  'Écrivez-moi de préférence par e-mail ou SMS, je vous réponds dès que possible.':
+    'Лучше напишите мне e-mail или SMS — я отвечу, как только смогу.',
+  'Écrire un e-mail': 'Написать e-mail',
+  'Envoyer un SMS': 'Отправить SMS',
+  'Téléphone : {phone}': 'Телефон: {phone}',
+  'Vous pouvez déplacer ou annuler ce rendez-vous en ligne jusqu’à aujourd’hui, {time}.':
+    'Перенести или отменить эту запись онлайн можно до сегодня, {time}.',
+  'Vous pouvez déplacer ou annuler ce rendez-vous en ligne jusqu’au {date}, {time}.':
+    'Перенести или отменить эту запись онлайн можно до {date}, {time}.',
+  'Il reste moins de 2 heures ouvrées avant le rendez-vous : il ne peut plus être déplacé ni annulé en ligne. Écrivez-moi de préférence par e-mail ou SMS.':
+    'До записи осталось меньше 2 рабочих часов: перенести или отменить её онлайн уже нельзя. Лучше напишите мне e-mail или SMS.',
 };
 
 export default messages;

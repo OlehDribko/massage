@@ -130,6 +130,58 @@ export function MetaEvent({ booking, className = '' }) {
   );
 }
 
+/**
+ * Less than 2 working hours before the visit: no online move or cancel
+ * (owner's decision 2026-12-11). The client is asked to write rather than
+ * call: e-mail and SMS are the buttons, the phone number is plain text.
+ */
+function ChangeClosed({ when }) {
+  const t = useT();
+  const subject = t('Mon rendez-vous du {when}', { when });
+  const body = t(
+    'Bonjour, je vous écris au sujet de mon rendez-vous du {when}.',
+    {
+      when,
+    }
+  );
+  return (
+    <div className="pt-2.5">
+      <div className="flex flex-col gap-3 border-t border-black/10 pt-5">
+        <p className="text-body font-semibold tracking-[0.01em] text-gray-900">
+          {t(
+            'Il reste moins de 2 heures ouvrées avant votre séance : le report et l’annulation en ligne ne sont plus possibles.'
+          )}
+        </p>
+        <p className="text-body-sm tracking-[0.01em] text-gray-900">
+          {t(
+            'Écrivez-moi de préférence par e-mail ou SMS, je vous réponds dès que possible.'
+          )}
+        </p>
+        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}
+            className={contactButton}
+          >
+            {t('Écrire un e-mail')}
+          </a>
+          <a
+            href={`sms:${BUSINESS.phone.e164}?body=${encodeURIComponent(body)}`}
+            className={contactButton}
+          >
+            {t('Envoyer un SMS')}
+          </a>
+        </div>
+        <p className="text-body-sm tracking-[0.01em] text-gray-900">
+          {t('Téléphone : {phone}', { phone: BUSINESS.phone.display })}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+const contactButton =
+  'rounded-pill hover:border-third-200 hover:text-third-200 focus-visible:outline-third-200 inline-flex h-11 items-center justify-center border-[0.5px] border-gray-900 px-6 text-[0.875rem] leading-normal font-medium tracking-[0.05em] whitespace-nowrap text-gray-900 uppercase focus-visible:outline-2 focus-visible:outline-offset-2';
+
 const textAction =
   'font-montserrat inline-flex min-h-10 items-center px-3 py-2 text-[0.875rem] leading-normal font-medium tracking-[0.05em] whitespace-nowrap text-gray-900 uppercase underline decoration-[1.2px] underline-offset-[5px] hover:text-third-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-third-200';
 
@@ -213,6 +265,10 @@ export default function AppointmentCard({
         </p>
       </div>
 
+      {active && !canMove && !canCancel && until ? (
+        <ChangeClosed when={texts.when(booking.startsAt)} />
+      ) : null}
+
       {active && (canMove || canCancel) ? (
         <div className="pt-2.5">
           <div className="flex flex-col gap-3 border-t border-black/10 pt-5">
@@ -262,11 +318,11 @@ export default function AppointmentCard({
                 {canMove
                   ? texts.deadline(until).today
                     ? t(
-                        'Vous pouvez déplacer ce rendez-vous en ligne jusqu’à aujourd’hui, {time}.',
+                        'Vous pouvez déplacer ou annuler ce rendez-vous en ligne jusqu’à aujourd’hui, {time}.',
                         texts.deadline(until)
                       )
                     : t(
-                        'Vous pouvez déplacer ce rendez-vous en ligne jusqu’au {date}, {time}.',
+                        'Vous pouvez déplacer ou annuler ce rendez-vous en ligne jusqu’au {date}, {time}.',
                         texts.deadline(until)
                       )
                   : t(
