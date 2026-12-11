@@ -30,29 +30,67 @@ import { localDateOf, studioToday } from '@/lib/format';
 
 const noopSubscribe = () => () => {};
 
-/** 409 SCHEDULE_CONFLICT: the active bookings that block the change. */
-function Conflicts({ conflicts }) {
-  const t = useT();
+/** Links to the bookings of a list (conflicts or bookings kept outside). */
+function BookingLinks({ bookings }) {
   const { formatDateTime } = useFormat();
+  return (
+    <ul className="font-montserrat text-body-sm flex list-disc flex-col gap-1 pl-5 text-gray-900">
+      {bookings.map((booking) => (
+        <li key={booking.bookingId}>
+          <Link
+            href={`/admin/reservations/${booking.bookingId}?date=${localDateOf(booking.startsAt)}`}
+            className="hover:text-third-200 underline underline-offset-2"
+          >
+            {formatDateTime(booking.startsAt)} — {booking.serviceName}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * 409 SCHEDULE_CONFLICT: the confirmed bookings the change would leave
+ * outside working hours. Nothing is saved yet; `onKeep` sends the same
+ * change with keepBookings (the bookings stay valid, nothing is cancelled).
+ */
+function Conflicts({ conflicts, onKeep, pending }) {
+  const t = useT();
   return (
     <div role="alert" className="flex flex-col gap-3">
       <Notice tone="error">
         {t(
-          'Des rendez-vous confirmés seraient en dehors des horaires. Annulez-les ou gardez des horaires qui les incluent, puis enregistrez à nouveau. Pour seulement bloquer de nouvelles réservations, fermez la date dans le Calendrier : les rendez-vous existants y restent valables.'
+          'Ces rendez-vous confirmés seraient en dehors des nouveaux horaires. Ils ne seront pas annulés : vous pouvez confirmer quand même, puis prévenir les clients.'
         )}
       </Notice>
-      <ul className="font-montserrat text-body-sm flex list-disc flex-col gap-1 pl-5 text-gray-900">
-        {conflicts.map((conflict) => (
-          <li key={conflict.bookingId}>
-            <Link
-              href={`/admin/reservations/${conflict.bookingId}?date=${localDateOf(conflict.startsAt)}`}
-              className="hover:text-third-200 underline underline-offset-2"
-            >
-              {formatDateTime(conflict.startsAt)} — {conflict.serviceName}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <BookingLinks bookings={conflicts} />
+      {onKeep ? (
+        <PillButton
+          type="button"
+          onClick={onKeep}
+          disabled={pending}
+          aria-busy={pending}
+          className="w-full! px-4! disabled:opacity-60 sm:w-fit!"
+        >
+          {pending ? t('Enregistrement…') : t('Enregistrer quand même')}
+        </PillButton>
+      ) : null}
+    </div>
+  );
+}
+
+/** After a change saved with keepBookings: the bookings left outside the hours. */
+function KeptBookings({ bookings }) {
+  const t = useT();
+  if (!bookings?.length) return null;
+  return (
+    <div className="flex flex-col gap-3">
+      <Notice>
+        {t(
+          'Ces rendez-vous restent valables en dehors des horaires : prévenez les clients.'
+        )}
+      </Notice>
+      <BookingLinks bookings={bookings} />
     </div>
   );
 }
@@ -98,6 +136,7 @@ function WeeklyEditor({ weekly, controller }) {
   const [days, setDays] = useState(() => weeklyByDay(weekly));
   const [dirty, setDirty] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [kept, setKept] = useState([]);
   const write = useWrite(controller);
 
   const errors = Object.fromEntries(
@@ -109,6 +148,7 @@ function WeeklyEditor({ weekly, controller }) {
     setDays(next);
     setDirty(true);
     setSaved(false);
+    setKept([]);
   };
 
   // Monday's hours on every open day (days off stay off).
@@ -126,18 +166,25 @@ function WeeklyEditor({ weekly, controller }) {
     );
   };
 
-  const save = async (event) => {
-    event.preventDefault();
+  // keepBookings: after a 409, the admin saves anyway (bookings stay valid).
+  const submit = async (keepBookings = false) => {
     if (invalid) return;
+    const body = weeklyBody(days);
     const result = await write.run('/api/admin/schedule/weekly', {
       method: 'PUT',
-      body: weeklyBody(days),
+      body: keepBookings ? { ...body, keepBookings: true } : body,
     });
     if (result) {
       setDays(weeklyByDay(result.weekly));
       setDirty(false);
       setSaved(true);
+      setKept(result.bookings ?? []);
     }
+  };
+
+  const save = (event) => {
+    event.preventDefault();
+    submit();
   };
 
   return (
@@ -173,17 +220,22 @@ function WeeklyEditor({ weekly, controller }) {
         )}
       </p>
       {write.error?.code === 'SCHEDULE_CONFLICT' ? (
-        <Conflicts conflicts={write.error.details.conflicts ?? []} />
+        <Conflicts
+          conflicts={write.error.details.conflicts ?? []}
+          onKeep={() => submit(true)}
+          pending={write.pending}
+        />
       ) : write.error ? (
         <AdminError
           error={write.error}
           message={bookingErrorMessage(write.error, t)}
         />
       ) : null}
-      <div role="status">
+      <div role="status" className="flex flex-col gap-3">
         {saved ? (
           <Notice>{t('Horaires de la semaine enregistrés.')}</Notice>
         ) : null}
+        <KeptBookings bookings={kept} />
       </div>
       {/* Same size: full width one under the other on phones, two equal
           columns from 640 px. */}
@@ -203,6 +255,7 @@ function WeeklyEditor({ weekly, controller }) {
           onClick={() => {
             setDays(weeklyByDay(weekly));
             setDirty(false);
+            setKept([]);
             write.setError(null);
           }}
           className="w-full px-4! disabled:opacity-60"
@@ -276,6 +329,7 @@ function ExceptionForm({
   weekly,
   initialDate = null,
   notice,
+  kept,
   onSaved,
   onCancelEdit,
 }) {
@@ -323,13 +377,14 @@ function ExceptionForm({
     }
   };
 
-  const save = async (event) => {
-    event.preventDefault();
+  // keepBookings: after a 409, the admin saves anyway (bookings stay valid).
+  const submit = async (keepBookings = false) => {
     setTouched(true);
     if (invalid) return;
+    const body = mode === 'off' ? { closed: true } : { intervals: next };
     const result = await write.run(`/api/admin/schedule/exceptions/${date}`, {
       method: 'PUT',
-      body: mode === 'off' ? { closed: true } : { intervals: next },
+      body: keepBookings ? { ...body, keepBookings: true } : body,
     });
     if (result) {
       setDate(null);
@@ -337,9 +392,15 @@ function ExceptionForm({
       onSaved(
         t('{date} : enregistré.', {
           date: formatLocalDate(date, { year: true }),
-        })
+        }),
+        result.bookings ?? []
       );
     }
+  };
+
+  const save = (event) => {
+    event.preventDefault();
+    submit();
   };
 
   return (
@@ -417,15 +478,8 @@ function ExceptionForm({
         ) : (
           <p className="font-montserrat text-body-sm text-gray-800">
             {t(
-              'Aucun horaire ce jour-là. Refusé s’il y a déjà des rendez-vous : pour bloquer seulement les nouvelles réservations, fermez la date dans le'
-            )}{' '}
-            <Link
-              href="/admin/calendrier"
-              className="hover:text-third-200 underline underline-offset-2"
-            >
-              {t('Calendrier')}
-            </Link>
-            .
+              'Aucun horaire ce jour-là : il est fermé aux nouvelles réservations. Les rendez-vous déjà pris restent valables ; s’il y en a, leur liste s’affiche avant d’enregistrer.'
+            )}
           </p>
         )}
         {touched && emptyIntervals ? (
@@ -451,14 +505,21 @@ function ExceptionForm({
         ) : null}
 
         {write.error?.code === 'SCHEDULE_CONFLICT' ? (
-          <Conflicts conflicts={write.error.details.conflicts ?? []} />
+          <Conflicts
+            conflicts={write.error.details.conflicts ?? []}
+            onKeep={() => submit(true)}
+            pending={write.pending}
+          />
         ) : write.error ? (
           <AdminError
             error={write.error}
             message={bookingErrorMessage(write.error, t)}
           />
         ) : null}
-        <div role="status">{notice ? <Notice>{notice}</Notice> : null}</div>
+        <div role="status" className="flex flex-col gap-3">
+          {notice ? <Notice>{notice}</Notice> : null}
+          <KeptBookings bookings={kept} />
+        </div>
         {/* Full width of the column, one under the other at the same size
             (side by side they would wrap in this narrow column). */}
         <div className="mt-auto grid gap-3">
@@ -503,14 +564,16 @@ function ExceptionsList({
   const [removing, setRemoving] = useState(null); // date
   const write = useWrite(controller);
 
+  // After a 409 the confirm button sends keepBookings (bookings stay valid).
+  const conflict = write.error?.code === 'SCHEDULE_CONFLICT';
   const remove = async () => {
     const result = await write.run(
-      `/api/admin/schedule/exceptions/${removing}`,
+      `/api/admin/schedule/exceptions/${removing}${conflict ? '?keepBookings=true' : ''}`,
       { method: 'DELETE' }
     );
     if (result) {
       setRemoving(null);
-      onChanged();
+      onChanged(result.bookings ?? []);
     }
   };
 
@@ -600,12 +663,14 @@ function ExceptionsList({
       <ConfirmDialog
         open={removing !== null}
         title={t('Revenir à la semaine type ?')}
-        confirmLabel={t('Supprimer la date particulière')}
+        confirmLabel={
+          conflict
+            ? t('Supprimer quand même')
+            : t('Supprimer la date particulière')
+        }
         pending={write.pending}
         error={
-          write.error && write.error.code !== 'SCHEDULE_CONFLICT'
-            ? bookingErrorMessage(write.error, t)
-            : null
+          write.error && !conflict ? bookingErrorMessage(write.error, t) : null
         }
         onConfirm={remove}
         onClose={() => setRemoving(null)}
@@ -615,7 +680,7 @@ function ExceptionsList({
             {t('Le {date} suivra de nouveau les horaires de la semaine type.', {
               date: formatLocalDate(removing, { year: true }),
             })}
-            {write.error?.code === 'SCHEDULE_CONFLICT' ? (
+            {conflict ? (
               <div className="mt-4">
                 <Conflicts conflicts={write.error.details.conflicts ?? []} />
               </div>
@@ -641,10 +706,13 @@ function ScheduleContent({ controller, enabled }) {
   // « Modifier » on a saved date: the form reopens with its values.
   const [editing, setEditing] = useState(null); // { date, nonce }
   const [notice, setNotice] = useState(null);
+  // Bookings left outside the hours by the last change (keepBookings).
+  const [kept, setKept] = useState([]);
   const formRef = useRef(null);
   const edit = (date) => {
     setEditing({ date, nonce: Date.now() });
     setNotice(null);
+    setKept([]);
     formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -682,7 +750,7 @@ function ScheduleContent({ controller, enabled }) {
       <section className="flex flex-col gap-6">
         <SectionHead title={t('Dates particulières')}>
           {t(
-            'Des horaires différents pour un jour précis (jour férié, horaires réduits…). Pour bloquer des dates sans toucher aux rendez-vous, utilisez le Calendrier.'
+            'Des horaires différents pour un jour précis (jour férié, horaires réduits, jour de repos…). Les rendez-vous déjà pris ne sont jamais annulés.'
           )}
         </SectionHead>
         {/* One row on wide screens: 1. date, 2. hours of that day,
@@ -700,8 +768,10 @@ function ScheduleContent({ controller, enabled }) {
             initialDate={editing?.date ?? null}
             onCancelEdit={() => setEditing(null)}
             notice={notice}
-            onSaved={(message) => {
+            kept={kept}
+            onSaved={(message, bookings) => {
               setNotice(message);
+              setKept(bookings);
               setEditing(null);
               reload();
             }}
@@ -715,7 +785,15 @@ function ScheduleContent({ controller, enabled }) {
               controller={controller}
               editing={editing?.date ?? null}
               onEdit={edit}
-              onChanged={reload}
+              onChanged={(bookings) => {
+                setNotice(
+                  bookings.length
+                    ? t('La date suit de nouveau la semaine type.')
+                    : null
+                );
+                setKept(bookings);
+                reload();
+              }}
             />
           </div>
         </div>
@@ -726,9 +804,11 @@ function ScheduleContent({ controller, enabled }) {
 
 /**
  * /admin/horaires — weekly working hours and date exceptions
- * (/api/admin/schedule…). Changes that would leave confirmed bookings
- * outside working hours are refused by the server (409) and listed; nothing
- * is cancelled automatically.
+ * (/api/admin/schedule…). A change that would leave confirmed bookings
+ * outside working hours is first refused by the server (409) with their
+ * list; « Enregistrer quand même » sends it again with keepBookings: it is
+ * saved, the bookings stay valid and are listed so the admin can warn the
+ * clients. Nothing is ever cancelled automatically.
  */
 export default function AdminSchedule() {
   const t = useT();

@@ -237,8 +237,11 @@ const messages = {
   'Demandes envoyées depuis le site. Elles sont traitées à la main : contactez le client, convenez du règlement et de la remise de la carte, puis mettez à jour le statut.':
     'Запити, надіслані із сайту. Вони опрацьовуються вручну: зв’яжіться з клієнтом, домовтеся про оплату й передачу сертифіката, потім оновіть статус.',
   'Cartes <accent>cadeaux</accent>': 'Подарункові <accent>сертифікати</accent>',
-  'Des rendez-vous confirmés seraient en dehors des horaires. Annulez-les ou gardez des horaires qui les incluent, puis enregistrez à nouveau. Pour seulement bloquer de nouvelles réservations, fermez la date dans le Calendrier : les rendez-vous existants y restent valables.':
-    'Підтверджені записи опинилися б поза графіком. Скасуйте їх або залиште графік, що їх охоплює, і збережіть ще раз. Щоб лише заблокувати нові записи, закрийте дату в Календарі: наявні записи там залишаються дійсними.',
+  'Ces rendez-vous confirmés seraient en dehors des nouveaux horaires. Ils ne seront pas annulés : vous pouvez confirmer quand même, puis prévenir les clients.':
+    'Ці підтверджені записи опиняться поза новим графіком. Їх не буде скасовано: можна підтвердити все одно, а потім повідомити клієнтів.',
+  'Enregistrer quand même': 'Зберегти все одно',
+  'Ces rendez-vous restent valables en dehors des horaires : prévenez les clients.':
+    'Ці записи залишаються дійсними поза графіком: повідомте клієнтів.',
   'Semaine type': 'Типовий тиждень',
   'Heure de Paris': 'Час Парижа',
   'Copier les horaires du lundi sur les jours ouverts':
@@ -261,8 +264,8 @@ const messages = {
   'Ce jour-là': 'Цього дня',
   'Horaires spéciaux': 'Особливий графік',
   'Ce jour': 'Цей день',
-  'Aucun horaire ce jour-là. Refusé s’il y a déjà des rendez-vous : pour bloquer seulement les nouvelles réservations, fermez la date dans le':
-    'Цього дня запису немає. Неможливо, якщо вже є записи: щоб заблокувати лише нові записи, закрийте дату в розділі',
+  'Aucun horaire ce jour-là : il est fermé aux nouvelles réservations. Les rendez-vous déjà pris restent valables ; s’il y en a, leur liste s’affiche avant d’enregistrer.':
+    'Цього дня немає робочих годин: він закритий для нових записів. Уже наявні записи залишаються дійсними; якщо вони є, їхній список з’явиться перед збереженням.',
   'Ajoutez au moins une plage, ou choisissez « Jour de repos ».':
     'Додайте хоча б один проміжок або оберіть «Вихідний».',
   'Aucun changement : ce sont déjà les horaires de la semaine type pour ce jour.':
@@ -281,14 +284,17 @@ const messages = {
   'Revenir à la semaine type': 'Повернути типовий тиждень',
   'Revenir à la semaine type ?': 'Повернути типовий тиждень?',
   'Supprimer la date particulière': 'Видалити особливу дату',
+  'Supprimer quand même': 'Видалити все одно',
+  'La date suit de nouveau la semaine type.':
+    'Дата знову діє за типовим тижнем.',
   'Le {date} suivra de nouveau les horaires de la semaine type.':
     '{date} знову діятиме графік типового тижня.',
   'Chargement des horaires…': 'Завантаження графіка…',
   'Les horaires habituels de chaque jour. Désactivez un jour pour en faire un jour de repos.':
     'Звичний графік кожного дня. Вимкніть день, щоб зробити його вихідним.',
   'Dates particulières': 'Особливі дати',
-  'Des horaires différents pour un jour précis (jour férié, horaires réduits…). Pour bloquer des dates sans toucher aux rendez-vous, utilisez le Calendrier.':
-    'Інший графік на конкретний день (свято, скорочений день…). Щоб заблокувати дати, не зачіпаючи записів, скористайтеся Календарем.',
+  'Des horaires différents pour un jour précis (jour férié, horaires réduits, jour de repos…). Les rendez-vous déjà pris ne sont jamais annulés.':
+    'Інший графік на конкретний день (свято, скорочений день, вихідний…). Уже наявні записи ніколи не скасовуються.',
   '3. Dates personnalisées': '3. Особливі дати',
   'Horaires du <accent>cabinet</accent>': 'Графік <accent>кабінету</accent>',
   Horaires: 'Графік',
