@@ -54,7 +54,7 @@ export const INDEXABLE_ROUTES = ['/', '/reserver'];
 
 /**
  * Owner details for the legal notice (Mentions légales, LCEN art. 6), from
- * the URSSAF affiliation notice (registered name, SIRET).
+ * the URSSAF affiliation notice (registered name, SIRET) and the owner.
  * null = not given yet: the page shows « à compléter ».
  * The address shown is the practice (BUSINESS.address), not the registered
  * home address.
@@ -65,7 +65,8 @@ export const LEGAL = {
   owner: 'Stefaniya Procak (nom d’usage Ben), EI',
   status: 'Entrepreneur individuel (micro-entrepreneur)',
   siret: '954 001 756 00012',
-  vat: null, // TODO: confirm with the owner (« TVA non applicable, art. 293 B du CGI »?)
+  // Micro-entrepreneur under the VAT exemption (franchise en base).
+  vat: 'TVA non applicable, art. 293 B du CGI',
   publisher: 'Stefaniya Procak',
   updated: '2026-12-11',
 };
