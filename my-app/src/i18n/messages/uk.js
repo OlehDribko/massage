@@ -23,6 +23,7 @@ const messages = {
     'Можливо, посилання неправильне або сторінку перенесено.',
   'Retour à l’accueil': 'На головну',
   'Prendre rendez-vous': 'Записатися',
+  'Prendre rendez-vous@@hero': 'Записатися на масаж',
   'Massage à Bordeaux | Massage by Stefania Ben':
     'Масаж у Бордо | Massage by Stefania Ben',
   'Cabinet de massage à Bordeaux, rue Castéja : massage bien-être et relaxant, Tuina, drainage lymphatique, anti-cellulite et Endosphères. Réservez en ligne.':

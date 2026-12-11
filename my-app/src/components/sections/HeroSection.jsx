@@ -60,7 +60,9 @@ export default function HeroSection() {
                 href="/reserver"
                 className="max-md:min-h-12 max-md:w-full max-md:py-2.5"
               >
-                {t('Prendre rendez-vous')}
+                {/* Own translation (« Записатися на масаж »): the header
+                    keeps the short one. */}
+                {t('Prendre rendez-vous@@hero')}
               </PillButton>
               <div className="hidden md:block">
                 <PillButton variant="text" href="#carte-cadeau" tone="light">
