@@ -19,10 +19,13 @@ const TABS = [
 
 export function AccountNav({ current, isAdmin }) {
   const t = useT();
-  // The admin keeps « Mes réservations » here (to see the client view);
-  // only the header menu leaves it out.
+  // The admin cannot book for themselves: no « Mes réservations » (as in
+  // the header menus), « Administration » instead.
   const tabs = isAdmin
-    ? [...TABS, { key: 'admin', href: '/admin', label: msg('Administration') }]
+    ? [
+        ...TABS.filter((tab) => tab.key !== 'reservations'),
+        { key: 'admin', href: '/admin', label: msg('Administration') },
+      ]
     : TABS;
   return (
     // Figma « Tab / Underline » (929:1572): 16 px, 48 px high, 28 px

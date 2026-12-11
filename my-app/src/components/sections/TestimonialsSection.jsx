@@ -5,8 +5,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import AccountDialog from '@/components/account/AccountDialog';
 import PlanityBadge from '@/components/ui/PlanityBadge';
 import RatingStars from '@/components/ui/RatingStars';
+import { REVIEW_QUOTES } from '@/content/i18n/reviewQuotes';
 import { REVIEWS } from '@/content/reviews';
-import { useFormat, useT } from '@/i18n/client';
+import { useFormat, useLocale, useT } from '@/i18n/client';
 
 const formatReviewDate = (intlLocale, date) =>
   new Intl.DateTimeFormat(intlLocale, {
@@ -30,6 +31,24 @@ function Arrow({ back = false }) {
     </svg>
   );
 }
+
+/**
+ * The reviews in `locale`: the translation (content/i18n/reviewQuotes.js)
+ * when there is one, else the French original. `lang` follows the text.
+ */
+function localizedReviews(locale) {
+  return REVIEWS.items.map((review) => {
+    const quote =
+      locale === 'fr' ? null : REVIEW_QUOTES[review.quote]?.[locale];
+    return quote
+      ? { ...review, quote, lang: locale }
+      : { ...review, lang: 'fr' };
+  });
+}
+
+/** « … » in French, Ukrainian and Russian; “…” in English. */
+const quoted = (locale, text) =>
+  locale === 'en' ? `“${text}”` : `« ${text} »`;
 
 const AUTOPLAY_MS = 7000;
 // How long the outgoing review stays for its exit (globals.css).
@@ -95,10 +114,11 @@ const arrowButton =
 export default function TestimonialsSection({ id }) {
   const t = useT();
   const { intlLocale } = useFormat();
-  // Reviews stay in their original language (French, from Planity).
+  const locale = useLocale();
   const formatDate = (date) => formatReviewDate(intlLocale, date);
   const [current, setCurrent] = useState(0);
-  const items = REVIEWS.items;
+  // Planity reviews in the page's language (French original otherwise).
+  const items = localizedReviews(locale);
   const total = items.length;
   const featured = items[current];
   const following = [1, 2]
@@ -268,27 +288,27 @@ export default function TestimonialsSection({ id }) {
                   aria-hidden
                   className={`${QUOTE} ${quoteSize(review.quote)} invisible`}
                 >
-                  « {review.quote} »
+                  {quoted(locale, review.quote)}
                 </div>
               ))}
               {leaving && leaving.index !== current ? (
                 <blockquote
-                  lang="fr"
+                  lang={items[leaving.index].lang}
                   key={`out-${leaving.index}`}
                   aria-hidden
                   className={`slide-out-${leaving.side} ${QUOTE} ${quoteSize(items[leaving.index].quote)} pointer-events-none self-start`}
                 >
-                  « {items[leaving.index].quote} »
+                  {quoted(locale, items[leaving.index].quote)}
                 </blockquote>
               ) : null}
               <blockquote
-                lang="fr"
+                lang={featured.lang}
                 key={current}
                 ref={quoteRef}
                 aria-live={running ? 'off' : 'polite'}
                 className={`slide-${direction} ${QUOTE} ${quoteSize(featured.quote)} self-start`}
               >
-                « {featured.quote} »
+                {quoted(locale, featured.quote)}
               </blockquote>
               {clamped ? (
                 <button
@@ -333,11 +353,11 @@ export default function TestimonialsSection({ id }) {
                     aria-hidden
                     className="invisible [grid-area:1/1]"
                   >
-                    « {other.quote} »
+                    {quoted(locale, other.quote)}
                   </p>
                 ))}
-                <blockquote lang="fr" className="[grid-area:1/1]">
-                  « {review.quote} »
+                <blockquote lang={review.lang} className="[grid-area:1/1]">
+                  {quoted(locale, review.quote)}
                 </blockquote>
               </div>
               <p className="font-montserrat text-body-lg font-semibold text-gray-900">
@@ -362,10 +382,10 @@ export default function TestimonialsSection({ id }) {
             </span>
           </p>
           <blockquote
-            lang="fr"
+            lang={featured.lang}
             className="font-faustina text-secondary-900 text-2xl leading-[1.25] font-light italic"
           >
-            « {featured.quote} »
+            {quoted(locale, featured.quote)}
           </blockquote>
         </div>
       </AccountDialog>

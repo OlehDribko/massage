@@ -3,9 +3,11 @@ import { test } from 'node:test';
 
 import {
   BLOCK_SOURCES,
+  BUSY_SOURCE,
   createBody,
   newBlockForm,
   patchBody,
+  sourceLabel,
   sourceOptions,
   validateBlockForm,
 } from '../../src/lib/admin/blocks.js';
@@ -59,21 +61,38 @@ test('complete time: 24:00 only where midnight is allowed', () => {
   assert.equal(isCompleteTime('24:00', { allowMidnight: true }), true);
 });
 
-test('source: Treatwell or Planity, chosen explicitly, sent as the title', () => {
-  assert.deepEqual(BLOCK_SOURCES, ['Treatwell', 'Planity']);
-  assert.deepEqual(sourceOptions(''), ['Treatwell', 'Planity']);
-  assert.deepEqual(sourceOptions('Planity'), ['Treatwell', 'Planity']);
+test('source: « Occupé » by default, Treatwell or Planity on demand, sent as the title', () => {
+  assert.deepEqual(BLOCK_SOURCES, ['Occupé', 'Treatwell', 'Planity']);
+  assert.equal(BUSY_SOURCE, 'Occupé');
+  assert.deepEqual(sourceOptions(''), ['Occupé', 'Treatwell', 'Planity']);
+  assert.deepEqual(sourceOptions('Planity'), [
+    'Occupé',
+    'Treatwell',
+    'Planity',
+  ]);
   const form = {
     ...newBlockForm('2027-03-10', { start: '09:00', end: '10:00' }),
   };
-  assert.equal(form.title, '');
+  assert.equal(form.title, 'Occupé');
+  assert.equal(validateBlockForm(form, '2027-03-01').title, undefined);
+  assert.equal(createBody(form).title, 'Occupé');
   assert.equal(
-    validateBlockForm(form, '2027-03-01').title,
-    'Choisissez la source : Treatwell ou Planity.'
+    validateBlockForm({ ...form, title: ' ' }, '2027-03-01').title,
+    'Choisissez la source.'
   );
   const body = createBody({ ...form, title: 'Treatwell', note: ' Marie D. ' });
   assert.equal(body.title, 'Treatwell');
   assert.equal(body.note, 'Marie D.');
+});
+
+test('shown title: « Occupé » translated, other titles as they are', () => {
+  const uk = (text) => (text === 'Occupé' ? 'Зайнято' : text);
+  assert.equal(sourceLabel('Occupé', uk), 'Зайнято');
+  assert.equal(sourceLabel('Planity', uk), 'Planity');
+  assert.equal(
+    sourceLabel('Rendez-vous personnel', uk),
+    'Rendez-vous personnel'
+  );
 });
 
 test('an older free title stays until another source is picked', () => {
@@ -86,6 +105,7 @@ test('an older free title stays until another source is picked', () => {
   };
   assert.deepEqual(sourceOptions(block.title), [
     'Rendez-vous personnel',
+    'Occupé',
     'Treatwell',
     'Planity',
   ]);

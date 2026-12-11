@@ -87,3 +87,15 @@ test('admin Ukrainian: every admin key resolves in Ukrainian', () => {
     'Вибрано 2 дати'
   );
 });
+
+test('a key with @@context shows its French text and its own translation', () => {
+  assert.equal(frenchT('Prendre rendez-vous@@hero'), 'Prendre rendez-vous');
+  const tUk = createTranslator('uk', uk);
+  assert.equal(tUk('Prendre rendez-vous'), 'Записатися');
+  assert.equal(tUk('Prendre rendez-vous@@hero'), 'Записатися на масаж');
+  assert.equal(
+    createTranslator('ru', ru)('Prendre rendez-vous@@hero'),
+    'Записаться на массаж'
+  );
+  assert.equal(createTranslator('uk', {})('Texte@@ctx'), 'Texte');
+});

@@ -269,6 +269,29 @@ export function saleErrorsFrom(
   return errors;
 }
 
+/**
+ * 409 SALE_OVERLAP: the sales that stop the batch, one per service:
+ * `[{ serviceId, serviceName, startsOn, endsOn }]` (empty for any other
+ * error). Lets the form name each service and the dates of its offer.
+ */
+export function overlapConflicts(error) {
+  if (error?.code !== 'SALE_OVERLAP') return [];
+  const seen = new Set();
+  const list = [];
+  for (const conflict of error.details?.saleConflicts ?? []) {
+    const key = conflict?.serviceId ?? conflict?.sale?.id;
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    list.push({
+      serviceId: conflict.serviceId ?? null,
+      serviceName: conflict.serviceName ?? '',
+      startsOn: conflict.sale?.startsOn ?? null,
+      endsOn: conflict.sale?.endsOn ?? null,
+    });
+  }
+  return list;
+}
+
 /** Message of a failed sale request (French). */
 export function saleErrorMessage(error, t = frenchT) {
   switch (error?.code) {

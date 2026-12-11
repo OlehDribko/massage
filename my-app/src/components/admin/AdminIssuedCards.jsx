@@ -9,6 +9,8 @@ import { useAccountData } from '@/components/auth/useAccountData';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
 import DateField from '@/components/ui/DateField';
 import Notice from '@/components/ui/Notice';
+import StickyActions from '@/components/admin/StickyActions';
+import { focusFirstError } from '@/lib/admin/focusFirstError';
 import PillButton from '@/components/ui/PillButton';
 import StatusBadge from '@/components/ui/StatusBadge';
 import SuccessDialog from '@/components/ui/SuccessDialog';
@@ -245,7 +247,11 @@ function MassagePicker({ sections, form, errors, onPrestation, onService }) {
           <Chevron className="pointer-events-none absolute right-4" />
         </div>
         {errors.prestationKey ? (
-          <p id={messageId} className="font-montserrat text-body-sm text-error">
+          <p
+            id={messageId}
+            role="alert"
+            className="font-montserrat text-body-sm text-error"
+          >
             {errors.prestationKey}
           </p>
         ) : null}
@@ -286,13 +292,13 @@ function MassagePicker({ sections, form, errors, onPrestation, onService }) {
             ))}
           </div>
           {errors.serviceId ? (
-            <p className="font-montserrat text-body-sm text-error">
+            <p role="alert" className="font-montserrat text-body-sm text-error">
               {errors.serviceId}
             </p>
           ) : null}
         </fieldset>
       ) : errors.serviceId ? (
-        <p className="font-montserrat text-body-sm text-error">
+        <p role="alert" className="font-montserrat text-body-sm text-error">
           {errors.serviceId}
         </p>
       ) : null}
@@ -312,6 +318,9 @@ function IssueForm({ services, controller, onIssued }) {
   const [pending, setPending] = useState(false);
   const [intent] = useState(() => createBlockIntent());
   const busy = useRef(false);
+  const formRef = useRef(null);
+  // The bar sticks while the form differs from a new empty one.
+  const [blank] = useState(() => JSON.stringify(newIssueForm(today)));
   const ids = {
     serial: useId(),
     amount: useId(),
@@ -335,7 +344,10 @@ function IssueForm({ services, controller, onIssued }) {
   const review = (event) => {
     event.preventDefault();
     setTouched(true);
-    if (hasIssueErrors(validateIssueForm(form, services, t))) return;
+    if (hasIssueErrors(validateIssueForm(form, services, t))) {
+      focusFirstError(formRef);
+      return;
+    }
     setConfirming(true);
   };
 
@@ -360,7 +372,10 @@ function IssueForm({ services, controller, onIssued }) {
       intent.settle(error);
       setFailure(error);
       // A field error is shown next to its field: back to the form.
-      if (Object.keys(issueErrorsFrom(error, t)).length) setConfirming(false);
+      if (Object.keys(issueErrorsFrom(error, t)).length) {
+        setConfirming(false);
+        focusFirstError(formRef);
+      }
     } finally {
       busy.current = false;
       setPending(false);
@@ -378,7 +393,12 @@ function IssueForm({ services, controller, onIssued }) {
     `${form[who].firstName.trim()} ${form[who].lastName.trim()}`.trim();
 
   return (
-    <form onSubmit={review} noValidate className="flex flex-col gap-6">
+    <form
+      ref={formRef}
+      onSubmit={review}
+      noValidate
+      className="flex flex-col gap-6"
+    >
       <div className="flex flex-col gap-2">
         <h2 className={HEADING}>{t('Nouvelle carte cadeau')}</h2>
         <p className="font-montserrat text-body max-w-3xl text-gray-800">
@@ -478,7 +498,10 @@ function IssueForm({ services, controller, onIssued }) {
               onChange={(date) => change(withIssuedOn(form, date))}
             />
             {errors.issuedOn ? (
-              <p className="font-montserrat text-body-sm text-error text-center">
+              <p
+                role="alert"
+                className="font-montserrat text-body-sm text-error text-center"
+              >
                 {errors.issuedOn}
               </p>
             ) : null}
@@ -497,7 +520,10 @@ function IssueForm({ services, controller, onIssued }) {
               }
             />
             {errors.validUntil ? (
-              <p className="font-montserrat text-body-sm text-error text-center">
+              <p
+                role="alert"
+                className="font-montserrat text-body-sm text-error text-center"
+              >
                 {errors.validUntil}
               </p>
             ) : null}
@@ -510,7 +536,10 @@ function IssueForm({ services, controller, onIssued }) {
         </p>
       </div>
 
-      <div className={`${CARD} sm:flex-row sm:items-center sm:justify-between`}>
+      <StickyActions
+        active={JSON.stringify(form) !== blank}
+        className={`${CARD} sm:flex-row sm:items-center sm:justify-between`}
+      >
         <div className="flex flex-col gap-3">
           <p className="font-montserrat text-body text-gray-800">
             {t('Vous pourrez relire la carte avant l’envoi.')}
@@ -522,7 +551,7 @@ function IssueForm({ services, controller, onIssued }) {
         <PillButton type="submit" className="shrink-0 max-sm:w-full">
           {t('Vérifier et envoyer')}
         </PillButton>
-      </div>
+      </StickyActions>
 
       <ConfirmDialog
         open={confirming}

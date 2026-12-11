@@ -24,6 +24,7 @@ const messages = {
     'The link may be wrong, or the page may have moved.',
   'Retour à l’accueil': 'Back to home',
   'Prendre rendez-vous': 'Book an appointment',
+  'Prendre rendez-vous@@hero': 'Book an appointment',
   'Massage à Bordeaux | Massage by Stefania Ben':
     'Massage in Bordeaux | Massage by Stefania Ben',
   'Cabinet de massage à Bordeaux, rue Castéja : massage bien-être et relaxant, Tuina, drainage lymphatique, anti-cellulite et Endosphères. Réservez en ligne.':
@@ -520,8 +521,6 @@ const messages = {
     'This treatment can no longer be booked.',
   'Votre profil doit être complété avant de réserver.':
     'Your profile must be completed before booking.',
-  'Le rendez-vous ne peut plus être déplacé à moins de 2 heures ouvrées. Vous pouvez encore l’annuler.':
-    'The appointment can no longer be moved less than 2 working hours before. You can still cancel it.',
   'Le rendez-vous a déjà commencé ou est terminé : il ne peut plus être annulé.':
     'The appointment has already started or is over: it can no longer be cancelled.',
   'Ce rendez-vous est annulé.': 'This appointment is cancelled.',
@@ -807,10 +806,6 @@ const messages = {
   '{price} · règlement au cabinet': '{price} · payment at the studio',
   'Ajouter au calendrier': 'Add to calendar',
   'Déplacer le rendez-vous': 'Reschedule',
-  'Vous pouvez déplacer ce rendez-vous en ligne jusqu’à aujourd’hui, {time}.':
-    'You can reschedule this appointment online until today, {time}.',
-  'Vous pouvez déplacer ce rendez-vous en ligne jusqu’au {date}, {time}.':
-    'You can reschedule this appointment online until {date}, {time}.',
   'Le report en ligne n’est plus possible : il reste moins de 2 heures ouvrées avant le rendez-vous.':
     'Online rescheduling is no longer possible: less than 2 working hours remain before the appointment.',
   Tous: 'All',
@@ -923,6 +918,22 @@ const messages = {
   'Cures Endosphères': 'Endospheres courses',
   '½ corps · 45 min': '½ body · 45 min',
   'Corps complet · 45 min': 'Full body · 45 min',
+  'Mon rendez-vous du {when}': 'My appointment on {when}',
+  'Bonjour, je vous écris au sujet de mon rendez-vous du {when}.':
+    'Hello, I am writing about my appointment on {when}.',
+  'Il reste moins de 2 heures ouvrées avant votre séance : le report et l’annulation en ligne ne sont plus possibles.':
+    'Less than 2 working hours remain before your session: it can no longer be moved or cancelled online.',
+  'Écrivez-moi de préférence par e-mail ou SMS, je vous réponds dès que possible.':
+    'Please write to me by e-mail or text message, I will reply as soon as I can.',
+  'Écrire un e-mail': 'Write an e-mail',
+  'Envoyer un SMS': 'Send a text message',
+  'Téléphone : {phone}': 'Phone: {phone}',
+  'Vous pouvez déplacer ou annuler ce rendez-vous en ligne jusqu’à aujourd’hui, {time}.':
+    'You can move or cancel this appointment online until today, {time}.',
+  'Vous pouvez déplacer ou annuler ce rendez-vous en ligne jusqu’au {date}, {time}.':
+    'You can move or cancel this appointment online until {date}, {time}.',
+  'Il reste moins de 2 heures ouvrées avant le rendez-vous : il ne peut plus être déplacé ni annulé en ligne. Écrivez-moi de préférence par e-mail ou SMS.':
+    'Less than 2 working hours remain before the appointment: it can no longer be moved or cancelled online. Please write to me by e-mail or text message.',
 };
 
 export default messages;

@@ -27,6 +27,7 @@ import {
   blocksCountLabel,
   blocksOf,
   layoutLanes,
+  sourceLabel,
 } from '@/lib/admin/blocks';
 import {
   bookingsByDate,
@@ -267,7 +268,9 @@ function GridBlock({ block, date, style, onOpen }) {
       <span className="truncate text-[0.6875rem] font-semibold">
         {blockTimeLabel(block, date, t)}
       </span>
-      <span className="truncate text-xs font-medium">{block.title}</span>
+      <span className="truncate text-xs font-medium">
+        {sourceLabel(block.title, t)}
+      </span>
       <span className="sr-only">
         {t('Indisponible')}
         {t(' — modifier ou supprimer')}
