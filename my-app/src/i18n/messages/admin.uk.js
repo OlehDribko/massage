@@ -583,13 +583,8 @@ const messages = {
   'Cartes envoyées ({n})': 'Надіслані карти ({n})',
   'Cartes envoyées': 'Надіслані карти',
   'E-mail renvoyé': 'Лист надіслано ще раз',
-  'Carte cadeau envoyée': 'Подарункову карту надіслано',
   'L’e-mail de la carte part dans quelques instants.':
     'Лист з картою буде надіслано за кілька хвилин.',
-  'La carte n° {serial} ({gift}) part par e-mail à {sender} et à {recipient}.':
-    'Карту № {serial} ({gift}) надсилаємо листом: {sender} і {recipient}.',
-  'La carte n° {serial} ({gift}) part par e-mail à {recipient}.':
-    'Карту № {serial} ({gift}) надсилаємо листом: {recipient}.',
   'Envoyer une carte': 'Надіслати карту',
   'Demandes du site': 'Заявки з сайту',
   'Indiquez l’e-mail.': 'Вкажіть e-mail.',
@@ -634,6 +629,8 @@ const messages = {
     'Імена й e-mail видалено: строк зберігання минув.',
   'Les noms et e-mails de cette carte ont été effacés (fin de la durée de conservation) : elle ne peut plus être renvoyée.':
     'Імена й e-mail цієї карти видалено (строк зберігання минув): надіслати її ще раз уже не можна.',
+  'Envoi en cours…': 'Надсилаємо…',
+  'N° {serial} · {gift} → {recipient}': '№ {serial} · {gift} → {recipient}',
 };
 
 export default messages;
