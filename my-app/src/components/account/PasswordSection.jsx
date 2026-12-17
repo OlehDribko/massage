@@ -13,6 +13,7 @@ import {
   passwordErrors,
   passwordMode,
 } from '@/lib/account/password';
+import { focusFirstError } from '@/lib/focusFirstError';
 
 const EMPTY = { current: '', password: '', repeat: '' };
 
@@ -110,6 +111,7 @@ export default function PasswordSection({ user, onAdd, onChange, Section }) {
     setMessage(null);
   };
 
+  const formRef = useRef(null);
   const submit = async (event) => {
     event.preventDefault();
     if (busyRef.current || !changed) return;
@@ -117,7 +119,7 @@ export default function PasswordSection({ user, onAdd, onChange, Section }) {
     setErrors(local);
     const first = ['current', 'password', 'repeat'].find((key) => local[key]);
     if (first) {
-      document.getElementById(ids[first])?.focus();
+      focusFirstError(formRef);
       return;
     }
 
@@ -139,11 +141,12 @@ export default function PasswordSection({ user, onAdd, onChange, Section }) {
     } catch (error) {
       if (isWrongPassword(error)) {
         setErrors({ current: t('Mot de passe actuel incorrect.') });
-        document.getElementById(ids.current)?.focus();
+        focusFirstError(formRef);
       } else if (error?.code === 'auth/popup-closed-by-user') {
         // The Google confirmation was closed: nothing changed, no message.
       } else {
         setMessage('error');
+        focusFirstError(formRef);
       }
     } finally {
       busyRef.current = false;
@@ -171,7 +174,12 @@ export default function PasswordSection({ user, onAdd, onChange, Section }) {
               )
       }
     >
-      <form noValidate onSubmit={submit} className="flex flex-col gap-8">
+      <form
+        ref={formRef}
+        noValidate
+        onSubmit={submit}
+        className="flex flex-col gap-8"
+      >
         <div className="flex flex-col gap-6">
           <LoginRow
             email={user.email}

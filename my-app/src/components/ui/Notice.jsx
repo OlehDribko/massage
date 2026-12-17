@@ -8,6 +8,7 @@ export default function Notice({ tone = 'info', children, className = '' }) {
 
   return (
     <div
+      data-form-error={tone === 'error' || undefined}
       className={`rounded-card font-montserrat text-body-sm border bg-white px-4 py-3 ${colours} ${className}`.trim()}
     >
       {children}

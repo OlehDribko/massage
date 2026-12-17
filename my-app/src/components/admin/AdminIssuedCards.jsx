@@ -10,7 +10,7 @@ import ConfirmDialog from '@/components/ui/ConfirmDialog';
 import DateField from '@/components/ui/DateField';
 import Notice from '@/components/ui/Notice';
 import StickyActions from '@/components/admin/StickyActions';
-import { focusFirstError } from '@/lib/admin/focusFirstError';
+import { focusFirstError } from '@/lib/focusFirstError';
 import PillButton from '@/components/ui/PillButton';
 import StatusBadge from '@/components/ui/StatusBadge';
 import SuccessDialog from '@/components/ui/SuccessDialog';
