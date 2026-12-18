@@ -13,6 +13,9 @@
  * (not visible on Planity). Sportif: the Planity prices (owner, 2026-12-02).
  *
  * - `category`: the catalogue category it is shown under;
+ * - `cardName`: the package's name on a gift card (« Abonnement… »,
+ *   singular; the admin's « Envoyer une carte cadeau », 2026-12-18), with
+ *   a group's `part` when the package has several kinds of session;
  * - `compareWith`: the prestation (content/services.js key) whose single
  *   session price, at the same duration, gives the saving;
  * - `layout`: 'duree' — a table durations × number of sessions; 'cures' —
@@ -29,6 +32,7 @@ export const ABONNEMENTS = [
     key: 'tuina',
     category: 'chinois',
     title: msg('Abonnements Massage Tuina'),
+    cardName: msg('Abonnement Massage Tuina'),
     compareWith: 'tuina-huiles-chaudes',
     layout: 'duree',
     groups: [
@@ -59,6 +63,7 @@ export const ABONNEMENTS = [
     key: 'sportif',
     category: 'specifiques',
     title: msg('Abonnements Massage sportif'),
+    cardName: msg('Abonnement Massage sportif'),
     compareWith: 'sportif',
     layout: 'duree',
     // Planity (2026-12-02): 5 séances only. Its « 1 h » is the API's 55 min
@@ -79,11 +84,13 @@ export const ABONNEMENTS = [
     key: 'endospheres',
     category: 'endospheres',
     title: msg('Cures Endosphères'),
+    cardName: msg('Cure Endosphères'),
     compareWith: 'endospheres',
     layout: 'cures',
     groups: [
       {
         label: msg('½ corps · 45 min'),
+        part: msg('½ corps'),
         minutes: 45,
         options: [
           { sessions: 6, priceCents: 60000 },
@@ -94,6 +101,7 @@ export const ABONNEMENTS = [
       },
       {
         label: msg('Corps complet · 45 min'),
+        part: msg('Corps complet'),
         minutes: 45,
         compare: false,
         options: [{ sessions: 12, priceCents: 150000 }],
@@ -101,6 +109,29 @@ export const ABONNEMENTS = [
     ],
   },
 ];
+
+/**
+ * Every package a gift card can be issued for, in catalogue order:
+ * `{ key, abonnement, name, sessions, durationMinutes, priceCents }`.
+ * `name` is the card's text in French (the e-mail's language), e.g.
+ * « Cure Endosphères · ½ corps »; `key` is stable while the list does not
+ * change (package · group · sessions).
+ */
+export const giftCardAbonnements = () =>
+  ABONNEMENTS.flatMap((abonnement) =>
+    abonnement.groups.flatMap((group, index) =>
+      group.options.map((option) => ({
+        key: `${abonnement.key}:${index}:${option.sessions}`,
+        abonnement,
+        name: group.part
+          ? `${abonnement.cardName} · ${group.part}`
+          : abonnement.cardName,
+        sessions: option.sessions,
+        durationMinutes: group.minutes,
+        priceCents: option.priceCents,
+      }))
+    )
+  );
 
 /** Packages shown under a catalogue category, in order. */
 export const abonnementsOf = (category) =>

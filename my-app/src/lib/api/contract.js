@@ -186,20 +186,25 @@ const giftCardEmail = nullable(
 
 /**
  * components/schemas/GiftCard — a card issued by the admin: a massage of
- * one duration (`service`, a snapshot) or an amount; the latest e-mail to
+ * one duration (`service`, a snapshot), an amount or a package of sessions
+ * (`abonnement`, as the admin chose it); the latest e-mail to
  * each person (`emails.sender` is null when the sender has no e-mail or the
  * same one). `sender` is null when no giver was given. 12 months after
  * `validUntil` the names and e-mails are erased: `sender` and `recipient`
  * become null, `personalDataErasedAt` is set.
  */
-const giftCard = object({
+const giftCardProperties = {
   id: string,
   serialNumber: string,
-  kind: { type: 'string', enum: ['service', 'amount'] },
+  kind: { type: 'string', enum: ['service', 'amount', 'abonnement'] },
   service: nullable(
     object({ id: string, name: string, durationMinutes: integer })
   ),
   amountCents: nullable(integer),
+  // A package of sessions (2026-12-18): optional, an older API has none.
+  abonnement: nullable(
+    object({ name: string, sessions: integer, durationMinutes: integer })
+  ),
   sender: nullable(giftCardSender),
   recipient: nullable(giftCardPerson),
   issuedOn: string,
@@ -207,7 +212,11 @@ const giftCard = object({
   createdAt: string,
   personalDataErasedAt: nullable(string),
   emails: object({ sender: giftCardEmail, recipient: giftCardEmail }),
-});
+};
+const giftCard = object(
+  giftCardProperties,
+  Object.keys(giftCardProperties).filter((key) => key !== 'abonnement')
+);
 
 /**
  * components/schemas/ScheduleDays — the calendar layers of each date.

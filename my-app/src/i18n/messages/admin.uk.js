@@ -634,6 +634,16 @@ const messages = {
     'Імена й e-mail видалено: строк зберігання минув.',
   'Les noms et e-mails de cette carte ont été effacés (fin de la durée de conservation) : elle ne peut plus être renvoyée.':
     'Імена й e-mail цієї карти видалено (строк зберігання минув): надіслати її ще раз уже не можна.',
+  'Un abonnement': 'Абонемент',
+  'Plusieurs séances d’une même durée, comme sur le site.':
+    'Кілька сеансів однієї тривалості, як на сайті.',
+  Abonnement: 'Абонемент',
+  'Choisir un abonnement…': 'Оберіть абонемент…',
+  'La carte et l’e-mail indiquent l’abonnement et le nombre de séances, sans le prix.':
+    'У картці та листі буде абонемент і кількість сеансів, без ціни.',
+  'Choisissez l’abonnement.': 'Оберіть абонемент.',
+  'Cet abonnement est refusé : choisissez-en un autre.':
+    'Цей абонемент не прийнято: оберіть інший.',
 };
 
 export default messages;

@@ -935,6 +935,11 @@ const messages = {
     'You can move or cancel this appointment online until {date}, {time}.',
   'Il reste moins de 2 heures ouvrées avant le rendez-vous : il ne peut plus être déplacé ni annulé en ligne. Écrivez-moi de préférence par e-mail ou SMS.':
     'Less than 2 working hours remain before the appointment: it can no longer be moved or cancelled online. Please write to me by e-mail or text message.',
+  'Abonnement Massage Tuina': 'Tuina massage package',
+  'Abonnement Massage sportif': 'Sports massage package',
+  'Cure Endosphères': 'Endospheres course',
+  '½ corps': '½ body',
+  'Corps complet': 'Full body',
 };
 
 export default messages;
