@@ -18,6 +18,7 @@ import {
   ownSubscriptionResult,
   subscriptionState,
 } from '@/lib/marketing';
+import { focusFirstError } from '@/lib/focusFirstError';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -64,6 +65,7 @@ export default function NewsletterSection() {
   const [otherAddress, setOtherAddress] = useState(false);
   const [state, setState] = useState({ status: 'idle' });
   const busyRef = useRef(false);
+  const formRef = useRef(null);
   const ids = { field: useId(), consent: useId(), status: useId() };
 
   const ownerMode = Boolean(owner) && !otherAddress;
@@ -94,6 +96,7 @@ export default function NewsletterSection() {
       }
     } catch (error) {
       setState({ status: 'error', text: marketingErrorMessage(error, t) });
+      focusFirstError(formRef);
     } finally {
       busyRef.current = false;
     }
@@ -113,6 +116,7 @@ export default function NewsletterSection() {
         status: 'error',
         text: t('Indiquez une adresse e-mail valide.'),
       });
+      focusFirstError(formRef);
       return;
     }
     send(value);
@@ -145,6 +149,7 @@ export default function NewsletterSection() {
           </div>
 
           <form
+            ref={formRef}
             noValidate
             onSubmit={submit}
             className="flex w-full flex-col gap-3"

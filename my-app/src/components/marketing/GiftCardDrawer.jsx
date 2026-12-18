@@ -28,6 +28,7 @@ import {
   requestBody,
   soinOptions,
 } from '@/lib/giftCards';
+import { focusFirstError } from '@/lib/focusFirstError';
 
 export const GIFT_CARD_HASH = '#carte-cadeau';
 const RETURN_TO = `/${GIFT_CARD_HASH}`;
@@ -178,6 +179,7 @@ export function RequestForm({
     return intent.current.key;
   };
 
+  const formRef = useRef(null);
   const submit = async (event) => {
     event.preventDefault();
     if (busyRef.current) return;
@@ -203,7 +205,7 @@ export function RequestForm({
       (f) => found[f]
     );
     if (first) {
-      document.getElementById(ids[first])?.focus();
+      focusFirstError(formRef);
       return;
     }
 
@@ -234,6 +236,7 @@ export function RequestForm({
         controller.retry(); // refresh the profile and its readiness
       } else {
         setFailure(caught);
+        focusFirstError(formRef);
       }
     } finally {
       busyRef.current = false;
@@ -246,7 +249,12 @@ export function RequestForm({
   // Figma 876:2290: 32 px between the groups (kind, fields, contact),
   // 24 px between the fields, 48 px above the button.
   return (
-    <form noValidate onSubmit={submit} className="flex flex-col gap-12">
+    <form
+      ref={formRef}
+      noValidate
+      onSubmit={submit}
+      className="flex flex-col gap-12"
+    >
       <div className="flex flex-col gap-8">
         <fieldset>
           <legend className={`${LABEL} mb-2.5`}>
