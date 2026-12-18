@@ -14,6 +14,7 @@ import { focusFirstError } from '@/lib/admin/focusFirstError';
 import PillButton from '@/components/ui/PillButton';
 import StatusBadge from '@/components/ui/StatusBadge';
 import SuccessDialog from '@/components/ui/SuccessDialog';
+import { ABONNEMENTS, giftCardAbonnements } from '@/content/abonnements';
 import { CATEGORIES, SERVICE_GROUPS } from '@/content/services';
 import { useFormat, useServiceName, useT } from '@/i18n/client';
 import { rich } from '@/i18n/rich';
@@ -21,6 +22,7 @@ import { createBlockIntent } from '@/lib/admin/blocks';
 import {
   DEFAULT_VALIDITY_MONTHS,
   EMAIL_STATUSES,
+  abonnementOf,
   ISSUED_PATH,
   RESEND_ROUTE,
   emailRows,
@@ -77,14 +79,33 @@ function Chevron({ open, className = '' }) {
   );
 }
 
-/** « Massage Tuina · 1 h » or « 120 € » — what the card gives. */
+/**
+ * « Abonnement Massage Tuina · 5 séances × 1 h » in the admin language: the
+ * stored name is French, made of catalogue texts joined by « · ».
+ */
+function useAbonnementLabel() {
+  const t = useT();
+  const { formatDuration } = useFormat();
+  return (abonnement) =>
+    `${abonnement.name
+      .split(' · ')
+      .map((part) => t(part))
+      .join(
+        ' · '
+      )} · ${t('{n} séances', { n: abonnement.sessions })} × ${formatDuration(abonnement.durationMinutes)}`;
+}
+
+/** « Massage Tuina · 1 h », a package or « 120 € » — what the card gives. */
 function useCardGift() {
   const serviceName = useServiceName();
+  const abonnementLabel = useAbonnementLabel();
   const { formatDuration, formatPrice } = useFormat();
   return (card) =>
     card.kind === 'service' && card.service
       ? `${serviceName(card.service)} · ${formatDuration(card.service.durationMinutes)}`
-      : formatPrice(card.amountCents ?? 0);
+      : card.kind === 'abonnement' && card.abonnement
+        ? abonnementLabel(card.abonnement)
+        : formatPrice(card.amountCents ?? 0);
 }
 
 /* --- Form ------------------------------------------------------------------- */
@@ -146,6 +167,11 @@ function KindChoice({ value, onChange }) {
       text: t('Une prestation précise, avec sa durée.'),
     },
     {
+      key: 'abonnement',
+      title: t('Un abonnement'),
+      text: t('Plusieurs séances d’une même durée, comme sur le site.'),
+    },
+    {
       key: 'amount',
       title: t('Un montant'),
       text: t('Une valeur en euros, pour le soin de son choix.'),
@@ -155,7 +181,7 @@ function KindChoice({ value, onChange }) {
     <div
       role="radiogroup"
       aria-label={t('Type de carte')}
-      className="grid gap-3 sm:grid-cols-2"
+      className="grid gap-3 lg:grid-cols-3"
     >
       {options.map((option) => (
         <label
@@ -182,6 +208,81 @@ function KindChoice({ value, onChange }) {
           </span>
         </label>
       ))}
+    </div>
+  );
+}
+
+/**
+ * The package: a drop-down list of the site's packages (content/abonnements.js),
+ * grouped as in the catalogue, each with its duration, sessions and price.
+ */
+function AbonnementPicker({ value, error, onChange }) {
+  const t = useT();
+  const { formatDuration, formatPrice } = useFormat();
+  const selectId = useId();
+  const messageId = `${selectId}-message`;
+  const choices = giftCardAbonnements();
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label
+        htmlFor={selectId}
+        className="font-montserrat text-label-sm font-medium tracking-[0.08em] text-gray-800 uppercase"
+      >
+        {t('Abonnement')}
+      </label>
+      <div
+        className={`focus-within:outline-third-200 relative flex h-12 items-center rounded-full border bg-white focus-within:outline-2 focus-within:outline-offset-1 ${
+          error ? 'border-error' : 'border-black/15'
+        }`}
+      >
+        <select
+          id={selectId}
+          value={value}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? messageId : undefined}
+          onChange={(event) => onChange(event.target.value)}
+          className="font-montserrat h-full w-full min-w-0 cursor-pointer appearance-none rounded-full bg-transparent pr-12 pl-5 text-base font-medium tracking-[0.01em] text-gray-900 focus:outline-none"
+        >
+          <option value="">{t('Choisir un abonnement…')}</option>
+          {ABONNEMENTS.map((abonnement) => (
+            <optgroup key={abonnement.key} label={t(abonnement.title)}>
+              {choices
+                .filter((item) => item.abonnement === abonnement)
+                .map((item) => {
+                  const part = item.name.split(' · ')[1];
+                  return (
+                    <option key={item.key} value={item.key}>
+                      {[
+                        part ? t(part) : null,
+                        formatDuration(item.durationMinutes),
+                        t('{n} séances', { n: item.sessions }),
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                      {` — ${formatPrice(item.priceCents)}`}
+                    </option>
+                  );
+                })}
+            </optgroup>
+          ))}
+        </select>
+        <Chevron className="pointer-events-none absolute right-4" />
+      </div>
+      {error ? (
+        <p
+          id={messageId}
+          role="alert"
+          className="font-montserrat text-body-sm text-error"
+        >
+          {error}
+        </p>
+      ) : (
+        <p className="font-montserrat text-body-sm text-gray-800">
+          {t(
+            'La carte et l’e-mail indiquent l’abonnement et le nombre de séances, sans le prix.'
+          )}
+        </p>
+      )}
     </div>
   );
 }
@@ -309,6 +410,7 @@ function MassagePicker({ sections, form, errors, onPrestation, onService }) {
 function IssueForm({ services, controller, onIssued }) {
   const t = useT();
   const serviceName = useServiceName();
+  const abonnementLabel = useAbonnementLabel();
   const { formatDuration, formatLocalDate, formatPrice } = useFormat();
   const [today] = useState(() => studioToday());
   const [form, setForm] = useState(() => newIssueForm(today));
@@ -383,12 +485,17 @@ function IssueForm({ services, controller, onIssued }) {
   };
 
   const service = services.find((item) => item.id === form.serviceId);
+  const abonnement = abonnementOf(form);
   const gift =
     form.kind === 'service'
       ? service
         ? `${serviceName(service)} · ${formatDuration(service.durationMinutes)}`
         : ''
-      : formatPrice(issueBody(form).amountCents ?? 0);
+      : form.kind === 'abonnement'
+        ? abonnement
+          ? abonnementLabel(abonnement)
+          : ''
+        : formatPrice(issueBody(form).amountCents ?? 0);
   const name = (who) =>
     `${form[who].firstName.trim()} ${form[who].lastName.trim()}`.trim();
 
@@ -451,6 +558,12 @@ function IssueForm({ services, controller, onIssued }) {
               change(withPrestation(form, prestation))
             }
             onService={(serviceId) => change({ ...form, serviceId })}
+          />
+        ) : form.kind === 'abonnement' ? (
+          <AbonnementPicker
+            value={form.abonnementKey}
+            error={errors.abonnementKey}
+            onChange={(abonnementKey) => change({ ...form, abonnementKey })}
           />
         ) : (
           <PillField

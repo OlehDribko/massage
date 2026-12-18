@@ -948,6 +948,11 @@ const messages = {
     'Перенести чи скасувати цей запис онлайн можна до {date}, {time}.',
   'Il reste moins de 2 heures ouvrées avant le rendez-vous : il ne peut plus être déplacé ni annulé en ligne. Écrivez-moi de préférence par e-mail ou SMS.':
     'До запису лишилося менше 2 робочих годин: перенести чи скасувати його онлайн уже не можна. Краще напишіть мені e-mail або SMS.',
+  'Abonnement Massage Tuina': 'Абонемент на масаж Туйна',
+  'Abonnement Massage sportif': 'Абонемент на спортивний масаж',
+  'Cure Endosphères': 'Курс Endosphères',
+  '½ corps': '½ тіла',
+  'Corps complet': 'Усе тіло',
 };
 
 export default messages;

@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { giftCardAbonnements } from '../../src/content/abonnements.js';
 import {
+  abonnementOf,
   addMonthsClamped,
   emailRows,
   formSender,
@@ -243,5 +245,56 @@ test('a card without a giver is not an erased card', () => {
   assert.deepEqual(
     emailRows(card).map((row) => row.who),
     ['recipient']
+  );
+});
+
+test('abonnement card: a package of the site, sent as name, sessions and duration', () => {
+  const packages = giftCardAbonnements();
+  const keys = packages.map((item) => item.key);
+  assert.equal(new Set(keys).size, keys.length);
+  assert.deepEqual(
+    packages.find((item) => item.key === 'tuina:0:5'),
+    {
+      key: 'tuina:0:5',
+      abonnement: packages[0].abonnement,
+      name: 'Abonnement Massage Tuina',
+      sessions: 5,
+      durationMinutes: 60,
+      priceCents: 36000,
+    }
+  );
+  assert.equal(
+    packages.find((item) => item.key === 'endospheres:0:6').name,
+    'Cure Endosphères · ½ corps'
+  );
+  for (const item of packages) {
+    assert.ok(item.name.length >= 1 && item.name.length <= 120, item.key);
+    assert.ok(item.sessions >= 2 && item.sessions <= 50, item.key);
+    assert.ok(item.durationMinutes >= 15 && item.durationMinutes <= 240);
+  }
+
+  const none = filled({ kind: 'abonnement' });
+  assert.deepEqual(Object.keys(validateIssueForm(none, services)), [
+    'abonnementKey',
+  ]);
+  const form = filled({ kind: 'abonnement', abonnementKey: 'tuina:0:5' });
+  assert.equal(hasIssueErrors(validateIssueForm(form, services)), false);
+  assert.equal(abonnementOf(form).priceCents, 36000);
+  const body = issueBody(form);
+  assert.equal(body.kind, 'abonnement');
+  assert.deepEqual(body.abonnement, {
+    name: 'Abonnement Massage Tuina',
+    sessions: 5,
+    durationMinutes: 60,
+  });
+  assert.equal('serviceId' in body, false);
+  assert.equal('amountCents' in body, false);
+
+  assert.deepEqual(
+    issueErrorsFrom({
+      code: 'VALIDATION_FAILED',
+      details: { errors: [{ field: ['abonnement', 'sessions'] }] },
+    }),
+    { abonnementKey: 'Cet abonnement est refusé : choisissez-en un autre.' }
   );
 });
