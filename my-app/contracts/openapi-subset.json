@@ -2,7 +2,7 @@
   "source": {
     "repository": "OlehDribko/Massage-backend",
     "file": "docs/openapi.json",
-    "commit": "f9aa749758469d005ce273ddd8e55351dd075514",
+    "commit": "528463d",
     "apiVersion": "1.0.0"
   },
   "components": {
@@ -862,7 +862,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Cancelling is possible while now is strictly before this moment (= startsAt); null when cancelled"
+              "description": "Last moment at which the client can cancel online, INCLUSIVE (possible while now <= it): the same instant as rescheduleUntil (2 working hours before startsAt). Exact instant, UTC; null when cancelled"
             }
           },
           "required": ["rescheduleUntil", "cancelUntil"],
@@ -1872,7 +1872,7 @@
             },
             "kind": {
               "type": "string",
-              "enum": ["service", "amount"]
+              "enum": ["service", "amount", "abonnement"]
             },
             "service": {
               "anyOf": [
@@ -1897,7 +1897,7 @@
                   "type": "null"
                 }
               ],
-              "description": "service cards: the service at issue (snapshot); null for amount cards"
+              "description": "service cards: the service at issue (snapshot); null for the other kinds"
             },
             "amountCents": {
               "anyOf": [
@@ -1910,7 +1910,31 @@
                   "type": "null"
                 }
               ],
-              "description": "amount cards: integer euro cents; null for service cards"
+              "description": "amount cards: integer euro cents; null for the other kinds"
+            },
+            "abonnement": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "sessions": {
+                      "type": "integer"
+                    },
+                    "durationMinutes": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": ["name", "sessions", "durationMinutes"],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "abonnement cards: the package as the admin chose it (name, number of sessions, duration of one session); null for the other kinds"
             },
             "sender": {
               "anyOf": [
@@ -2083,6 +2107,7 @@
             "kind",
             "service",
             "amountCents",
+            "abonnement",
             "sender",
             "recipient",
             "issuedOn",
@@ -2115,7 +2140,7 @@
             },
             "kind": {
               "type": "string",
-              "enum": ["service", "amount"]
+              "enum": ["service", "amount", "abonnement"]
             },
             "service": {
               "anyOf": [
@@ -2140,7 +2165,7 @@
                   "type": "null"
                 }
               ],
-              "description": "service cards: the service at issue (snapshot); null for amount cards"
+              "description": "service cards: the service at issue (snapshot); null for the other kinds"
             },
             "amountCents": {
               "anyOf": [
@@ -2153,7 +2178,31 @@
                   "type": "null"
                 }
               ],
-              "description": "amount cards: integer euro cents; null for service cards"
+              "description": "amount cards: integer euro cents; null for the other kinds"
+            },
+            "abonnement": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "sessions": {
+                      "type": "integer"
+                    },
+                    "durationMinutes": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": ["name", "sessions", "durationMinutes"],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "abonnement cards: the package as the admin chose it (name, number of sessions, duration of one session); null for the other kinds"
             },
             "sender": {
               "anyOf": [
@@ -2326,6 +2375,7 @@
             "kind",
             "service",
             "amountCents",
+            "abonnement",
             "sender",
             "recipient",
             "issuedOn",
@@ -2373,7 +2423,7 @@
               },
               "kind": {
                 "type": "string",
-                "enum": ["service", "amount"]
+                "enum": ["service", "amount", "abonnement"]
               },
               "service": {
                 "anyOf": [
@@ -2398,7 +2448,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "service cards: the service at issue (snapshot); null for amount cards"
+                "description": "service cards: the service at issue (snapshot); null for the other kinds"
               },
               "amountCents": {
                 "anyOf": [
@@ -2411,7 +2461,31 @@
                     "type": "null"
                   }
                 ],
-                "description": "amount cards: integer euro cents; null for service cards"
+                "description": "amount cards: integer euro cents; null for the other kinds"
+              },
+              "abonnement": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "sessions": {
+                        "type": "integer"
+                      },
+                      "durationMinutes": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": ["name", "sessions", "durationMinutes"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "abonnement cards: the package as the admin chose it (name, number of sessions, duration of one session); null for the other kinds"
               },
               "sender": {
                 "anyOf": [
@@ -2584,6 +2658,7 @@
               "kind",
               "service",
               "amountCents",
+              "abonnement",
               "sender",
               "recipient",
               "issuedOn",

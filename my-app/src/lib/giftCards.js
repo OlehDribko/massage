@@ -8,6 +8,7 @@
  * French keys: functions take an optional `t` (src/i18n, French by default).
  */
 
+import { giftCardAbonnements } from '../content/abonnements.js';
 import { frenchT, msg } from '../i18n/translate.js';
 
 /** Largest amount the API stores (INTEGER column), in cents. */
@@ -103,6 +104,35 @@ export function soinOptions(catalog) {
         })),
     }))
     .filter((group) => group.options.length > 0);
+}
+
+/**
+ * The site's packages (content/abonnements.js) as extra choices, one group
+ * per package (owner, 2026-12-18): `{ name, abonnement: true, options }`,
+ * each option `{ id: 'abo:…', minutes, sessions, part, title, cents }`.
+ * `title` is French (the admin reads it in the request).
+ */
+export function abonnementSoinGroups() {
+  const groups = [];
+  for (const item of giftCardAbonnements()) {
+    let group = groups.find((entry) => entry.name === item.abonnement.title);
+    if (!group) {
+      group = { name: item.abonnement.title, abonnement: true, options: [] };
+      groups.push(group);
+    }
+    group.options.push({
+      id: `abo:${item.key}`,
+      minutes: item.durationMinutes,
+      sessions: item.sessions,
+      part: item.name.split(' · ')[1] ?? null,
+      label: `${item.sessions} × ${item.durationMinutes} min`,
+      title: `${item.name} — ${item.sessions} séances × ${item.durationMinutes} min`,
+      cents: item.priceCents,
+      currency: 'EUR',
+      abonnement: true,
+    });
+  }
+  return groups;
 }
 
 export const soinLine = (option) => `Soin offert : ${option.title}`;

@@ -9,7 +9,10 @@
  *   e-mail (one e-mail when the addresses are the same). Without the
  *   sender's name the recipient's e-mail does not mention a giver;
  * - `kind` « service »: one massage of one duration (`serviceId`, a row of
- *   the catalogue); « amount »: a value in whole cents;
+ *   the catalogue); « amount »: a value in whole cents; « abonnement »
+ *   (2026-12-18): a package of sessions from content/abonnements.js, sent
+ *   as `{ name, sessions, durationMinutes }` and kept by the server as given
+ *   (its e-mails show the name and « sessions × duration », no price);
  * - `serialNumber` is typed by the admin, unique regardless of case
  *   (409 GIFT_CARD_SERIAL_TAKEN);
  * - `issuedOn` / `validUntil` are studio dates; validity by default
@@ -22,6 +25,7 @@
 
 import { frenchT, msg } from '../../i18n/translate.js';
 
+import { giftCardAbonnements } from '../../content/abonnements.js';
 import { bookingErrorMessage } from '../booking/labels.js';
 import { eurosToCents } from './sales.js';
 
@@ -68,6 +72,7 @@ export function newIssueForm(today) {
     kind: 'service',
     prestationKey: '',
     serviceId: '',
+    abonnementKey: '',
     amount: '',
     serialNumber: '',
     issuedOn: today,
@@ -138,6 +143,9 @@ export function validateIssueForm(form, services, t = frenchT) {
     if (!form.prestationKey) errors.prestationKey = t('Choisissez le massage.');
     else if (!services?.some((service) => service.id === form.serviceId))
       errors.serviceId = t('Choisissez la durée.');
+  } else if (form.kind === 'abonnement') {
+    if (!abonnementOf(form))
+      errors.abonnementKey = t('Choisissez l’abonnement.');
   } else {
     const cents = eurosToCents(form.amount);
     if (!clean(form.amount)) errors.amount = t('Indiquez le montant.');
@@ -161,6 +169,10 @@ export function validateIssueForm(form, services, t = frenchT) {
   return errors;
 }
 
+/** The package chosen in the form (giftCardAbonnements entry) or null. */
+export const abonnementOf = (form) =>
+  giftCardAbonnements().find((item) => item.key === form.abonnementKey) ?? null;
+
 export const hasIssueErrors = (errors) => Object.keys(errors).length > 0;
 
 const personBody = (value) => ({
@@ -177,6 +189,15 @@ function senderBody(value) {
   return Object.keys(body).length ? body : null;
 }
 
+const abonnementBody = (item) =>
+  item
+    ? {
+        name: item.name,
+        sessions: item.sessions,
+        durationMinutes: item.durationMinutes,
+      }
+    : null;
+
 /** POST /api/admin/gift-cards body (no `sender` when it is empty). */
 export function issueBody(form) {
   const sender = senderBody(form.sender);
@@ -184,7 +205,9 @@ export function issueBody(form) {
     kind: form.kind,
     ...(form.kind === 'service'
       ? { serviceId: form.serviceId }
-      : { amountCents: eurosToCents(form.amount) }),
+      : form.kind === 'abonnement'
+        ? { abonnement: abonnementBody(abonnementOf(form)) }
+        : { amountCents: eurosToCents(form.amount) }),
     serialNumber: clean(form.serialNumber),
     ...(sender ? { sender } : {}),
     recipient: personBody(form.recipient),
@@ -207,6 +230,7 @@ const FIELD_MESSAGES = {
   ),
   serviceId: msg('Cette prestation n’est plus proposée.'),
   amountCents: msg('Montant refusé : un nombre supérieur à 0, en euros.'),
+  abonnement: msg('Cet abonnement est refusé : choisissez-en un autre.'),
   issuedOn: msg('Date d’émission refusée.'),
   validUntil: msg('Date de fin refusée : pas avant la date d’émission.'),
   firstName: msg('Prénom refusé : une ligne, 80 caractères au maximum.'),
@@ -221,6 +245,10 @@ export function issueErrorsFrom(error, t = frenchT) {
     for (const entry of error.details?.errors ?? []) {
       const field = [].concat(entry?.field ?? []).map(String);
       const last = field[field.length - 1];
+      if (field[0] === 'abonnement') {
+        errors.abonnementKey = t(FIELD_MESSAGES.abonnement);
+        continue;
+      }
       const key =
         field[0] === 'sender' || field[0] === 'recipient'
           ? `${field[0]}.${last}`

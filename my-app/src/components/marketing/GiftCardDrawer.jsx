@@ -24,6 +24,7 @@ import {
   giftDescription,
   messageLimit,
   parseEuroAmount,
+  abonnementSoinGroups,
   requestBody,
   soinOptions,
 } from '@/lib/giftCards';
@@ -57,7 +58,11 @@ function useSoins() {
     const controller = new AbortController();
     fetchServices({ signal: controller.signal })
       .then((services) => {
-        const groups = soinOptions(buildCatalog(services, SERVICE_GROUPS));
+        const groups = [
+          ...soinOptions(buildCatalog(services, SERVICE_GROUPS)),
+          // Packages (abonnements, cures) after the single sessions.
+          ...abonnementSoinGroups(),
+        ];
         setSoins({ state: groups.length ? 'ready' : 'error', groups });
       })
       .catch(() => {
@@ -304,16 +309,22 @@ export function RequestForm({
                   {soins.groups.map((group) => (
                     <optgroup
                       key={group.name}
-                      label={serviceName({
-                        id: group.options[0]?.id,
-                        name: group.name,
-                      })}
+                      label={
+                        group.abonnement
+                          ? t(group.name)
+                          : serviceName({
+                              id: group.options[0]?.id,
+                              name: group.name,
+                            })
+                      }
                       className="text-gray-900"
                     >
                       {group.options.map((option) => (
                         <option key={option.id} value={option.id}>
-                          {formatDuration(option.minutes)} —{' '}
-                          {formatPrice(option.cents, option.currency)}
+                          {option.abonnement
+                            ? `${option.part ? `${t(option.part)} · ` : ''}${formatDuration(option.minutes)} · ${t('{n} séances', { n: option.sessions })}`
+                            : formatDuration(option.minutes)}{' '}
+                          — {formatPrice(option.cents, option.currency)}
                         </option>
                       ))}
                     </optgroup>
@@ -323,7 +334,15 @@ export function RequestForm({
               <p id={`${ids.soin}-hint`} className={HINT}>
                 {soin
                   ? t('{soin} : carte à {price} (tarif actuel).', {
-                      soin: `${serviceName({ id: soin.id, name: soin.title.split(' — ')[0] })} — ${formatDuration(soin.minutes)}`,
+                      soin: soin.abonnement
+                        ? `${soin.title
+                            .split(' — ')[0]
+                            .split(' · ')
+                            .map((part) => t(part))
+                            .join(
+                              ' · '
+                            )} — ${t('{n} séances', { n: soin.sessions })} × ${formatDuration(soin.minutes)}`
+                        : `${serviceName({ id: soin.id, name: soin.title.split(' — ')[0] })} — ${formatDuration(soin.minutes)}`,
                       price: formatPrice(soin.cents, soin.currency),
                     })
                   : t('La carte vaut le prix actuel de la prestation choisie.')}
