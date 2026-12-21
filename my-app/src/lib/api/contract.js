@@ -165,10 +165,11 @@ const adminService = object({
   sales: array(adminSale),
 });
 
+/** The receiver: the e-mail is optional since 2026-12-21 (Massage-backend PR #79). */
 const giftCardPerson = object({
   firstName: string,
   lastName: string,
-  email: string,
+  email: nullable(string),
 });
 /** The giver (PR #69): every field may be null. */
 const giftCardSender = object({
@@ -189,7 +190,7 @@ const giftCardEmail = nullable(
  * one duration (`service`, a snapshot), an amount or a package of sessions
  * (`abonnement`, as the admin chose it); the latest e-mail to
  * each person (`emails.sender` is null when the sender has no e-mail or the
- * same one). `sender` is null when no giver was given. 12 months after
+ * same one; `emails.recipient` when the receiver has none). `sender` is null when no giver was given. 12 months after
  * `validUntil` the names and e-mails are erased: `sender` and `recipient`
  * become null, `personalDataErasedAt` is set.
  */

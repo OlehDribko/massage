@@ -6,6 +6,7 @@ import {
   abonnementOf,
   addMonthsClamped,
   emailRows,
+  formAudiences,
   formSender,
   hasFailedEmail,
   hasIssueErrors,
@@ -16,6 +17,7 @@ import {
   sameAddress,
   senderLabel,
   validateIssueForm,
+  withDefaultValidity,
   withIssuedOn,
   withPrestation,
 } from '../../src/lib/admin/issuedCards.js';
@@ -30,6 +32,8 @@ const endo = { key: 'endo', variants: [services[2]] };
 
 const filled = (fields = {}) => ({
   ...newIssueForm('2026-12-02'),
+  recipientEmailShown: true,
+  recipientEmailShown: true,
   sender: {
     firstName: ' Marie ',
     lastName: 'Dupont',
@@ -200,9 +204,11 @@ test('a card with erased names and e-mails', () => {
   );
 });
 
-test('the sender is optional: none, only an e-mail, only a first name', () => {
+test('the buyer’s e-mail is required, their names optional', () => {
   const none = filled({ sender: { firstName: '', lastName: ' ', email: '' } });
-  assert.equal(hasIssueErrors(validateIssueForm(none, services)), false);
+  assert.deepEqual(Object.keys(validateIssueForm(none, services)), [
+    'sender.email',
+  ]);
   assert.equal('sender' in issueBody(none), false);
   assert.equal(formSender(none), null);
 
@@ -213,9 +219,12 @@ test('the sender is optional: none, only an e-mail, only a first name', () => {
   assert.equal(formSender(mail), 'A@B.fr');
 
   const first = filled({
-    sender: { firstName: 'Marie', lastName: '', email: '' },
+    sender: { firstName: 'Marie', lastName: '', email: 'm@b.fr' },
   });
-  assert.deepEqual(issueBody(first).sender, { firstName: 'Marie' });
+  assert.deepEqual(issueBody(first).sender, {
+    firstName: 'Marie',
+    email: 'm@b.fr',
+  });
   assert.equal(formSender(first), 'Marie');
 
   const wrong = filled({
@@ -297,4 +306,68 @@ test('abonnement card: a package of the site, sent as name, sessions and duratio
     }),
     { abonnementKey: 'Cet abonnement est refusé : choisissez-en un autre.' }
   );
+});
+
+test('the recipient’s e-mail is optional: sent only when its field is open', () => {
+  const closed = filled({ recipientEmailShown: false });
+  assert.equal(hasIssueErrors(validateIssueForm(closed, services)), false);
+  assert.deepEqual(issueBody(closed).recipient, {
+    firstName: 'Paul',
+    lastName: 'Martin',
+  });
+  assert.deepEqual(formAudiences(closed), ['sender']);
+  assert.equal(sameAddress(closed), false);
+
+  const empty = filled({
+    recipient: { firstName: 'Paul', lastName: 'Martin', email: ' ' },
+  });
+  assert.equal(hasIssueErrors(validateIssueForm(empty, services)), false);
+  assert.equal('email' in issueBody(empty).recipient, false);
+
+  const wrong = filled({
+    recipient: { firstName: 'Paul', lastName: 'Martin', email: 'nope' },
+  });
+  assert.deepEqual(Object.keys(validateIssueForm(wrong, services)), [
+    'recipient.email',
+  ]);
+  assert.deepEqual(formAudiences(filled()), ['sender', 'recipient']);
+  const same = filled({
+    recipient: {
+      firstName: 'Paul',
+      lastName: 'Martin',
+      email: 'marie@example.fr',
+    },
+  });
+  assert.deepEqual(formAudiences(same), ['recipient']);
+
+  const names = filled({
+    recipient: { firstName: '', lastName: '', email: '' },
+  });
+  assert.deepEqual(Object.keys(validateIssueForm(names, services)).sort(), [
+    'recipient.firstName',
+    'recipient.lastName',
+  ]);
+});
+
+test('a card sent to the buyer only: one e-mail row, the buyer’s', () => {
+  const card = {
+    sender: { firstName: 'Marie', lastName: 'Dupont', email: 'm@b.fr' },
+    recipient: { firstName: 'Paul', lastName: 'Martin', email: null },
+    emails: { sender: { status: 'sent' }, recipient: null },
+  };
+  assert.deepEqual(emailRows(card), [
+    { who: 'sender', name: 'Marie Dupont', email: 'm@b.fr', status: 'sent' },
+  ]);
+  assert.equal(isErased(card), false);
+});
+
+test('the default validity comes back after a change', () => {
+  const form = {
+    ...newIssueForm('2026-12-02'),
+    validUntil: '2027-01-31',
+    validUntilEdited: true,
+  };
+  const back = withDefaultValidity(form);
+  assert.equal(back.validUntil, '2027-06-02');
+  assert.equal(back.validUntilEdited, false);
 });

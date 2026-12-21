@@ -56,6 +56,7 @@ const navButton =
  * Inline month calendar in the site's style (studio dates "YYYY-MM-DD").
  * `min` / `max`: earlier / later dates are disabled. `marked`: dates with a small dot
  * (e.g. existing exceptions). `today` comes from the parent (browser only).
+ * `footer`: optional content under the days (e.g. a « back to default » link).
  */
 export default function DatePicker({
   value,
@@ -65,6 +66,7 @@ export default function DatePicker({
   max,
   marked,
   label,
+  footer = null,
 }) {
   const t = useT();
   const { formatLocalDate, intlLocale } = useFormat();
@@ -157,6 +159,7 @@ export default function DatePicker({
           );
         })}
       </div>
+      {footer}
     </div>
   );
 }

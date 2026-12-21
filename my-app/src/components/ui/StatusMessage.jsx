@@ -23,6 +23,7 @@ export default function StatusMessage({
   const note = type === 'note';
   return (
     <div
+      data-form-error={type === 'error' || undefined}
       className={`font-montserrat flex w-full ${note ? 'gap-2' : 'gap-3'} ${FRAMES[type]} ${className}`.trim()}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- 20 px Figma icon */}

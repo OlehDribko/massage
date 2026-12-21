@@ -14,7 +14,7 @@ import DatePicker from '@/components/ui/DatePicker';
 import Notice from '@/components/ui/Notice';
 import PillButton from '@/components/ui/PillButton';
 import StickyActions from '@/components/admin/StickyActions';
-import { focusFirstError } from '@/lib/admin/focusFirstError';
+import { focusFirstError } from '@/lib/focusFirstError';
 import { bookingErrorMessage } from '@/lib/booking/labels';
 import {
   WEEKDAYS,

@@ -282,7 +282,7 @@ export default function AdminGiftCards() {
     >
       {({ status }) => (
         <div className="flex flex-col gap-10">
-          <GiftCardTabs current="demandes" />
+          <GiftCardTabs current="demandes" enabled={status === 'admin'} />
           <List enabled={status === 'admin'} />
         </div>
       )}
