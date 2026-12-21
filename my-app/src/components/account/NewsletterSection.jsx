@@ -13,6 +13,7 @@ import {
   subscriptionState,
   waitText,
 } from '@/lib/marketing';
+import { focusFirstError } from '@/lib/focusFirstError';
 
 /**
  * « Розсилка » of /compte (Figma 931:1746, states 932:2849 / 939:2942): a
@@ -59,6 +60,7 @@ export default function NewsletterSection({
     return () => clearTimeout(timer);
   }, [wait]);
 
+  const formRef = useRef(null);
   const run = async (kind, task) => {
     if (busyRef.current) return;
     busyRef.current = true;
@@ -70,6 +72,7 @@ export default function NewsletterSection({
     } catch (error) {
       if (error?.retryAfterSeconds) setWait(error.retryAfterSeconds);
       setMessage({ type: 'error', text: marketingErrorMessage(error, t) });
+      focusFirstError(formRef);
     } finally {
       busyRef.current = false;
       setPending(null);
@@ -130,7 +133,12 @@ export default function NewsletterSection({
       ) : null}
 
       {showForm ? (
-        <form noValidate onSubmit={save} className="flex flex-col gap-8">
+        <form
+          ref={formRef}
+          noValidate
+          onSubmit={save}
+          className="flex flex-col gap-8"
+        >
           <div className="flex flex-col gap-4">
             <div className="flex items-start gap-3">
               <span className="relative mt-0.5 flex size-5 shrink-0">
