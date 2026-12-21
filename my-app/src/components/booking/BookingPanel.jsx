@@ -430,11 +430,9 @@ export default function BookingPanel({ service, intro }) {
             </li>
             <li className="flex gap-2.5">
               <CheckIcon />
-              {t('Report en ligne jusqu’à 2 heures ouvrées avant')}
-            </li>
-            <li className="flex gap-2.5">
-              <CheckIcon />
-              {t('Annulation en ligne jusqu’au rendez-vous')}
+              {t(
+                'Report et annulation en ligne jusqu’à 2 heures ouvrées avant'
+              )}
             </li>
           </ul>
         </aside>

@@ -57,11 +57,6 @@ export default async function ReserverPage({ params }) {
                 ),
               })}
             </h1>
-            <p className="font-montserrat text-body-sm md:text-body mt-4 max-w-[620px] text-gray-800">
-              {t(
-                'Choisissez votre soin. Vous préciserez ensuite sa durée et l’horaire qui vous convient. Le règlement se fait sur place, au cabinet, 23 rue Castéja.'
-              )}
-            </p>
             <ul className="font-montserrat mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs text-gray-800">
               <li className="flex items-center gap-2">
                 <span

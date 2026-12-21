@@ -6,11 +6,8 @@
  * practitioner; each session is then booked here as a single one.
  *
  * Unlike the rest of the catalogue these prices are NOT from the API: they
- * come from the designer's mock-up (1020:4964, 2026-12-02), checked against
- * the studio's Planity page where it shows them, and must be updated here
- * by hand when they change.
- * TODO: confirm the Tuina 10-session / 2 h prices with the practitioner
- * (not visible on Planity). Sportif: the Planity prices (owner, 2026-12-02).
+ * are the studio's Planity prices (owner: « the same price as on Planity »,
+ * checked 2026-12-21) and must be updated here by hand when they change.
  *
  * - `category`: the catalogue category it is shown under;
  * - `cardName`: the package's name on a gift card (« Abonnement… »,
@@ -39,22 +36,22 @@ export const ABONNEMENTS = [
       {
         minutes: 60,
         options: [
-          { sessions: 5, priceCents: 36000 },
-          { sessions: 10, priceCents: 68000 },
+          { sessions: 5, priceCents: 39000 },
+          { sessions: 10, priceCents: 75000 },
         ],
       },
       {
         minutes: 90,
         options: [
-          { sessions: 5, priceCents: 54000 },
-          { sessions: 10, priceCents: 102000 },
+          { sessions: 5, priceCents: 55000 },
+          { sessions: 10, priceCents: 140000 },
         ],
       },
       {
         minutes: 120,
         options: [
-          { sessions: 5, priceCents: 72000 },
-          { sessions: 10, priceCents: 130000 },
+          { sessions: 5, priceCents: 71000 },
+          { sessions: 10, priceCents: 139000 },
         ],
       },
     ],
@@ -66,17 +63,27 @@ export const ABONNEMENTS = [
     cardName: msg('Abonnement Massage sportif'),
     compareWith: 'sportif',
     layout: 'duree',
-    // Planity (2026-12-02): 5 séances only. Its « 1 h » is the API's 55 min
-    // session: compared with that one.
+    // Planity's « 1 h » is the API's 55 min session: compared with that one.
+    // No 10 sessions of 2 h on Planity.
     groups: [
       {
         minutes: 60,
         compareMinutes: 55,
-        options: [{ sessions: 5, priceCents: 43500 }],
+        options: [
+          { sessions: 5, priceCents: 46500 },
+          { sessions: 10, priceCents: 86000 },
+        ],
       },
       {
         minutes: 90,
-        options: [{ sessions: 5, priceCents: 68500 }],
+        options: [
+          { sessions: 5, priceCents: 66500 },
+          { sessions: 10, priceCents: 133000 },
+        ],
+      },
+      {
+        minutes: 120,
+        options: [{ sessions: 5, priceCents: 86000 }],
       },
     ],
   },

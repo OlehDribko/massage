@@ -329,23 +329,6 @@ export default function SlotPicker({
           )}
         </>
       ) : null}
-
-      <p className="font-montserrat text-body-sm flex items-start gap-2 border-t border-black/10 pt-4 text-gray-800">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          aria-hidden
-          className="mt-0.5 size-4 shrink-0"
-        >
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 7v5l3 2" />
-        </svg>
-        {t(
-          'Réservation au moins 2 heures ouvrées à l’avance, jusqu’à 45 jours. Horaires à l’heure de Bordeaux.'
-        )}
-      </p>
     </section>
   );
 }

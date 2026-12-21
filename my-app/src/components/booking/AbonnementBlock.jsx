@@ -228,12 +228,21 @@ export default function AbonnementBlock({ abonnement, singlePrice }) {
               className="text-third-200 mt-0.5 size-4 md:mt-0"
             />
             <span>
-              {t('Pour réserver un abonnement, appelez la praticienne :')}{' '}
+              {t(
+                'Pour acheter un abonnement, écrivez ou appelez la praticienne :'
+              )}{' '}
               <a
                 href={`tel:${BUSINESS.phone.e164}`}
                 className="text-secondary-900 hover:text-third-200 font-bold whitespace-nowrap underline underline-offset-2"
               >
                 {BUSINESS.phone.display}
+              </a>{' '}
+              ·{' '}
+              <a
+                href={`mailto:${BUSINESS.email}`}
+                className="text-secondary-900 hover:text-third-200 font-bold break-all underline underline-offset-2"
+              >
+                {BUSINESS.email}
               </a>
             </span>
           </p>

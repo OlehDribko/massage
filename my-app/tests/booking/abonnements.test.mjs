@@ -16,28 +16,29 @@ const ENDO = { 45: 11000 };
 const tuina = ABONNEMENTS.find((item) => item.key === 'tuina');
 const endo = ABONNEMENTS.find((item) => item.key === 'endospheres');
 
-test('Tuina: per session and saving as in the mock-up', () => {
+test('Tuina: per session and saving (Planity prices, 2026-12-21)', () => {
   const groups = abonnementGroups(tuina, (minutes) => TUINA[minutes]);
   const cells = groups.map((group) =>
     group.options.map((o) => [o.perSessionCents, o.percent])
   );
   assert.deepEqual(cells, [
     [
-      [7200, 15],
-      [6800, 20],
+      [7800, 8],
+      [7500, 11],
     ],
     [
-      [10800, 10],
-      [10200, 15],
+      [11000, 8],
+      // Planity: 10 × 1 h 30 costs more than 10 single sessions — no saving.
+      [14000, null],
     ],
     [
-      [14400, 7],
-      [13000, 16],
+      [14200, 8],
+      [13900, 10],
     ],
   ]);
   assert.deepEqual(abonnementSummary(groups), {
-    minPerSessionCents: 6800,
-    maxPercent: 20,
+    minPerSessionCents: 7500,
+    maxPercent: 11,
   });
   assert.deepEqual(sessionColumns(groups), [5, 10]);
 });
@@ -57,15 +58,25 @@ test('Endosphères: half body compared, full body not', () => {
   });
 });
 
-test('sportif: 5 séances, « 1 h » compared with the 55 min session', () => {
+test('sportif: Planity prices, « 1 h » compared with the 55 min session', () => {
   const sportif = ABONNEMENTS.find((item) => item.key === 'sportif');
   const SPORTIF = { 55: 10000, 90: 14300, 120: 18500 };
   const groups = abonnementGroups(sportif, (minutes) => SPORTIF[minutes]);
   assert.deepEqual(
     groups.map((g) => g.options.map((o) => [o.perSessionCents, o.percent])),
-    [[[8700, 13]], [[13700, 4]]]
+    [
+      [
+        [9300, 7],
+        [8600, 14],
+      ],
+      [
+        [13300, 6],
+        [13300, 6],
+      ],
+      [[17200, 7]],
+    ]
   );
-  assert.deepEqual(sessionColumns(groups), [5]);
+  assert.deepEqual(sessionColumns(groups), [5, 10]);
   assert.deepEqual(
     abonnementsOf('specifiques').map((item) => item.key),
     ['sportif']
