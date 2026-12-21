@@ -407,7 +407,7 @@ function MassagePicker({ sections, form, errors, onPrestation, onService }) {
   );
 }
 
-function IssueForm({ services, controller, onIssued }) {
+function IssueForm({ services, controller, onSending, onIssued, onFailed }) {
   const t = useT();
   const serviceName = useServiceName();
   const abonnementLabel = useAbonnementLabel();
@@ -459,6 +459,15 @@ function IssueForm({ services, controller, onIssued }) {
     busy.current = true;
     setPending(true);
     setFailure(null);
+    // No waiting in the dialog (owner's decision 2026-12-17): it closes at
+    // once and the list shows the card as « being sent »; the e-mails go
+    // out in the background and their status is in the card's row.
+    setConfirming(false);
+    onSending({
+      serialNumber: body.serialNumber,
+      gift,
+      recipient: name('recipient'),
+    });
     try {
       const answer = await controller.api(ISSUED_PATH, {
         method: 'POST',
@@ -468,16 +477,14 @@ function IssueForm({ services, controller, onIssued }) {
         route: ISSUED_PATH,
       });
       intent.settle(null);
-      setConfirming(false);
       onIssued(answer.giftCard);
     } catch (error) {
       intent.settle(error);
       setFailure(error);
-      // A field error is shown next to its field: back to the form.
-      if (Object.keys(issueErrorsFrom(error, t)).length) {
-        setConfirming(false);
-        focusFirstError(formRef);
-      }
+      onFailed();
+      // The form keeps its values: the error is shown next to its field,
+      // or above the button (« Vérifier et envoyer » tries again).
+      focusFirstError(formRef);
     } finally {
       busy.current = false;
       setPending(false);
@@ -658,11 +665,18 @@ function IssueForm({ services, controller, onIssued }) {
             {t('Vous pourrez relire la carte avant l’envoi.')}
           </p>
           {failure && !confirming ? (
-            <Notice tone="error">{issueErrorMessage(failure, t)}</Notice>
+            <div role="alert">
+              <Notice tone="error">{issueErrorMessage(failure, t)}</Notice>
+            </div>
           ) : null}
         </div>
-        <PillButton type="submit" className="shrink-0 max-sm:w-full">
-          {t('Vérifier et envoyer')}
+        <PillButton
+          type="submit"
+          disabled={pending}
+          aria-busy={pending}
+          className="shrink-0 disabled:opacity-60 max-sm:w-full"
+        >
+          {pending ? t('Envoi en cours…') : t('Vérifier et envoyer')}
         </PillButton>
       </StickyActions>
 
@@ -670,13 +684,8 @@ function IssueForm({ services, controller, onIssued }) {
         open={confirming}
         title={t('Envoyer la carte cadeau ?')}
         confirmLabel={
-          pending
-            ? t('Un instant…')
-            : failure && isRetryable(failure)
-              ? t('Réessayer')
-              : t('Oui, envoyer')
+          failure && isRetryable(failure) ? t('Réessayer') : t('Oui, envoyer')
         }
-        pending={pending}
         error={failure ? issueErrorMessage(failure, t) : null}
         onConfirm={send}
         onClose={() => setConfirming(false)}
@@ -913,7 +922,29 @@ function ResendDialog({ card, controller, onClose, onDone }) {
   );
 }
 
-function IssuedList({ enabled, controller, onResent }) {
+/** The card just confirmed, while the server writes it: no number check yet. */
+function SendingRow({ sending }) {
+  const t = useT();
+  return (
+    <div
+      role="status"
+      className="font-montserrat flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4 sm:px-6"
+    >
+      <span className="text-body text-gray-900">
+        {t('N° {serial} · {gift} → {recipient}', {
+          serial: sending.serialNumber,
+          gift: sending.gift,
+          recipient: sending.recipient,
+        })}
+      </span>
+      <span className="text-body-sm text-third-200 animate-pulse font-medium">
+        {t('Envoi en cours…')}
+      </span>
+    </div>
+  );
+}
+
+function IssuedList({ enabled, controller, onResent, sending = null }) {
   const t = useT();
   const [page, setPage] = useState(1);
   const [open, setOpen] = useState(() => new Set());
@@ -947,56 +978,62 @@ function IssuedList({ enabled, controller, onResent }) {
     );
   } else {
     const pages = Math.max(1, Math.ceil(data.total / (data.pageSize || 1)));
-    body = data.giftCards.length ? (
-      <div className="flex flex-col gap-4">
-        <ul className={LIST_BOX}>
-          {data.giftCards.map((card) => (
-            <li key={card.id}>
-              <CardRow
-                card={card}
-                open={open.has(card.id)}
-                onToggle={() => toggle(card.id)}
-                onResend={setResending}
-              />
-            </li>
-          ))}
-        </ul>
-        {pages > 1 ? (
-          <nav
-            aria-label={t('Pages')}
-            className="font-montserrat flex items-center justify-between gap-3"
-          >
-            <PillButton
-              variant="outline"
-              tone="dark"
-              size="sm"
-              disabled={page <= 1}
-              onClick={() => setPage(page - 1)}
-              className="disabled:opacity-40"
+    body =
+      data.giftCards.length || sending ? (
+        <div className="flex flex-col gap-4">
+          <ul className={LIST_BOX}>
+            {sending ? (
+              <li>
+                <SendingRow sending={sending} />
+              </li>
+            ) : null}
+            {data.giftCards.map((card) => (
+              <li key={card.id}>
+                <CardRow
+                  card={card}
+                  open={open.has(card.id)}
+                  onToggle={() => toggle(card.id)}
+                  onResend={setResending}
+                />
+              </li>
+            ))}
+          </ul>
+          {pages > 1 ? (
+            <nav
+              aria-label={t('Pages')}
+              className="font-montserrat flex items-center justify-between gap-3"
             >
-              {t('← Précédente')}
-            </PillButton>
-            <span className="text-body-sm text-gray-800">
-              {data.page} / {pages}
-            </span>
-            <PillButton
-              variant="outline"
-              tone="dark"
-              size="sm"
-              disabled={page >= pages}
-              onClick={() => setPage(page + 1)}
-              className="disabled:opacity-40"
-            >
-              {t('Suivante →')}
-            </PillButton>
-          </nav>
-        ) : null}
-      </div>
-    ) : (
-      <p className="font-montserrat text-body-sm text-gray-800">
-        {t('Aucune carte envoyée pour le moment.')}
-      </p>
-    );
+              <PillButton
+                variant="outline"
+                tone="dark"
+                size="sm"
+                disabled={page <= 1}
+                onClick={() => setPage(page - 1)}
+                className="disabled:opacity-40"
+              >
+                {t('← Précédente')}
+              </PillButton>
+              <span className="text-body-sm text-gray-800">
+                {data.page} / {pages}
+              </span>
+              <PillButton
+                variant="outline"
+                tone="dark"
+                size="sm"
+                disabled={page >= pages}
+                onClick={() => setPage(page + 1)}
+                className="disabled:opacity-40"
+              >
+                {t('Suivante →')}
+              </PillButton>
+            </nav>
+          ) : null}
+        </div>
+      ) : (
+        <p className="font-montserrat text-body-sm text-gray-800">
+          {t('Aucune carte envoyée pour le moment.')}
+        </p>
+      );
   }
 
   return (
@@ -1026,7 +1063,6 @@ function IssuedList({ enabled, controller, onResent }) {
 
 function IssuedCards({ enabled, controller }) {
   const t = useT();
-  const gift = useCardGift();
   const { status, data, error, reload } = useAccountData(
     enabled ? ADMIN_SERVICES_PATH : null,
     { enabled, validate: checkServices }
@@ -1034,6 +1070,8 @@ function IssuedCards({ enabled, controller }) {
   const [done, setDone] = useState(null);
   const [formKey, setFormKey] = useState(0);
   const [version, setVersion] = useState(0);
+  // The card being sent (shown on top of the list until the answer).
+  const [sending, setSending] = useState(null);
 
   let form;
   if (status === 'loading' || status === 'idle') {
@@ -1056,8 +1094,10 @@ function IssuedCards({ enabled, controller }) {
         key={`form-${formKey}`}
         services={data.services}
         controller={controller}
-        onIssued={(card) => {
-          setDone(card);
+        onSending={setSending}
+        onFailed={() => setSending(null)}
+        onIssued={() => {
+          setSending(null);
           setFormKey((value) => value + 1);
           setVersion((value) => value + 1);
         }}
@@ -1073,38 +1113,16 @@ function IssuedCards({ enabled, controller }) {
         key={`list-${version}`}
         enabled={enabled}
         controller={controller}
+        sending={sending}
         onResent={() => setDone({ resent: true })}
       />
       <SuccessDialog
         open={Boolean(done)}
-        title={done?.resent ? t('E-mail renvoyé') : t('Carte cadeau envoyée')}
+        title={t('E-mail renvoyé')}
         closeLabel={t('Parfait')}
         onClose={() => setDone(null)}
       >
-        {done?.resent ? (
-          <p>{t('L’e-mail de la carte part dans quelques instants.')}</p>
-        ) : done ? (
-          <p>
-            {done.emails?.sender
-              ? t(
-                  'La carte n° {serial} ({gift}) part par e-mail à {sender} et à {recipient}.',
-                  {
-                    serial: done.serialNumber,
-                    gift: gift(done),
-                    sender: senderLabel(done.sender),
-                    recipient: fullName(done.recipient),
-                  }
-                )
-              : t(
-                  'La carte n° {serial} ({gift}) part par e-mail à {recipient}.',
-                  {
-                    serial: done.serialNumber,
-                    gift: gift(done),
-                    recipient: fullName(done.recipient),
-                  }
-                )}
-          </p>
-        ) : null}
+        <p>{t('L’e-mail de la carte part dans quelques instants.')}</p>
       </SuccessDialog>
     </div>
   );
