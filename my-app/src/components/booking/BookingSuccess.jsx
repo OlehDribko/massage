@@ -114,6 +114,12 @@ function ConfirmationCard({ booking }) {
     ? rescheduleUntil(booking)
     : null;
   const untilDay = until ? localDateOf(until) : null;
+  const limit = until
+    ? t(UNTIL_DAY[weekdayOf(untilDay)], {
+        date: formatLocalDate(untilDay, { weekday: undefined }),
+        time: formatTime(until),
+      })
+    : t('n’est plus possible (moins de 2 heures ouvrées)');
 
   return (
     <article className="border-secondary-200 font-montserrat w-full overflow-hidden rounded-[18px] border bg-white sm:max-w-[780px] sm:rounded-[20px]">
@@ -164,16 +170,12 @@ function ConfirmationCard({ booking }) {
           <div className="h-px bg-black/10" />
         </div>
         <div className="flex flex-col gap-1.5">
+          {/* One limit for both (2 working hours before, from the API). */}
           <Rule icon="schedule" label={t('Report en ligne')}>
-            {until
-              ? t(UNTIL_DAY[weekdayOf(untilDay)], {
-                  date: formatLocalDate(untilDay, { weekday: undefined }),
-                  time: formatTime(until),
-                })
-              : t('n’est plus possible (moins de 2 heures ouvrées)')}
+            {limit}
           </Rule>
           <Rule icon="close-small" label={t('Annulation en ligne')}>
-            {t('jusqu’au début du rendez-vous')}
+            {limit}
           </Rule>
         </div>
       </div>

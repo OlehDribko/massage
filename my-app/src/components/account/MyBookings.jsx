@@ -462,7 +462,7 @@ function BookingsContent({ enabled, controller }) {
             <div className="pt-4">
               <StatusMessage type="note">
                 {t(
-                  'L’annulation en ligne est possible jusqu’au début du rendez-vous.'
+                  'L’annulation en ligne est possible jusqu’à 2 heures ouvrées avant le rendez-vous.'
                 )}
               </StatusMessage>
             </div>

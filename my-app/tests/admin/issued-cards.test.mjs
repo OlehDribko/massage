@@ -269,7 +269,7 @@ test('abonnement card: a package of the site, sent as name, sessions and duratio
       name: 'Abonnement Massage Tuina',
       sessions: 5,
       durationMinutes: 60,
-      priceCents: 36000,
+      priceCents: 39000,
     }
   );
   assert.equal(
@@ -288,7 +288,7 @@ test('abonnement card: a package of the site, sent as name, sessions and duratio
   ]);
   const form = filled({ kind: 'abonnement', abonnementKey: 'tuina:0:5' });
   assert.equal(hasIssueErrors(validateIssueForm(form, services)), false);
-  assert.equal(abonnementOf(form).priceCents, 36000);
+  assert.equal(abonnementOf(form).priceCents, 39000);
   const body = issueBody(form);
   assert.equal(body.kind, 'abonnement');
   assert.deepEqual(body.abonnement, {

@@ -159,10 +159,6 @@ const messages = {
   Soin: 'Treatment',
   'À régler sur place': 'Payable on site',
   'Confirmation immédiate, sans acompte': 'Instant confirmation, no deposit',
-  'Report en ligne jusqu’à 2 heures ouvrées avant':
-    'Reschedule online up to 2 working hours before',
-  'Annulation en ligne jusqu’au rendez-vous':
-    'Cancel online up to the appointment',
   Confirmer: 'Confirm',
   ' (terminé)': ' (done)',
   'Un lien de confirmation a été envoyé à <email>{email}</email>. Ouvrez-le, puis revenez ici : cette page se met à jour toute seule.':
@@ -252,8 +248,6 @@ const messages = {
   'Aucun horaire ce jour-là': 'No times on this day',
   'Voir le {date}': 'See {date}',
   'Plus aucun horaire ouvert cette semaine.': 'No more times open this week.',
-  'Réservation au moins 2 heures ouvrées à l’avance, jusqu’à 45 jours. Horaires à l’heure de Bordeaux.':
-    'Book at least 2 working hours ahead, up to 45 days. Times are Bordeaux time.',
   'La déconnexion a échoué. Veuillez réessayer.':
     'Sign-out failed. Please try again.',
   'Connexion indisponible, réessayer': 'Sign-in unavailable, try again',
@@ -705,8 +699,6 @@ const messages = {
   'Choisir un horaire': 'Choose a time',
   'E-mail': 'Email',
   'Indiquez le montant de la carte cadeau.': 'Enter the gift card amount.',
-  'Choisissez votre soin. Vous préciserez ensuite sa durée et l’horaire qui vous convient. Le règlement se fait sur place, au cabinet, 23 rue Castéja.':
-    'Choose your treatment. You will then pick its length and a time that suits you. Payment is made on site, at the studio, 23 rue Castéja.',
   Promotions: 'Offers',
   'Toutes les prestations': 'All treatments',
   'Catégories de soins': 'Treatment categories',
@@ -829,8 +821,6 @@ const messages = {
   'Afficher plus': 'Show more',
   'Annuler le rendez-vous ?': 'Cancel the appointment?',
   Annuler: 'Cancel',
-  'L’annulation en ligne est possible jusqu’au début du rendez-vous.':
-    'Online cancellation is possible until the appointment starts.',
   'Actuellement : {when} – {end}': 'Currently: {when} – {end}',
   'Report en ligne possible jusqu’à aujourd’hui, {time}, soit 2 heures ouvrées avant le début de la séance.':
     'Online rescheduling is available until today, {time}, 2 working hours before the session starts.',
@@ -854,7 +844,6 @@ const messages = {
   'jusqu’au jeudi {date}, {time}': 'until Thursday, {date}, {time}',
   'jusqu’au vendredi {date}, {time}': 'until Friday, {date}, {time}',
   'jusqu’au samedi {date}, {time}': 'until Saturday, {date}, {time}',
-  'jusqu’au début du rendez-vous': 'until the appointment starts',
   'Voir mes réservations': 'Go to my bookings',
   'Lire la suite': 'Read more',
   'Que souhaitez-vous offrir ?': 'What would you like to give?',
@@ -912,8 +901,6 @@ const messages = {
   '/ séance': '/ session',
   'Masquer les tarifs': 'Hide prices',
   'Voir les tarifs': 'See prices',
-  'Pour réserver un abonnement, appelez la praticienne :':
-    'To book a package, call the practitioner:',
   'Abonnements Massage sportif': 'Sports massage packages',
   'Abonnements Massage Tuina': 'Tuina massage packages',
   'Cures Endosphères': 'Endospheres courses',
@@ -940,6 +927,13 @@ const messages = {
   'Cure Endosphères': 'Endospheres course',
   '½ corps': '½ body',
   'Corps complet': 'Full body',
+  'Report et annulation en ligne jusqu’à 2 heures ouvrées avant':
+    'Online rescheduling and cancellation up to 2 working hours before',
+  'L’annulation en ligne est possible jusqu’à 2 heures ouvrées avant le rendez-vous.':
+    'Online cancellation is possible up to 2 working hours before the appointment.',
+  'Pour acheter un abonnement, écrivez ou appelez la praticienne :':
+    'To buy a package, write to or call the practitioner:',
+  'E-mail : {email}': 'E-mail: {email}',
 };
 
 export default messages;

@@ -171,8 +171,11 @@ function ChangeClosed({ when }) {
             {t('Envoyer un SMS')}
           </a>
         </div>
-        <p className="text-body-sm tracking-[0.01em] text-gray-900">
-          {t('Téléphone : {phone}', { phone: BUSINESS.phone.display })}
+        <p className="text-body-sm flex flex-col gap-1 tracking-[0.01em] text-gray-900">
+          <span>{t('E-mail : {email}', { email: BUSINESS.email })}</span>
+          <span>
+            {t('Téléphone : {phone}', { phone: BUSINESS.phone.display })}
+          </span>
         </p>
       </div>
     </div>

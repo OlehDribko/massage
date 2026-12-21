@@ -27,7 +27,7 @@ const messages = {
   'Massage à Bordeaux | Massage by Stefania Ben':
     'Массаж в Бордо | Massage by Stefania Ben',
   'Cabinet de massage à Bordeaux, rue Castéja : massage bien-être et relaxant, Tuina, drainage lymphatique, anti-cellulite et Endosphères. Réservez en ligne.':
-    'Массажный кабинет в Бордо, улица Кастежа: массаж для хорошего самочувствия и расслабления, Туйна, лимфодренаж, антицеллюлитный массаж и Endospheres. Онлайн-запись.',
+    'Массажный кабинет в Бордо, улица Кастежа: массаж для хорошего самочувствия и расслабления, Туйна, лимфодренаж, антицеллюлитный массаж и эндосферотерапия. Онлайн-запись.',
   '← Toutes les prestations': '← Все услуги',
   'Cette prestation ne peut pas être affichée pour le moment. Réessayez dans quelques instants.':
     'Эту услугу сейчас не удаётся показать. Попробуйте ещё раз через минуту.',
@@ -157,9 +157,6 @@ const messages = {
   'À régler sur place': 'Оплата на месте',
   'Confirmation immédiate, sans acompte':
     'Мгновенное подтверждение, без предоплаты',
-  'Report en ligne jusqu’à 2 heures ouvrées avant':
-    'Перенос онлайн до 2 рабочих часов до визита',
-  'Annulation en ligne jusqu’au rendez-vous': 'Отмена онлайн до начала записи',
   Confirmer: 'Подтвердить',
   ' (terminé)': ' (выполнено)',
   'Un lien de confirmation a été envoyé à <email>{email}</email>. Ouvrez-le, puis revenez ici : cette page se met à jour toute seule.':
@@ -251,8 +248,6 @@ const messages = {
   'Voir le {date}': 'Посмотреть {date}',
   'Plus aucun horaire ouvert cette semaine.':
     'На этой неделе свободного времени больше нет.',
-  'Réservation au moins 2 heures ouvrées à l’avance, jusqu’à 45 jours. Horaires à l’heure de Bordeaux.':
-    'Запись минимум за 2 рабочих часа и не более чем на 45 дней вперёд. Время — по Бордо.',
   'La déconnexion a échoué. Veuillez réessayer.':
     'Не удалось выйти. Попробуйте ещё раз.',
   'Connexion indisponible, réessayer': 'Вход недоступен, попробовать снова',
@@ -428,7 +423,7 @@ const messages = {
   'Massage relaxant': 'Расслабляющий массаж',
   'Massage Tuina': 'Массаж Туйна',
   'Massage sportif': 'Спортивный массаж',
-  'Endospheres therapy': 'Endospheres-терапия',
+  'Endospheres therapy': 'Эндосферотерапия',
   'Massage lymphatique': 'Лимфатический массаж',
   'Massage anti-cellulite': 'Антицеллюлитный массаж',
   'Avis précédent': 'Предыдущий отзыв',
@@ -453,7 +448,7 @@ const messages = {
   'Massages relaxants': 'Расслабляющие массажи',
   'Massages spécifiques': 'Специальные массажи',
   'Soins express 30 min': 'Экспресс-процедуры 30 мин',
-  Endosphères: 'Endospheres',
+  Endosphères: 'Эндосферы',
   Madérothérapie: 'Мадеротерапия',
   'Lettres, espaces, apostrophes, points et tirets uniquement.':
     'Только буквы, пробелы, апострофы, точки и дефисы.',
@@ -712,8 +707,6 @@ const messages = {
   'Choisir un horaire': 'Выбор времени',
   'E-mail': 'E-mail',
   'Indiquez le montant de la carte cadeau.': 'Укажите сумму сертификата.',
-  'Choisissez votre soin. Vous préciserez ensuite sa durée et l’horaire qui vous convient. Le règlement se fait sur place, au cabinet, 23 rue Castéja.':
-    'Выберите процедуру. Затем вы укажете её длительность и удобное время. Оплата на месте, в кабинете, 23 rue Castéja.',
   Promotions: 'Акции',
   'Toutes les prestations': 'Все услуги',
   'Catégories de soins': 'Категории процедур',
@@ -737,7 +730,7 @@ const messages = {
   'Autres soins': 'Другие процедуры',
   Promotion: 'Акция',
   'La thérapie Endosphères est une technologie de massage esthétique par micro-vibrations et compression. Elle aide à réduire la cellulite et les gonflements, améliore la tonicité de la peau et redessine les contours du corps, sans douleur.':
-    'Endospheres-терапия — технология эстетического массажа микровибрацией и компрессией. Она помогает уменьшить целлюлит и отёки, улучшает тонус кожи и моделирует контуры тела, без боли.',
+    'Эндосферотерапия — технология эстетического массажа микровибрацией и компрессией. Она помогает уменьшить целлюлит и отёки, улучшает тонус кожи и моделирует контуры тела, без боли.',
   Populaires: 'Популярные',
   // Profile (designer mock-up 931:1628)
   'Saisissez votre nom et prénom.': 'Введите имя и фамилию.',
@@ -840,8 +833,6 @@ const messages = {
   'Afficher plus': 'Показать ещё',
   'Annuler le rendez-vous ?': 'Отменить запись?',
   Annuler: 'Отменить',
-  'L’annulation en ligne est possible jusqu’au début du rendez-vous.':
-    'Онлайн-отмена доступна до начала записи.',
   'Actuellement : {when} – {end}': 'Сейчас: {when} – {end}',
   'Report en ligne possible jusqu’à aujourd’hui, {time}, soit 2 heures ouvrées avant le début de la séance.':
     'Онлайн-перенос доступен до сегодня, {time} — за 2 рабочих часа до начала сеанса.',
@@ -865,7 +856,6 @@ const messages = {
   'jusqu’au jeudi {date}, {time}': 'до четверга, {date}, {time}',
   'jusqu’au vendredi {date}, {time}': 'до пятницы, {date}, {time}',
   'jusqu’au samedi {date}, {time}': 'до субботы, {date}, {time}',
-  'jusqu’au début du rendez-vous': 'до начала записи',
   'Voir mes réservations': 'Перейти к моим записям',
   'Lire la suite': 'Читать полностью',
   'Que souhaitez-vous offrir ?': 'Что вы хотите подарить?',
@@ -923,11 +913,9 @@ const messages = {
   '/ séance': '/ сеанс',
   'Masquer les tarifs': 'Скрыть цены',
   'Voir les tarifs': 'Посмотреть цены',
-  'Pour réserver un abonnement, appelez la praticienne :':
-    'Чтобы купить абонемент, позвоните массажистке:',
   'Abonnements Massage sportif': 'Абонементы на спортивный массаж',
   'Abonnements Massage Tuina': 'Абонементы на массаж Туйна',
-  'Cures Endosphères': 'Курсы Endosphères',
+  'Cures Endosphères': 'Курсы эндосферотерапии',
   '½ corps · 45 min': '½ тела · 45 мин',
   'Corps complet · 45 min': 'Всё тело · 45 мин',
   'Mon rendez-vous du {when}': 'Моя запись на {when}',
@@ -948,9 +936,16 @@ const messages = {
     'До записи осталось меньше 2 рабочих часов: перенести или отменить её онлайн уже нельзя. Лучше напишите мне e-mail или SMS.',
   'Abonnement Massage Tuina': 'Абонемент на массаж Туйна',
   'Abonnement Massage sportif': 'Абонемент на спортивный массаж',
-  'Cure Endosphères': 'Курс Endosphères',
+  'Cure Endosphères': 'Курс эндосферотерапии',
   '½ corps': '½ тела',
   'Corps complet': 'Всё тело',
+  'Report et annulation en ligne jusqu’à 2 heures ouvrées avant':
+    'Перенос и отмена онлайн до 2 рабочих часов до визита',
+  'L’annulation en ligne est possible jusqu’à 2 heures ouvrées avant le rendez-vous.':
+    'Отменить запись онлайн можно не позже чем за 2 рабочих часа до визита.',
+  'Pour acheter un abonnement, écrivez ou appelez la praticienne :':
+    'Чтобы купить абонемент, напишите или позвоните массажистке:',
+  'E-mail : {email}': 'E-mail: {email}',
 };
 
 export default messages;

@@ -60,6 +60,9 @@ export const SERVICE_GROUPS = [
     ],
   },
   {
+    // No longer offered (owner, 2026-12-21): archived in the API
+    // (Massage-backend PR #80), so it is not in the catalogue any more.
+    // Kept for the name of past bookings.
     key: 'premium-femmes',
     category: 'specifiques',
     serviceIds: ['0a879540-15e2-4e5a-8b8a-ab3ce30cc25e'],
