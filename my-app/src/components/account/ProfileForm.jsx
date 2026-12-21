@@ -14,6 +14,7 @@ import {
   validatePhone,
 } from '@/lib/account/profile';
 import { bookingErrorMessage } from '@/lib/booking/labels';
+import { focusFirstError } from '@/lib/focusFirstError';
 
 /**
  * Name and phone of the own profile (PATCH /api/me). The phone is not
@@ -37,6 +38,7 @@ export default function ProfileForm({ profile, onSave, submitLabel }) {
     setMessage(null);
   };
 
+  const formRef = useRef(null);
   const submit = async (event) => {
     event.preventDefault();
     if (busyRef.current) return;
@@ -50,7 +52,7 @@ export default function ProfileForm({ profile, onSave, submitLabel }) {
     };
     setErrors(local);
     if (Object.keys(local).length) {
-      document.getElementById(local.name ? ids.name : ids.phone)?.focus();
+      focusFirstError(formRef);
       return;
     }
     const changes = profileChanges(profile, form);
@@ -81,6 +83,7 @@ export default function ProfileForm({ profile, onSave, submitLabel }) {
           ? t('Certaines informations sont invalides.')
           : bookingErrorMessage(error, t),
       });
+      focusFirstError(formRef);
     } finally {
       busyRef.current = false;
       setPending(false);
@@ -88,7 +91,12 @@ export default function ProfileForm({ profile, onSave, submitLabel }) {
   };
 
   return (
-    <form noValidate onSubmit={submit} className="flex flex-col gap-6">
+    <form
+      ref={formRef}
+      noValidate
+      onSubmit={submit}
+      className="flex flex-col gap-6"
+    >
       <TextField
         id={ids.name}
         label={t('Nom et prénom')}

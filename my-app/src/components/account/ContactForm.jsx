@@ -13,6 +13,7 @@ import {
   validateName,
   validatePhone,
 } from '@/lib/account/profile';
+import { focusFirstError } from '@/lib/focusFirstError';
 
 /**
  * « Контактні дані » of /compte (Figma 931:1666, states 932:2321–2461):
@@ -39,6 +40,7 @@ export default function ContactForm({ profile, onSave }) {
     setMessage(null);
   };
 
+  const formRef = useRef(null);
   const submit = async (event) => {
     event.preventDefault();
     if (busyRef.current || !changed) return;
@@ -55,7 +57,7 @@ export default function ContactForm({ profile, onSave }) {
     }
     setErrors(local);
     if (Object.keys(local).length) {
-      document.getElementById(local.name ? ids.name : ids.phone)?.focus();
+      focusFirstError(formRef);
       return;
     }
 
@@ -73,6 +75,7 @@ export default function ContactForm({ profile, onSave }) {
       const fields = profileServerErrors(error, t);
       setErrors(fields);
       if (!Object.keys(fields).length) setMessage('error');
+      focusFirstError(formRef);
     } finally {
       busyRef.current = false;
       setPending(false);
@@ -80,7 +83,12 @@ export default function ContactForm({ profile, onSave }) {
   };
 
   return (
-    <form noValidate onSubmit={submit} className="flex flex-col gap-8">
+    <form
+      ref={formRef}
+      noValidate
+      onSubmit={submit}
+      className="flex flex-col gap-8"
+    >
       <div className="flex flex-col gap-6">
         <TextField
           id={ids.name}

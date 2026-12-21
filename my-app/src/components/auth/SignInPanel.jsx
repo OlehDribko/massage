@@ -22,6 +22,7 @@ import {
   safeReturnPath,
 } from '@/lib/auth/session';
 import { marketingAvailability } from '@/lib/marketing';
+import { focusFirstError } from '@/lib/focusFirstError';
 
 const MODES = {
   signin: { title: msg('Se connecter'), submit: msg('Se connecter') },
@@ -118,6 +119,7 @@ export default function SignInPanel({
     focusFieldRef.current = null;
   }, [fieldErrors]);
 
+  const formRef = useRef(null);
   const run = async (kind, task) => {
     if (busyRef.current) return;
     busyRef.current = true;
@@ -130,6 +132,7 @@ export default function SignInPanel({
     } catch (caught) {
       if (!SILENT_AUTH_ERRORS.has(caught?.code)) {
         setError({ code: caught?.code, text: authErrorMessage(caught, t) });
+        focusFirstError(formRef);
       }
     } finally {
       busyRef.current = false;
@@ -315,6 +318,7 @@ export default function SignInPanel({
 
       <>
         <form
+          ref={formRef}
           noValidate
           onSubmit={handleSubmit}
           className="flex flex-col gap-6"
