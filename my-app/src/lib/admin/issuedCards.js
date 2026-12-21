@@ -2,12 +2,13 @@
  * Gift cards issued by the administration (« Envoyer une carte cadeau »).
  * Massage-backend PR #66, docs/gift-card-requests.md:
  *
- * - the card is sold outside the site; the admin types who receives it
- *   (recipient: first name, last name and e-mail, all required) and, if
- *   wanted, who gives it (sender, PR #69: every field optional). The
- *   recipient gets the card by e-mail; the sender a copy only with an
- *   e-mail (one e-mail when the addresses are the same). Without the
- *   sender's name the recipient's e-mail does not mention a giver;
+ * - the card is sold outside the site and sent to the buyer, who hands it
+ *   on (owner, 2026-12-21, admin mock-up « Подарункові сертифікати »;
+ *   Massage-backend PR #79): the buyer's e-mail is required, their names
+ *   optional; the recipient's first and last name are required, their
+ *   e-mail optional (« + Ajouter l’e-mail du bénéficiaire »). With both
+ *   addresses each gets the card (one e-mail when they are the same).
+ *   Without the buyer's name the recipient's e-mail does not mention a giver;
  * - `kind` « service »: one massage of one duration (`serviceId`, a row of
  *   the catalogue); « amount »: a value in whole cents; « abonnement »
  *   (2026-12-18): a package of sessions from content/abonnements.js, sent
@@ -15,9 +16,10 @@
  *   (its e-mails show the name and « sessions × duration », no price);
  * - `serialNumber` is typed by the admin, unique regardless of case
  *   (409 GIFT_CARD_SERIAL_TAKEN);
- * - `issuedOn` / `validUntil` are studio dates; validity by default
- *   6 calendar months (the last day of the month when that day does not
- *   exist: 31 August → 28/29 February). The admin may change it.
+ * - `issuedOn` is today (the form has no issue date since the mock-up);
+ *   `validUntil` by default 6 calendar months later (the last day of the
+ *   month when that day does not exist: 31 August → 28/29 February). The
+ *   admin may change it.
  *
  * The checks below are hints; the server decides.
  * Pure, relative imports only — tested with `node --test`.
@@ -63,15 +65,18 @@ const person = () => ({ firstName: '', lastName: '', email: '' });
 
 /**
  * Empty form: today, valid 6 months. `validUntilEdited` keeps the admin's
- * own end date when the issue date changes.
+ * own end date when the issue date changes. `recipientEmailShown`: the
+ * admin opened the recipient's e-mail field.
  */
 export function newIssueForm(today) {
   return {
     sender: person(),
     recipient: person(),
+    recipientEmailShown: false,
     kind: 'service',
     prestationKey: '',
     serviceId: '',
+    abonnementGroup: '',
     abonnementKey: '',
     amount: '',
     serialNumber: '',
@@ -80,6 +85,17 @@ export function newIssueForm(today) {
     validUntilEdited: false,
   };
 }
+
+/** The end date back to its default: 6 months after the issue date. */
+export const withDefaultValidity = (form) => ({
+  ...form,
+  validUntil: addMonthsClamped(form.issuedOn, DEFAULT_VALIDITY_MONTHS),
+  validUntilEdited: false,
+});
+
+/** The recipient's e-mail as sent: only when its field is open. */
+const recipientEmail = (form) =>
+  form.recipientEmailShown ? clean(form.recipient.email) : '';
 
 /** New issue date; the end date follows it unless the admin changed it. */
 export function withIssuedOn(form, issuedOn) {
@@ -122,13 +138,18 @@ export function validateIssueForm(form, services, t = frenchT) {
   const errors = {};
   for (const who of ['sender', 'recipient']) {
     for (const field of NAME_FIELDS) {
-      const value = clean(form[who][field]);
+      const value =
+        who === 'recipient' && field === 'email'
+          ? recipientEmail(form)
+          : clean(form[who][field]);
       const key = `${who}.${field}`;
-      if (!value && who === 'sender') continue;
+      // Optional: the buyer's names, the recipient's e-mail.
+      const required = who === 'sender' ? field === 'email' : field !== 'email';
+      if (!value && !required) continue;
       if (!value) {
         errors[key] =
           field === 'email'
-            ? t('Indiquez l’e-mail.')
+            ? t('Indiquez l’e-mail de l’acheteur : la carte lui est envoyée.')
             : field === 'firstName'
               ? t('Indiquez le prénom.')
               : t('Indiquez le nom.');
@@ -181,13 +202,11 @@ const personBody = (value) => ({
   email: clean(value.email).toLowerCase(),
 });
 
-/** The sender's filled fields only; null when nothing is typed. */
-function senderBody(value) {
-  const body = Object.fromEntries(
+/** The filled fields only (the buyer's names, the recipient's e-mail are optional). */
+const filled = (value) =>
+  Object.fromEntries(
     Object.entries(personBody(value)).filter(([, text]) => text !== '')
   );
-  return Object.keys(body).length ? body : null;
-}
 
 const abonnementBody = (item) =>
   item
@@ -198,9 +217,9 @@ const abonnementBody = (item) =>
       }
     : null;
 
-/** POST /api/admin/gift-cards body (no `sender` when it is empty). */
+/** POST /api/admin/gift-cards body (no recipient e-mail when none is given). */
 export function issueBody(form) {
-  const sender = senderBody(form.sender);
+  const sender = filled(form.sender);
   return {
     kind: form.kind,
     ...(form.kind === 'service'
@@ -209,8 +228,8 @@ export function issueBody(form) {
         ? { abonnement: abonnementBody(abonnementOf(form)) }
         : { amountCents: eurosToCents(form.amount) }),
     serialNumber: clean(form.serialNumber),
-    ...(sender ? { sender } : {}),
-    recipient: personBody(form.recipient),
+    ...(Object.keys(sender).length ? { sender } : {}),
+    recipient: filled({ ...form.recipient, email: recipientEmail(form) }),
     issuedOn: form.issuedOn,
     validUntil: form.validUntil,
   };
@@ -219,8 +238,16 @@ export function issueBody(form) {
 /** Both e-mails are the same: one e-mail only (the recipient's). */
 export const sameAddress = (form) =>
   clean(form.sender.email).toLowerCase() !== '' &&
-  clean(form.sender.email).toLowerCase() ===
-    clean(form.recipient.email).toLowerCase();
+  clean(form.sender.email).toLowerCase() === recipientEmail(form).toLowerCase();
+
+/** Who gets an e-mail when the card is sent: 'sender' and/or 'recipient'. */
+export function formAudiences(form) {
+  const buyer = clean(form.sender.email) !== '';
+  const recipient = recipientEmail(form) !== '';
+  if (!recipient) return buyer ? ['sender'] : [];
+  if (!buyer || sameAddress(form)) return ['recipient'];
+  return ['sender', 'recipient'];
+}
 
 /* --- Server errors ---------------------------------------------------------- */
 
@@ -286,6 +313,10 @@ export function issueErrorMessage(error, t = frenchT) {
       return t(
         'Aucun e-mail n’a été indiqué pour l’acheteur : seul le bénéficiaire peut recevoir la carte.'
       );
+    case 'GIFT_CARD_RECIPIENT_EMAIL_MISSING':
+      return t(
+        'Aucun e-mail n’a été indiqué pour le bénéficiaire : seul l’acheteur peut recevoir la carte.'
+      );
     case 'IDEMPOTENCY_KEY_REUSED':
       return t(
         'Cette demande a déjà servi. Vérifiez la liste des cartes envoyées, puis recommencez.'
@@ -318,13 +349,14 @@ export const fullName = (who) =>
 
 /**
  * The e-mails of a card as rows: `{ who, name, email, status }`. A card to
- * one address has only the recipient's row (`emails.sender` is null).
+ * one address has one row: the recipient's, or the buyer's when the
+ * recipient has no e-mail (`emails.sender` / `emails.recipient` null).
  */
 export function emailRows(card) {
   const rows = [];
   for (const who of ['sender', 'recipient']) {
     const email = card?.emails?.[who] ?? null;
-    if (!email && who === 'sender') continue;
+    if (!email && (who === 'sender' || card?.emails?.sender)) continue;
     rows.push({
       who,
       name: fullName(card?.[who]),

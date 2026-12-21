@@ -518,55 +518,20 @@ const messages = {
     'Надіслати подарункову карту — адміністрування',
   Prénom: "Ім'я",
   Nom: 'Прізвище',
-  'Un massage': 'Масаж',
-  'Une prestation précise, avec sa durée.': 'Конкретна послуга з тривалістю.',
-  'Un montant': 'Сума',
-  'Une valeur en euros, pour le soin de son choix.':
-    'Сума в євро на будь-яку послугу на вибір.',
   'Type de carte': 'Тип карти',
   Massage: 'Масаж',
   'Choisir un massage…': 'Оберіть масаж…',
-  'Nouvelle carte cadeau': 'Нова подарункова карта',
-  'La carte est vendue au cabinet. Indiquez à qui elle est offerte : cette personne la reçoit par e-mail, avec son numéro et sa date de validité. L’acheteur est facultatif.':
-    'Карту продають у кабінеті. Вкажіть, кому її дарують: ця людина отримає її e-mail з номером і строком дії. Покупця вказувати не обов’язково.',
-  '1. De la part de (facultatif)': '1. Від кого (не обов’язково)',
-  'Sans nom, l’e-mail du bénéficiaire ne dit pas qui offre la carte. Sans e-mail, l’acheteur ne reçoit pas de copie.':
-    'Без імені лист отримувачу не скаже, хто дарує карту. Без e-mail покупець не отримає копії.',
-  'Non indiqué': 'Не вказано',
-  'acheteur non indiqué': 'покупця не вказано',
   'Aucun e-mail n’a été indiqué pour l’acheteur : seul le bénéficiaire peut recevoir la carte.':
     'Для покупця не вказано e-mail: карту може отримати лише отримувач.',
-  '2. Pour': '2. Кому',
-  'La personne qui profitera du soin.': 'Людина, яка прийде на масаж.',
   'Les deux adresses sont identiques : un seul e-mail sera envoyé, celui du bénéficiaire.':
     'Обидві адреси однакові: надійде один лист — той, що для отримувача.',
-  '3. Contenu de la carte': '3. Що на карті',
-  '4. Numéro et validité': '4. Номер і строк дії',
-  'N° de la carte': '№ карти',
-  'Le numéro inscrit sur la carte. Il ne peut servir qu’une fois.':
-    'Номер, указаний на карті. Його можна використати лише один раз.',
-  'Date d’émission': 'Дата видачі',
-  'Valable jusqu’au (inclus)': 'Дійсна до (включно)',
-  'Par défaut, la carte est valable {n} mois.':
-    'За замовчуванням карта дійсна {n} місяців.',
-  'Vous pourrez relire la carte avant l’envoi.':
-    'Перед надсиланням ви зможете перевірити карту.',
+  'N° de la carte': '№ сертифіката',
   'Vérifier et envoyer': 'Перевірити й надіслати',
-  'Envoyer la carte cadeau ?': 'Надіслати подарункову карту?',
-  'Oui, envoyer': 'Так, надіслати',
   'N°': '№',
-  De: 'Від',
   Pour: 'Кому',
-  Validité: 'Строк дії',
-  'du {start} au {end}': 'з {start} до {end}',
-  'Un e-mail sera envoyé au bénéficiaire.': 'Лист буде надіслано отримувачу.',
-  'Deux e-mails seront envoyés : à {sender} et à {recipient}.':
-    'Буде надіслано два листи: {sender} і {recipient}.',
   'données effacées': 'дані видалено',
   'N° {serial}': '№ {serial}',
   'E-mail non envoyé': 'Лист не надіслано',
-  '{sender} → {recipient} · émise le {date}':
-    '{sender} → {recipient} · видано {date}',
   'Valable jusqu’au {date} inclus.': 'Дійсна до {date} включно.',
   'À l’acheteur': 'Покупцю',
   'Au bénéficiaire': 'Отримувачу',
@@ -579,15 +544,12 @@ const messages = {
   'L’e-mail de la carte sera renvoyé à {email}.':
     'Лист з картою буде надіслано ще раз на {email}.',
   'Chargement des cartes…': 'Завантаження карт…',
-  'Aucune carte envoyée pour le moment.': 'Надісланих карт поки немає.',
-  'Cartes envoyées ({n})': 'Надіслані карти ({n})',
-  'Cartes envoyées': 'Надіслані карти',
+  'Cartes envoyées': 'Надіслані сертифікати',
   'E-mail renvoyé': 'Лист надіслано ще раз',
   'L’e-mail de la carte part dans quelques instants.':
     'Лист з картою буде надіслано за кілька хвилин.',
-  'Envoyer une carte': 'Надіслати карту',
+  'Envoyer une carte': 'Надіслати сертифікат',
   'Demandes du site': 'Заявки з сайту',
-  'Indiquez l’e-mail.': 'Вкажіть e-mail.',
   'Indiquez le prénom.': "Вкажіть ім'я.",
   'Indiquez le nom.': 'Вкажіть прізвище.',
   'Cette adresse e-mail n’est pas valide.': 'Неправильна адреса e-mail.',
@@ -629,18 +591,67 @@ const messages = {
     'Імена й e-mail видалено: строк зберігання минув.',
   'Les noms et e-mails de cette carte ont été effacés (fin de la durée de conservation) : elle ne peut plus être renvoyée.':
     'Імена й e-mail цієї карти видалено (строк зберігання минув): надіслати її ще раз уже не можна.',
-  'Un abonnement': 'Абонемент',
-  'Plusieurs séances d’une même durée, comme sur le site.':
-    'Кілька сеансів однієї тривалості, як на сайті.',
   Abonnement: 'Абонемент',
   'Choisir un abonnement…': 'Оберіть абонемент…',
-  'La carte et l’e-mail indiquent l’abonnement et le nombre de séances, sans le prix.':
-    'У картці та листі буде абонемент і кількість сеансів, без ціни.',
   'Choisissez l’abonnement.': 'Оберіть абонемент.',
   'Cet abonnement est refusé : choisissez-en un autre.':
     'Цей абонемент не прийнято: оберіть інший.',
   'Envoi en cours…': 'Надсилаємо…',
   'N° {serial} · {gift} → {recipient}': '№ {serial} · {gift} → {recipient}',
+  'De la part de': 'Від кого',
+  'qui offre': 'хто дарує',
+  'E-mail de l’acheteur *': 'E-mail покупця *',
+  'La carte arrive ici : l’acheteur la remet lui-même.':
+    'Сертифікат прийде сюди — покупець сам передасть його.',
+  'qui viendra au massage': 'хто прийде на масаж',
+  'E-mail du bénéficiaire': 'E-mail отримувача',
+  'Facultatif : le bénéficiaire reçoit aussi la carte.':
+    'Необов’язково: отримувач теж отримає сертифікат.',
+  'Ajouter l’e-mail du bénéficiaire': 'Додати e-mail отримувача',
+  'Massage *': 'Масаж *',
+  'Durée *': 'Тривалість *',
+  'Choisir la durée…': 'Оберіть тривалість…',
+  'Abonnement *': 'Абонемент *',
+  'Séances *': 'Сеанси *',
+  'Choisir les séances…': 'Оберіть сеанси…',
+  'Valable jusqu’au': 'Дійсний до',
+  '· {n} mois': '· {n} місяців',
+  Changer: 'Змінити',
+  '{n} mois à partir d’aujourd’hui': '{n} місяців від сьогодні',
+  'Vérifiez la carte': 'Перевірте сертифікат',
+  'Modifier la carte': 'Редагувати',
+  Envoyer: 'Надіслати',
+  'Carte d’une valeur de {amount}': 'Сертифікат на суму {amount}',
+  'Après l’envoi, la carte part par e-mail à l’acheteur et au bénéficiaire.':
+    'Після надсилання лист піде на e-mail покупця й отримувача.',
+  'Après l’envoi, la carte part par e-mail au bénéficiaire.':
+    'Після надсилання лист піде на e-mail отримувача.',
+  'Après l’envoi, la carte part par e-mail à l’acheteur.':
+    'Після надсилання лист піде на e-mail покупця.',
+  'Sur la carte': 'Що на сертифікаті',
+  'Montant, € *': 'Сума, € *',
+  'Numéro et validité': 'Номер і строк дії',
+  Quoi: 'Що',
+  Valeur: 'Вартість',
+  Valable: 'Дійсний',
+  'Acheteur non indiqué': 'Покупця не вказано',
+  'valable jusqu’au {date}': 'дійсний до {date}',
+  'Page précédente': 'Попередня сторінка',
+  'Page suivante': 'Наступна сторінка',
+  'Aucune carte envoyée pour le moment': 'Ще немає надісланих сертифікатів',
+  'Toutes les cartes que vous enverrez apparaîtront ici.':
+    'Тут з’являться всі сертифікати, які ви надішлете.',
+  '{first}–{last} sur {total}': '{first}–{last} з {total}',
+  '{n} nouvelle|{n} nouvelles': {
+    one: '{n} нова',
+    few: '{n} нові',
+    many: '{n} нових',
+    other: '{n} нових',
+  },
+  'Indiquez l’e-mail de l’acheteur : la carte lui est envoyée.':
+    'Вкажіть e-mail покупця: сертифікат надсилаємо йому.',
+  'Aucun e-mail n’a été indiqué pour le bénéficiaire : seul l’acheteur peut recevoir la carte.':
+    'E-mail отримувача не вказано: сертифікат може отримати лише покупець.',
 };
 
 export default messages;

@@ -2,7 +2,7 @@
   "source": {
     "repository": "OlehDribko/Massage-backend",
     "file": "docs/openapi.json",
-    "commit": "528463d",
+    "commit": "ceb5c0ef0c7495371b86d9ef3ad038f7e6899cba",
     "apiVersion": "1.0.0"
   },
   "components": {
@@ -1972,7 +1972,8 @@
                       "type": "string"
                     },
                     "email": {
-                      "type": "string"
+                      "description": "null when none was given (optional since 2026-12-21)",
+                      "type": ["string", "null"]
                     }
                   },
                   "required": ["firstName", "lastName", "email"],
@@ -2240,7 +2241,8 @@
                       "type": "string"
                     },
                     "email": {
-                      "type": "string"
+                      "description": "null when none was given (optional since 2026-12-21)",
+                      "type": ["string", "null"]
                     }
                   },
                   "required": ["firstName", "lastName", "email"],
@@ -2523,7 +2525,8 @@
                         "type": "string"
                       },
                       "email": {
-                        "type": "string"
+                        "description": "null when none was given (optional since 2026-12-21)",
+                        "type": ["string", "null"]
                       }
                     },
                     "required": ["firstName", "lastName", "email"],
